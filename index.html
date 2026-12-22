@@ -13,14 +13,19 @@ header .language{position:relative;flex:none;margin:0 0 0 auto}
 @media(forced-colors:active){#lang{appearance:auto}.language::after{display:none}}
 #log{max-height:250px;overflow:auto;white-space:pre-line}#directory{max-height:320px;overflow:auto}#directory button{margin:4px}#paper article{break-inside:avoid}#paper .card{width:86mm;min-height:54mm;border:2px solid #165248}button{font-size:14px}body{overflow-wrap:anywhere}@media print{body>*{display:none!important}body>#paper{display:block!important}body{background:white}}
 
-.badge{box-sizing:border-box;display:grid;grid-template-rows:10mm 34mm 8mm;align-content:center;width:85.6mm;height:54mm;background:white;color:#103d37;border:0.35mm solid #103d37;border-radius:3mm;padding:0 3mm;break-inside:avoid;margin:0;font:10pt/1.23 system-ui;overflow:hidden}
+.badge{box-sizing:border-box;display:grid;grid-template-rows:8mm 26mm 18mm;align-content:center;width:85.6mm;height:54mm;background:white;color:#103d37;border:0.35mm solid #103d37;border-radius:3mm;padding:0 3mm;break-inside:avoid;margin:0;font:10pt/1.23 system-ui;overflow:hidden}
 .badge strong,.badge footer{display:flex;align-items:center;font-weight:bold}
 .badge strong{font-size:11pt;border-bottom:0.5mm solid #b9954e}
-.badge footer{border-top:0.3mm solid #b9954e;font-size:9pt;letter-spacing:.35mm}
+.badge footer{justify-content:space-between;font-size:9pt;letter-spacing:.2mm}
+.badge .workerNo{border-top:.35mm solid #b9954e;padding-top:1.4mm;width:39mm}
+.badge .workerNo span{display:block;font-size:7pt;font-weight:500;letter-spacing:.45mm;margin-bottom:.6mm}
+.badge .signature{width:35mm;text-align:center;align-self:end;padding:0 0 .8mm;line-height:1.1}
+.badge .signature span{display:block;border-top:.25mm solid #103d37;padding-top:.8mm;margin-top:9mm}
+.badge .signature em{font:normal 7.5pt system-ui;letter-spacing:.2mm}
 .badge>div{display:flex;align-items:center;gap:3mm}
-.badge>div>div:last-child{width:52mm;max-height:31mm;overflow-wrap:anywhere}
+.badge>div>div:last-child{width:56mm;max-height:24mm;overflow-wrap:anywhere}
 .badge b{display:block;font-size:1.22em;margin-bottom:1mm}
-.badge .face,.badge img{width:23mm;height:29mm;object-fit:cover;border-radius:1mm}
+.badge .face,.badge img{width:19mm;height:24mm;object-fit:cover;border-radius:1mm}
 .badge .face{border:1px solid #bdcbc5;display:grid;place-items:center;overflow:hidden}
 #cards,#paper.sheet{display:flex;gap:3mm;flex-wrap:wrap}
 #cards{overflow:auto;padding:5px 0}
@@ -564,7 +569,11 @@ function card(r){
  line(info,'b',r[names[0]])
  line(info,'div',r.Role)
  line(info,'div',r['Works for']==='Independent'?'Independent':[r[names[8]],r[names[9]]].filter(Boolean).join(' / '))
- line(a,'footer',r.id+'   •   Worker ID')
+ const foot=line(a,'footer','')
+ const num=line(foot,'div','');num.className='workerNo'
+ line(num,'span','WORKER ID');num.append(r.id)
+ const sig=line(foot,'div','');sig.className='signature'
+ line(sig,'span','BK SINGH');line(sig,'em','President')
  return a
 }
 async function printCards(rows){

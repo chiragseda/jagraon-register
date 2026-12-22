@@ -1,9 +1,19 @@
 <!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://nxnqwtjbzzvwjaqijfff.supabase.co; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:; form-action 'none'; base-uri 'none'"><meta name="robots" content="noindex"><title>Jagraon • Worker register</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#163e39;font:15px/1.5 system-ui}header{background:#103d37;color:white;padding:22px 6%;display:flex;align-items:center;gap:15px}svg{width:44px;stroke:#efcb86;fill:none;stroke-width:2}small{display:block;font-size:11px;letter-spacing:2px;text-transform:uppercase}main{max-width:1050px;margin:5vh auto;padding:0 18px}section,dialog{background:white;border:1px solid #dddcd2;border-radius:16px;padding:clamp(18px,4vw,40px);color:inherit}section{max-width:560px;margin:7vh auto}h1,h2{font:normal 36px Georgia;margin:12px 0}h2{font-size:24px}p{color:#526861}button,input,select,textarea{font:inherit;padding:11px 14px;border-radius:8px;border:1px solid #cbd5ce;color:inherit;background:white;max-width:100%}button{cursor:pointer;font-weight:600}button:hover{border-color:#ae8035}.primary{background:#12584d;color:white;border-color:transparent}label{display:block;margin:12px 0;font-weight:500}input:not([type=checkbox]),select,textarea{display:block;width:100%;margin-top:5px;font-weight:400}.flex{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.flex>:first-child{margin-right:auto}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:0 18px}dialog{width:700px;max-height:92vh}dialog::backdrop{background:#102f2ccc}details{border-top:1px solid #ddd;padding:16px 0}summary{font-weight:bold;cursor:pointer}article{background:white;border:1px solid #deded5;margin:10px 0;border-radius:12px;padding:18px;overflow-wrap:anywhere}aside{padding:16px;background:#eee8d7;border-radius:10px;margin:20px 0}#rows span{background:#edf3ef;border-radius:20px;padding:6px 12px}hr{border:0;border-top:1px solid #ddd;margin:24px 0}
-#metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}#metrics article{margin:0}#metrics b{font:32px Georgia;display:block}#paper{display:none}img{width:64px;height:76px;object-fit:cover;border-radius:9px}header select{width:auto!important;margin-left:auto}#log{max-height:250px;overflow:auto;white-space:pre-line}#directory{max-height:320px;overflow:auto}#directory button{margin:4px}#paper article{break-inside:avoid}#paper .card{width:86mm;min-height:54mm;border:2px solid #165248}button{font-size:14px}body{overflow-wrap:anywhere}@media print{body>*{display:none!important}body>#paper{display:block!important}body{background:white}}
+#metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}#metrics article{margin:0}#metrics b{font:32px Georgia;display:block}#paper{display:none}img{width:64px;height:76px;object-fit:cover;border-radius:9px}
+header{flex-wrap:wrap}
+header>svg{flex:none}
+header .language{position:relative;flex:none;margin:0 0 0 auto}
+#lang,#lang option{color:#103d37;background-color:#fff;color-scheme:light}
+#lang{appearance:none;-webkit-appearance:none;cursor:pointer;margin:0;width:100%;min-width:7.6rem;font:600 1rem/1.5 system-ui;padding:10px 36px 10px 14px;border:1px solid #cbd5ce;border-radius:9px}
+.language::after{content:"";position:absolute;right:15px;top:44%;width:7px;height:7px;border:solid #103d37;border-width:0 2px 2px 0;transform:translateY(-50%) rotate(45deg);pointer-events:none}
+#lang:focus-visible{outline:3px solid #efcb86;outline-offset:3px}
+@media(max-width:460px){header{padding:16px 12px;gap:9px}header>svg{width:33px}header>div:first-of-type{flex:1;min-width:100px;font-size:14px}#lang{min-width:6.4rem;font-size:15px;padding:10px 28px 10px 10px}.language::after{right:12px}}
+@media(forced-colors:active){#lang{appearance:auto}.language::after{display:none}}
+#log{max-height:250px;overflow:auto;white-space:pre-line}#directory{max-height:320px;overflow:auto}#directory button{margin:4px}#paper article{break-inside:avoid}#paper .card{width:86mm;min-height:54mm;border:2px solid #165248}button{font-size:14px}body{overflow-wrap:anywhere}@media print{body>*{display:none!important}body>#paper{display:block!important}body{background:white}}
 </style>
-<header><svg viewBox="0 0 48 44"><path d="M3 15L13 4H35L45 15L24 40Z M3 15H45 M13 4L16 15L24 40L32 15L35 4 M16 15L24 4L32 15"/></svg><div><small>Jagraon</small><b>Jewellers Association</b></div><select id="lang" aria-label="Language"><option>English</option><option>ਪੰਜਾਬੀ</option><option>हिन्दी</option></select></header><div id="paper"></div>
+<header><svg viewBox="0 0 48 44"><path d="M3 15L13 4H35L45 15L24 40Z M3 15H45 M13 4L16 15L24 40L32 15L35 4 M16 15L24 4L32 15"/></svg><div><small>Jagraon</small><b>Jewellers Association</b></div><div class="language"><select id="lang" aria-label="Language"><option>English</option><option>ਪੰਜਾਬੀ</option><option>हिन्दी</option></select></div></header><div id="paper"></div>
 <main><section id=gate><small>Private records</small><h1>Worker register</h1><p>Sign in to open the association register on this device.</p>
 <form id=start><label>Email<input type=email id=email required autocomplete=username></label><label>Password<input type=password id=pw required autocomplete=current-password></label><button class=primary id=go>Sign in</button> <button type=button id=join>Activate account</button></form><aside id=status role=status>First time? Use your approved email and a new password of at least 12 characters, then select Activate account. Verify your email before signing in.</aside></section>
 <dialog id=legacy><h2>Import encrypted register</h2><form id=importForm><label>Old .jja file<input type=file id=source accept=".jja" required></label><label>File passphrase<input type=password id=old required></label><p>New profiles and attachments will be sent to the association database. Existing IDs are skipped.</p><button class=primary>Review import</button> <button type=button id=back>Cancel</button></form></dialog>
@@ -269,7 +279,7 @@ function translate(){
  }
  }
 }
-$('lang').onchange=()=>{if(!$('desk').hidden)draw();translate()}
+$('lang').onchange=()=>{try{localStorage.setItem('jja-language',$('lang').value)}catch{};if(!$('desk').hidden)draw();translate()}
 const drawBase=draw
 draw=()=>{drawBase();translate()}
 
@@ -476,5 +486,6 @@ let lastActive=Date.now()
 for(let type of ['pointerdown','keydown','input','scroll'])document.addEventListener(type,()=>lastActive=Date.now())
 setInterval(()=>{if($('gate').hidden&&Date.now()-lastActive>900000)$('lock').click()},30000)
 if(location.hash.includes('access_token=')||location.search.includes('code='))history.replaceState(null,'',location.pathname)
+try{const choice=localStorage.getItem('jja-language');if([...$('lang').options].some(o=>o.value===choice)){$('lang').value=choice;translate()}}catch{}
 </script></html>
 

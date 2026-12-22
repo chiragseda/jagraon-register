@@ -12,10 +12,27 @@ header .language{position:relative;flex:none;margin:0 0 0 auto}
 @media(max-width:460px){header{padding:16px 12px;gap:9px}header>svg{width:33px}header>div:first-of-type{flex:1;min-width:100px;font-size:14px}#lang{min-width:6.4rem;font-size:15px;padding:10px 28px 10px 10px}.language::after{right:12px}}
 @media(forced-colors:active){#lang{appearance:auto}.language::after{display:none}}
 #log{max-height:250px;overflow:auto;white-space:pre-line}#directory{max-height:320px;overflow:auto}#directory button{margin:4px}#paper article{break-inside:avoid}#paper .card{width:86mm;min-height:54mm;border:2px solid #165248}button{font-size:14px}body{overflow-wrap:anywhere}@media print{body>*{display:none!important}body>#paper{display:block!important}body{background:white}}
+
+.badge{box-sizing:border-box;display:grid;grid-template-rows:10mm 34mm 8mm;align-content:center;width:85.6mm;height:54mm;background:white;color:#103d37;border:0.35mm solid #103d37;border-radius:3mm;padding:0 3mm;break-inside:avoid;margin:0;font:10pt/1.23 system-ui;overflow:hidden}
+.badge strong,.badge footer{display:flex;align-items:center;font-weight:bold}
+.badge strong{font-size:11pt;border-bottom:0.5mm solid #b9954e}
+.badge footer{border-top:0.3mm solid #b9954e;font-size:9pt;letter-spacing:.35mm}
+.badge>div{display:flex;align-items:center;gap:3mm}
+.badge>div>div:last-child{width:52mm;max-height:31mm;overflow-wrap:anywhere}
+.badge b{display:block;font-size:1.22em;margin-bottom:1mm}
+.badge .face,.badge img{width:23mm;height:29mm;object-fit:cover;border-radius:1mm}
+.badge .face{border:1px solid #bdcbc5;display:grid;place-items:center;overflow:hidden}
+#cards,#paper.sheet{display:flex;gap:3mm;flex-wrap:wrap}
+#cards{overflow:auto;padding:5px 0}
+#factorSecret{user-select:all;font:16px monospace;overflow-wrap:anywhere}
+@page{size:A4 portrait;margin:12mm}
+@media print{body>#paper.sheet{display:block!important}#paper.sheet .badge{display:inline-grid;vertical-align:top;margin:0 3mm 3mm 0}#paper.sheet .badge:nth-child(8n+1){break-before:auto}}
 </style>
 <header><svg viewBox="0 0 48 44"><path d="M3 15L13 4H35L45 15L24 40Z M3 15H45 M13 4L16 15L24 40L32 15L35 4 M16 15L24 4L32 15"/></svg><div><small>Jagraon</small><b>Jewellers Association</b></div><div class="language"><select id="lang" aria-label="Language"><option>English</option><option>ਪੰਜਾਬੀ</option><option>हिन्दी</option></select></div></header><div id="paper"></div>
-<main><section id=gate><small>Private records</small><h1>Worker register</h1><p>Sign in to open the association register on this device.</p>
-<form id=start><label>Email<input type=email id=email required autocomplete=username></label><label>Password<input type=password id=pw required autocomplete=current-password></label><button class=primary id=go>Sign in</button> <button type=button id=join>Activate account</button></form><aside id=status role=status>First time? Use your approved email and a new password of at least 12 characters, then select Activate account. Verify your email before signing in.</aside></section>
+<dialog id=preview><h2>Worker ID cards</h2><p>Print on A4 at 100% scale. Turn off browser headers and footers. Cut along the outlines. Each card measures 85.6 × 54 mm.</p><div id=cards></div><button class=primary id=printNow>Print / Save PDF</button> <button id=closePreview>Close</button></dialog>
+<dialog id=factorBox><form id=factorForm><h2>Two-step verification</h2><p id=factorText></p><div id=factorSecret></div><label>Authenticator code<input id=otp inputmode=numeric required pattern="[0-9]{6}" autocomplete=one-time-code></label><button class=primary>Verify</button> <button id=cancelFactor type=button>Cancel</button></form></dialog>
+<dialog id=resetBox><form id=resetForm><h2>Reset password</h2><label>New password (12+ characters)<input type=password autocomplete=new-password id=fresh required minlength=12></label><label>Repeat password<input type=password autocomplete=new-password id=verifyFresh required minlength=12></label><button class=primary>Update password</button> <button type=button id=cancelReset>Cancel</button></form></dialog><main><section id=gate><small>Private records</small><h1>Worker register</h1><p>Sign in to open the association register on this device.</p>
+<form id=start><label>Email<input type=email id=email required autocomplete=username></label><label>Password<input type=password id=pw required autocomplete=current-password></label><button class=primary id=go>Sign in</button> <button type=button id=join>Activate account</button></form><button type=button id=forgot>Forgot password?</button> <button type=button id=sample>Sample ID card</button><aside id=status role=status>First time? Use your approved email and a new password of at least 12 characters, then select Activate account. Verify your email before signing in.</aside></section>
 <dialog id=legacy><h2>Import encrypted register</h2><form id=importForm><label>Old .jja file<input type=file id=source accept=".jja" required></label><label>File passphrase<input type=password id=old required></label><p>New profiles and attachments will be sent to the association database. Existing IDs are skipped.</p><button class=primary>Review import</button> <button type=button id=back>Cancel</button></form></dialog>
 
 
@@ -97,7 +114,7 @@ $('edit').onsubmit=async e=>{
  names.forEach((n,j)=>{let f=$('f'+j);row[n]=f.type==='checkbox'?f.checked:f.value.trim()})
  if(!row[names[0]]||!row[names[1]])return alert('Enter name and phone')
  if((row[names[16]]||row[names[17]])&&!row[names[20]]||row[names[19]]&&!row[names[21]])return alert('Confirm the relevant family permission or clear those details.')
- for(const parent of ['Father','Mother']){
+ if(!reviewWorker(row))return;for(const parent of ['Father','Mother']){
   if([' name',' phone',' occupation',' address'].some(s=>row[parent+s])&&!row[parent+' agreed to share details'])return alert('Confirm permission or clear the details for '+parent.toLowerCase()+'.')
  }
  $('modal').inert=true
@@ -153,7 +170,7 @@ async function encrypted(text,k,s){
 function setupTools(){
  for(let id of ['add','backup','filter','historyBox'])$(id).hidden=member
  if(member)return
- button($('tools'),'Excel CSV',()=>{
+ button($('tools'),'Two-step verification',()=>task(api.enroll));button($('tools'),'Print filtered IDs',()=>task(()=>printCards(visibleRows)));button($('tools'),'Excel CSV',()=>{
  if(!visibleRows.length||!confirm('Export the filtered work directory as an unencrypted CSV?'))return
  let rows=visibleRows.map(summary),csv=[Object.keys(rows[0]),...rows.map(Object.values)].map(row=>row.map(v=>'"'+String(v).replace(/^([\s]*[=+@-])/,"'$1").replaceAll('"','""')+'"').join(',')).join('\r\n')
  saveBlob(new Blob(['\uFEFF',csv],{type:'text/csv'}),'Directory.csv')
@@ -199,7 +216,7 @@ function dashboard(){
 }
 function printRows(rows,mode){
  if(!rows.length)return
- let p=$('paper');p.replaceChildren()
+ let p=$('paper');p.className='';p.replaceChildren()
  for(let r of rows){
  let a=line(p,'article','');a.className=mode
  if(mode!=='report'&&/^data:image\/(jpeg|png);base64,/.test(r.files?.Photo||'')){let im=new Image();im.src=r.files.Photo;im.style.float='right';a.append(im)}
@@ -350,13 +367,13 @@ function registerClient(url,publishableKey){
  let session,role
  async function request(path,body,token=session?.access_token){
   const result=await fetch(url+path,{method:body===undefined?'GET':'POST',credentials:'omit',redirect:'error',cache:'no-store',headers:{apikey:publishableKey,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(body)})
-  if(!result.ok)throw Error(result.status===401?'Please sign in again.':result.status===409?'ID already exists. Refresh the register.':'Request failed. Check access or refresh before retrying.')
+  if(!result.ok)throw Error(result.status===401?'Please sign in again.':result.status===409?'Duplicate worker name and phone or ID. Refresh and open the existing profile.':'Request failed. Check access or refresh before retrying.')
   return result.status===204?null:result.json()
  }
  const rpc=(name,args={})=>request('/rest/v1/rpc/jja_'+name,args)
  async function login(email,password){
   session=null;role=null
-  const candidate=await request('/auth/v1/token?grant_type=password',{email,password})
+  const candidate=await secure(await request('/auth/v1/token?grant_type=password',{email,password}))
   const access=await request('/rest/v1/rpc/jja_role',{},candidate.access_token)
   if(!['admin','member'].includes(access))throw Error('This account has not been approved.')
   session=candidate;role=access;return role
@@ -387,7 +404,44 @@ function registerClient(url,publishableKey){
   return request('/auth/v1/signup?redirect_to='+encodeURIComponent('https://chiragseda.github.io/jagraon-register/'),{email,password,code_challenge,code_challenge_method:'s256'},null)
  }
  const membership=(address,enable_access)=>rpc('member',{address,enable_access})
- return {login,list,full,save,logout,signup,membership}
+  async function verifyFactor(candidate,id,secret){
+ const code=await challengeInput(secret)
+ if(!code)throw Error('Verification cancelled.')
+ const path='/auth/v1/factors/'+encodeURIComponent(id)
+ const ch=await request(path+'/challenge',{},candidate.access_token)
+ const result=await request(path+'/verify',{challenge_id:ch.id,code},candidate.access_token)
+ if(!result.access_token)throw Error('Verification failed.')
+ return result
+ }
+ async function secure(candidate){
+ const factor=candidate.user?.factors?.find(f=>f.factor_type==='totp'&&f.status==='verified')
+ return factor?verifyFactor(candidate,factor.id):candidate
+ }
+ async function enroll(){
+ const user=await request('/auth/v1/user')
+ if(user.factors?.some(f=>f.status==='verified'))return alert('Two-step verification is already active.')
+ const f=await request('/auth/v1/factors',{factor_type:'totp',friendly_name:'JJA '+Date.now(),issuer:'Jagraon Jewellers'})
+ session=await verifyFactor(session,f.id,f.totp.secret)
+ alert('Two-step verification enabled. Your authenticator is required at the next sign-in.')
+ }
+ const b64=bytes=>btoa(String.fromCharCode(...new Uint8Array(bytes))).replaceAll('+','-').replaceAll('/','_').replaceAll('=','')
+ async function recover(email){
+ const verifier=b64(random(48))
+ const code_challenge=b64(await crypto.subtle.digest('SHA-256',enc.encode(verifier)))
+ await request('/auth/v1/recover?redirect_to='+encodeURIComponent('https://chiragseda.github.io/jagraon-register/'),{email,code_challenge,code_challenge_method:'s256'},null)
+ localStorage.setItem('jja-reset-key',verifier)
+ }
+ let resetSession
+ async function resetPassword(password){
+ if(!resetSession)resetSession=await request('/auth/v1/token?grant_type=pkce',{auth_code:resetCode,code_verifier:localStorage.getItem('jja-reset-key')},null)
+ const fresh=await secure(resetSession)
+ const result=await fetch(url+'/auth/v1/user',{method:'PUT',redirect:'error',headers:{apikey:publishableKey,'Content-Type':'application/json',Authorization:'Bearer '+fresh.access_token},body:JSON.stringify({password})})
+ if(!result.ok)throw Error('Password change failed. Choose a new password or request another link.')
+ localStorage.removeItem('jja-reset-key');resetSession=null
+ await request('/auth/v1/logout',{},fresh.access_token).catch(()=>{})
+ }
+
+ return {login,list,full,save,logout,signup,membership,enroll,recover,resetPassword}
 }
 
 const api=registerClient('https://nxnqwtjbzzvwjaqijfff.supabase.co','sb_publishable_VeDIqMguXIxOpKJTss-IVQ_2nukQGRi')
@@ -399,7 +453,7 @@ async function task(fn){
 }
 async function sync(){data=await api.list();draw()}
 async function openFull(i,mode){
- await task(async()=>{data[i]=await api.full(data[i]);if(mode)printRows([data[i]],mode);else profile(i)})
+ await task(async()=>{data[i]=await api.full(data[i]);if(mode==='card')await printCards([data[i]]);else if(mode)printRows([data[i]],mode);else profile(i)})
 }
 $('refresh').onclick=()=>task(sync)
 $('lock').onclick=async()=>{document.body.hidden=true;try{await api.logout()}finally{location.reload()}}
@@ -443,7 +497,7 @@ $('importForm').onsubmit=e=>{
  for(let r of rows){
  if(!r[names[0]]||!r[names[1]])throw Error('Missing worker name or phone.')
  if(r.id&&seen.has(r.id))continue
- if(!r.id&&[...data,...pending].some(x=>x[names[0]]===r[names[0]]&&x[names[1]]===r[names[1]]))continue
+ if([...data,...pending].some(x=>matchWorker(x,r)==='duplicate'))continue
  let id=r.id||newId();seen.add(id)
  pending.push({...Object.fromEntries(names.map(n=>[n,r[n]??''])),id,files:r.files||{}})
  }
@@ -485,7 +539,88 @@ $('grant').onsubmit=async e=>{
 let lastActive=Date.now()
 for(let type of ['pointerdown','keydown','input','scroll'])document.addEventListener(type,()=>lastActive=Date.now())
 setInterval(()=>{if($('gate').hidden&&Date.now()-lastActive>900000)$('lock').click()},30000)
-if(location.hash.includes('access_token=')||location.search.includes('code='))history.replaceState(null,'',location.pathname)
+const resetCode=new URLSearchParams(location.search).get('code');if(location.hash.includes('access_token=')||location.search.includes('code='))history.replaceState(null,'',location.pathname)
 try{const choice=localStorage.getItem('jja-language');if([...$('lang').options].some(o=>o.value===choice)){$('lang').value=choice;translate()}}catch{}
+const tidy=v=>String(v||'').normalize('NFKC').toLowerCase().replace(/\s+/g,'')
+const digits=v=>String(v||'').replace(/\D/g,'').slice(-10)
+function matchWorker(a,b){
+ if(a.id&&a.id===b.id)return ''
+ const same=tidy(a[names[0]])===tidy(b[names[0]]),phone=digits(a[names[1]])===digits(b[names[1]])
+ return same&&phone?'duplicate':phone?'same phone':same&&a['Date of birth']&&a['Date of birth']===b['Date of birth']?'same name and date of birth':''
+}
+function reviewWorker(r){
+ if(digits(r[names[1]]).length!==10){alert('Enter a 10-digit Indian phone number.');return false}
+ let hits=data.filter(x=>matchWorker(x,r)), exact=hits.find(x=>matchWorker(x,r)==='duplicate')
+ if(exact){alert('Already registered as '+exact.id+'. Open that profile to edit it.');return false}
+ return !hits.length||confirm('Possible match: '+hits.map(x=>x.id+' '+x[names[0]]+' ('+matchWorker(x,r)+')').join(', ')+'\nContinue only if these are different people.')
+}
+function card(r){
+ const a=document.createElement('article');a.className='badge'
+ line(a,'strong','◇  Jagraon Jewellers Association')
+ let body=line(a,'div',''),pic=line(body,'div','')
+ pic.className='face'
+ if(/^data:image\/(jpeg|png);base64,/.test(r.files?.Photo||'')){let im=new Image();im.src=r.files.Photo;pic.append(im)}else pic.textContent='No photo'
+ let info=line(body,'div','')
+ line(info,'b',r[names[0]])
+ line(info,'div',r.Role)
+ line(info,'div',r['Works for']==='Independent'?'Independent':[r[names[8]],r[names[9]]].filter(Boolean).join(' / '))
+ line(a,'footer',r.id+'   •   Worker ID')
+ return a
+}
+async function printCards(rows){
+ if(!rows.length)return alert('No workers selected.')
+ if(rows.length>50)return alert('Use search to select up to 50 workers at a time.')
+ const wrap=$('cards');wrap.replaceChildren()
+ for(let r of rows){
+  if(r.Left)continue
+  let full=r.loaded?r:await api.full(r)
+  wrap.append(card(full))
+ }
+ if(!wrap.children.length)return alert('No active workers in this selection.')
+ $('preview').showModal()
+ try{
+ await Promise.all([...wrap.querySelectorAll('img')].map(i=>i.decode()))
+ for(let el of wrap.querySelectorAll('.badge>div>div:last-child')){
+ for(let size=11;size>=7;size-=0.5){el.style.fontSize=size+'pt';if(el.scrollHeight<=el.clientHeight+1)break}
+ if(el.scrollHeight>el.clientHeight+1){$('printNow').disabled=true;return alert('Some details exceed the card. Shorten the workplace or name before printing.')}
+ }
+ $('printNow').disabled=false
+ }catch{$('printNow').disabled=true;alert('Photo unavailable. Check the profile before printing.')}
+}
+$('closePreview').onclick=()=>$('preview').close()
+$('printNow').onclick=()=>{
+ let p=$('paper');p.replaceChildren(...[...$('cards').children].map(c=>c.cloneNode(true)));p.className='sheet'
+ $('preview').close()
+ window.print()
+}
+window.addEventListener('afterprint',()=>{$('paper').replaceChildren();$('paper').className=''})
+$('sample').onclick=()=>printCards([{loaded:true,id:'JJA-SAMPLE',Role:'Karigar','Full name*':'Sample worker','Jeweller / shop':'Sample workshop'}])
+function challengeInput(secret=''){
+ return new Promise(resolve=>{
+ let d=$('factorBox');$('factorText').textContent=secret?'Add this setup key to an authenticator app. Keep a secure backup of the key before confirming.':'Enter the six-digit code from your authenticator.'
+ $('factorSecret').textContent=secret;$('otp').value=''
+ d.onclose=()=>{let v=$('otp').value;$('otp').value='';$('factorSecret').textContent='';resolve(d.returnValue==='ok'?v:null)}
+ d.returnValue='';d.showModal()
+ })
+}
+$('factorForm').onsubmit=e=>{e.preventDefault();$('factorBox').close('ok')}
+$('cancelFactor').onclick=()=>$('factorBox').close('cancel')
+$('forgot').onclick=async()=>{
+ const email=$('email').value.trim()
+ if(!email||!$('email').reportValidity())return alert('Enter your email first.')
+ $('forgot').disabled=true
+ try{await api.recover(email);$('status').textContent='If registered, check your email. Open the reset link in this same browser.'}
+ catch{$('status').textContent='Could not send a reset email. Please wait and try again.'}
+ finally{$('forgot').disabled=false}
+}
+$('resetForm').onsubmit=async e=>{
+ e.preventDefault()
+ if($('fresh').value!==$('verifyFresh').value)return alert('Passwords differ.')
+ try{await api.resetPassword($('fresh').value);$('resetBox').close();$('resetForm').reset();$('status').textContent='Password changed. Sign in again.'}
+ catch(err){alert(err.message)}
+}
+$('cancelReset').onclick=()=>$('resetBox').close()
+if(resetCode&&localStorage.getItem('jja-reset-key'))$('resetBox').showModal()
+else if(resetCode)$('status').textContent='Return to sign in after email verification. For password reset, open the link in the original browser.'
 </script></html>
 

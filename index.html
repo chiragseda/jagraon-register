@@ -1,0 +1,261 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; form-action 'none'; base-uri 'none'"><meta name="robots" content="noindex"><title>Jagraon • Worker register</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#163e39;font:15px/1.5 system-ui}header{background:#103d37;color:white;padding:22px 6%;display:flex;align-items:center;gap:15px}svg{width:44px;stroke:#efcb86;fill:none;stroke-width:2}small{display:block;font-size:11px;letter-spacing:2px;text-transform:uppercase}main{max-width:1050px;margin:5vh auto;padding:0 18px}section,dialog{background:white;border:1px solid #dddcd2;border-radius:16px;padding:clamp(18px,4vw,40px);color:inherit}section{max-width:560px;margin:7vh auto}h1,h2{font:normal 36px Georgia;margin:12px 0}h2{font-size:24px}p{color:#526861}button,input,select,textarea{font:inherit;padding:11px 14px;border-radius:8px;border:1px solid #cbd5ce;color:inherit;background:white;max-width:100%}button{cursor:pointer;font-weight:600}button:hover{border-color:#ae8035}.primary{background:#12584d;color:white;border-color:transparent}label{display:block;margin:12px 0;font-weight:500}input:not([type=checkbox]),select,textarea{display:block;width:100%;margin-top:5px;font-weight:400}.flex{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.flex>:first-child{margin-right:auto}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:0 18px}dialog{width:700px;max-height:92vh}dialog::backdrop{background:#102f2ccc}details{border-top:1px solid #ddd;padding:16px 0}summary{font-weight:bold;cursor:pointer}article{background:white;border:1px solid #deded5;margin:10px 0;border-radius:12px;padding:18px;overflow-wrap:anywhere}aside{padding:16px;background:#eee8d7;border-radius:10px;margin:20px 0}#rows span{background:#edf3ef;border-radius:20px;padding:6px 12px}hr{border:0;border-top:1px solid #ddd;margin:24px 0}
+#metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}#metrics article{margin:0}#metrics b{font:32px Georgia;display:block}#paper{display:none}img{width:64px;height:76px;object-fit:cover;border-radius:9px}header select{width:auto!important;margin-left:auto}#log{max-height:250px;overflow:auto;white-space:pre-line}#directory{max-height:320px;overflow:auto}#directory button{margin:4px}#paper article{break-inside:avoid}#paper .card{width:86mm;min-height:54mm;border:2px solid #165248}button{font-size:14px}body{overflow-wrap:anywhere}@media print{body>*{display:none!important}body>#paper{display:block!important}body{background:white}}
+</style>
+<header><svg viewBox="0 0 48 44"><path d="M3 15L13 4H35L45 15L24 40Z M3 15H45 M13 4L16 15L24 40L32 15L35 4 M16 15L24 4L32 15"/></svg><div><small>Jagraon</small><b>Jewellers Association</b></div><select id="lang" aria-label="Language"><option>English</option><option>ਪੰਜਾਬੀ</option><option>हिन्दी</option></select></header><div id="paper"></div>
+<main><section id=gate><small>Private records</small><h1>Worker register</h1><p>Your records stay on this device. Open the latest encrypted file or start a new register. Never upload records to GitHub.</p>
+<form id=start><label>Open a saved register (leave blank to create)<input id=source type=file accept=".jja"></label><label>Register passphrase<input type=password id=pw required minlength=12 placeholder="At least 12 characters"></label><label id=repeat>Confirm new passphrase<input type=password id=again required></label><button class=primary id=go>Create register</button></form>
+<aside>Keep your passphrase safe. It cannot be reset. Download an updated file after changes and keep a separate backup. Closing this page clears unsaved work.</aside></section>
+<div id=desk hidden><div class=flex><small>Association records</small><button id=backup>Download encrypted file</button><button id=lock>Close register</button></div>
+<div class=flex><h1>Worker register</h1><button class=primary id=add>＋ Add worker</button></div><div id=metrics></div><aside id=notice></aside>
+<div class=grid><input id=q placeholder="Search name, phone, shop or head karigar" aria-label=Search><select id=filter aria-label="Police verification"><option value="">All police verification statuses</option><option>Not recorded</option><option>Pending</option><option>Completed</option></select></div><div id=tools class=flex style="margin:16px 0"></div><details><summary>Jewellers & head karigars</summary><div id=directory></div></details><details id=historyBox><summary>Activity history</summary><div id=log></div></details><p id=stats></p><div id=rows></div></div></main>
+<dialog id=modal><form id=edit><div class=flex><h2>Worker profile</h2><button type=button id=cancel>Cancel</button></div><div id=fields></div>
+<details><summary>Photo, identity & police documents</summary><p>Only attach a masked Aadhaar with the first eight digits hidden. Check manually before attaching. PDF, JPG or PNG, up to 2 MB each.</p><div id=docs></div></details>
+<label><input type=checkbox required id=consent> Worker agreed to the recorded details and documents.</label>
+<div class=flex><button type=button id=remove style="color:#9a372e">Delete worker</button><button class=primary>Apply changes</button></div></form></dialog>
+<script>const $=id=>document.getElementById(id), enc=new TextEncoder(), subtle=crypto.subtle, random=n=>crypto.getRandomValues(new Uint8Array(n))
+let data=[],key,salt,dirty=false,index,attachments
+$('source').onchange=()=>{let open=!!$('source').files.length;$('repeat').hidden=open;$('again').required=!open;$('go').textContent=open?'Unlock register':'Create register'}
+$('start').onsubmit=async e=>{
+ e.preventDefault();let file=$('source').files[0]
+ if(!file&&$('pw').value!==$('again').value)return alert('Passphrases differ')
+ $('go').disabled=true
+ try{
+ let bytes=file&&new Uint8Array(await file.arrayBuffer())
+ salt=file?bytes.slice(0,16):random(16)
+ let base=await subtle.importKey('raw',enc.encode($('pw').value),'PBKDF2',false,['deriveKey'])
+ key=await subtle.deriveKey({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])
+ let loaded=file?JSON.parse(new TextDecoder().decode(await subtle.decrypt({name:'AES-GCM',iv:bytes.slice(16,28)},key,bytes.slice(28)))):[]
+ data=Array.isArray(loaded)?loaded:loaded.rows
+ if(!Array.isArray(data))throw Error()
+ eventsList=loaded.events||[];member=loaded.mode==='directory'
+ data.forEach(r=>{if(!r.id){r.id=newId();dirty=true}})
+ setupTools()
+ $('start').reset();$('gate').hidden=true;$('desk').hidden=false;draw()
+ }catch{alert('Could not unlock. Check the file and passphrase.')}finally{$('go').disabled=false}
+}
+function download(url,name){let a=document.createElement('a');a.href=url;a.download=name;a.click()}
+$('backup').onclick=async()=>{
+ let iv=random(12),snapshot=snapshotText()
+ try{let cipher=await subtle.encrypt({name:'AES-GCM',iv},key,enc.encode(snapshot))
+ let url=URL.createObjectURL(new Blob([salt,iv,cipher]))
+ download(url,'Jagraon-'+Date.now()+'.jja');setTimeout(()=>URL.revokeObjectURL(url),60000)
+ if(snapshot===snapshotText()&&confirm('Check Downloads. Did the new .jja file save successfully?')){dirty=false;draw()}
+ }catch{alert('Download failed. Keep this tab open and try again.')}
+}
+onbeforeunload=e=>{if(dirty){e.preventDefault();e.returnValue=true}}
+$('lock').onclick=()=>{if(!dirty||confirm('Discard changes since the last confirmed download?')){dirty=false;location.reload()}}
+const groups=[
+['Contact & residence','Full name*','Phone*','Current address','Permanent address','Emergency contact and phone','Date of birth:date'],
+['Work & employment history','Role:Employee|Karigar|Head karigar|Jeweller|Other','Works for:Jeweller|Head karigar|Independent|Both','Jeweller / shop','Head karigar','Workplace address','Trade or speciality','Joined:date','Left:date','Previous workplaces and dates:area'],
+['Family · optional','Marital status:Undisclosed|Married|Single|Widowed|Divorced|Separated','Spouse name','Spouse phone','Number of children:number','Schools by child (use initials):area','Spouse agreed to share contact details:check','Guardian agreed to school details for association welfare:check'],
+['Police verification','Status:Not recorded|Pending|Completed','Verification date:date','Police station','Reference number'],
+ ...['Father','Mother'].map(p=>[p+' details (optional)',p+' name',p+' phone',p+' occupation',p+' address',p+' agreed to share details:check'])]
+const names=[]
+groups.forEach(([title,...items],i)=>{
+ let d=document.createElement('details');d.open=i<2;d.innerHTML='<summary>'+title+'</summary><div class=grid></div>'
+ for(let item of items){
+ let [name,type='text']=item.split(':'),id='f'+names.length;names.push(name)
+ let field=type.includes('|')?'<select>'+type.split('|').map(v=>'<option>'+v+'</option>').join('')+'</select>':type==='area'?'<textarea></textarea>':'<input type="'+(type==='check'?'checkbox':type)+'" min="0">'
+ let l=document.createElement('label');l.innerHTML=name+' '+field;l.lastElementChild.id=id;l.lastElementChild.required=name.endsWith('*');l.lastElementChild.oninvalid=()=>d.open=true;d.lastElementChild.append(l)
+ }
+ $('fields').append(d)
+})
+function button(parent,title,fn){let b=document.createElement('button');b.type='button';b.textContent=title;b.onclick=fn;parent.append(b)}
+function profile(i){
+ index=i;let row=data[i]||{};attachments={...row.files};$('edit').reset();$('remove').hidden=i<0
+ names.forEach((n,j)=>{let f=$('f'+j);if(n in row)f[f.type==='checkbox'?'checked':'value']=row[n]})
+ $('consent').checked=i>=0;$('docs').replaceChildren()
+ for(let name of ['Photo','Masked Aadhaar','Police verification']){
+ let l=document.createElement('label');l.textContent=name;let input=document.createElement('input');input.type='file';input.accept=name==='Photo'?'image/jpeg,image/png':'application/pdf,image/jpeg,image/png';input.id=name;l.append(input);$('docs').append(l)
+ if(attachments[name]){let box=document.createElement('div');l.after(box);button(box,'Download existing',()=>download(attachments[name],name+'.'+attachments[name].split(/[\/;]/)[1]));button(box,'Remove attachment',()=>{delete attachments[name];box.remove()})}
+ }
+ $('modal').showModal();$('modal').scrollTop=0
+}
+$('edit').onsubmit=async e=>{
+ e.preventDefault();let row={files:attachments,id:data[index]?.id||newId()}
+ names.forEach((n,j)=>{let f=$('f'+j);row[n]=f.type==='checkbox'?f.checked:f.value.trim()})
+ if(!row[names[0]]||!row[names[1]])return alert('Enter name and phone')
+ if((row[names[16]]||row[names[17]])&&!row[names[20]]||row[names[19]]&&!row[names[21]])return alert('Confirm the relevant family permission or clear those details.')
+ for(const parent of ['Father','Mother']){
+  if([' name',' phone',' occupation',' address'].some(s=>row[parent+s])&&!row[parent+' agreed to share details'])return alert('Confirm permission or clear the details for '+parent.toLowerCase()+'.')
+ }
+ $('modal').inert=true
+ try{
+ for(let name of ['Photo','Masked Aadhaar','Police verification']){
+ let file=$(name).files[0];if(!file)continue
+ if((name==="Photo"&&file.type==="application/pdf")||file.size>2000000||!['application/pdf','image/jpeg','image/png'].includes(file.type))return alert('Use PDF, JPG or PNG under 2 MB')
+ row.files[name]=await new Promise((resolve,reject)=>{let r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)})
+ }
+ record(index<0?'Added':'Edited',row.id);data[index<0?data.length:index]=row;changed()
+ }catch{alert('Unable to read attachment')}finally{$('modal').inert=false}
+}
+function changed(){dirty=true;$('modal').close();draw();autoSave()}
+$('remove').onclick=()=>{if(confirm('Delete this worker and attachments from the open register? Older backups retain copies.')){record('Removed',data[index].id);data.splice(index,1);changed()}}
+$('cancel').onclick=()=>$('modal').close();$('add').onclick=()=>profile(-1)
+function draw(){
+ dashboard(); visibleRows=[]
+ $('notice').textContent=member?'Read-only directory snapshot':dirty?'Unsaved changes • Download the updated encrypted file before closing.':'Local file only • Open the latest download each time. Keep older copies secure.'
+ $('rows').replaceChildren()
+ data.forEach((r,i)=>{
+ if($('filter').value&&r.Status!==$('filter').value||![r.id,...[0,1,6,8,9].map(j=>r[names[j]])].join(' ').toLowerCase().includes($('q').value.trim().toLowerCase()))return
+ visibleRows.push(r);let a=document.createElement('article');a.className='flex';a.innerHTML='<div><b></b><div></div></div><span></span>';a.querySelector('b').textContent=r.id+' / '+r[names[0]]+' · '+r.Role;a.querySelector('div div').textContent=[r[names[1]],r[names[8]],r[names[9]],r['Left']?'Former':r['Works for']].filter(Boolean).join(' · ');if(member)a.querySelector('span').remove();else a.querySelector('span').textContent='Police · '+r.Status;if(r.files?.Photo&&/^data:image\/(jpeg|png);base64,/.test(r.files.Photo)){let im=new Image();im.src=r.files.Photo;a.append(im)}if(!member){button(a,'ID card',()=>printRows([r],'card'));button(a,'Profile',()=>printRows([r],'profile'));button(a,'View / edit',()=>profile(i))};$('rows').append(a)
+ })
+ $('stats').textContent=member?visibleRows.length+' directory entries':data.length?$('rows').childElementCount+' of '+data.length+' workers · '+data.filter(r=>r.Status==='Completed').length+' completed police verifications overall':'No workers yet. Add your first worker to begin.'
+}
+$('q').oninput=$('filter').onchange=draw
+let member=false,eventsList=[],visibleRows=[],folder,queue=Promise.resolve()
+const newId=()=>'JJA-'+crypto.randomUUID().slice(0,8).toUpperCase()
+function record(action,id){eventsList.unshift([new Date().toISOString(),action,id].join(' · '))}
+function snapshotText(){return JSON.stringify({rows:data,events:eventsList,mode:'admin'})}
+function summary(r){return Object.fromEntries(['id',names[0],'Role','Works for',names[8],names[9]].map(n=>[n,r[n]||'']))}
+async function encrypted(text,k,s){
+ let iv=random(12)
+ return new Blob([s,iv,await subtle.encrypt({name:'AES-GCM',iv},k,enc.encode(text))])
+}
+function autoSave(){
+ if(!folder)return
+ const dest=folder,txt=snapshotText(),stamp=Date.now()
+ queue=queue.then(async()=>{
+ let blob=await encrypted(txt,key,salt)
+ let f=await dest.getFileHandle('JJA-'+stamp+'.jja',{create:true})
+ let w=await f.createWritable();await w.write(blob);await w.close()
+ if((await f.getFile()).size!==blob.size)throw Error()
+ if(txt===snapshotText()){dirty=false;draw();$('notice').textContent='Saved in '+dest.name+' · '+new Date().toLocaleTimeString()+' · Check sync and remove outdated backups regularly.'}
+ }).catch(()=>{folder=null;dirty=true;draw();alert('Automatic save failed. Download manually.')})
+}
+function setupTools(){
+ for(let id of ['add','backup','filter','historyBox'])$(id).hidden=member
+ if(member)return
+ button($('tools'),'Excel CSV',()=>{
+ if(!visibleRows.length||!confirm('Export the filtered work directory as an unencrypted CSV?'))return
+ let rows=visibleRows.map(summary),csv=[Object.keys(rows[0]),...rows.map(Object.values)].map(row=>row.map(v=>'"'+String(v).replace(/^([\s]*[=+@-])/,"'$1").replaceAll('"','""')+'"').join(',')).join('\r\n')
+ saveBlob(new Blob(['\uFEFF',csv],{type:'text/csv'}),'Directory.csv')
+ })
+ button($('tools'),'Print / PDF',()=>printRows(visibleRows,'report'))
+ button($('tools'),'Member copy',()=>{
+ let d=$('share');$('memberKey').value='';$('confirmKey').value='';d.showModal()
+ })
+ if(window.showDirectoryPicker)button($('tools'),'Auto backup',async()=>{
+ if(!confirm('Choose a private folder for a new encrypted copy after each change this session. A synced folder uses its own cloud service. Older copies retain deleted records.'))return
+ try{folder=await showDirectoryPicker({mode:'readwrite'});autoSave()}catch(e){if(e.name!=='AbortError')alert('Folder unavailable. Download manually.')}
+ })
+}
+function saveBlob(blob,name){let u=URL.createObjectURL(blob);download(u,name);setTimeout(()=>URL.revokeObjectURL(u),60000)}
+document.body.insertAdjacentHTML('beforeend','<dialog id=share><form id=shareForm><h2>Member directory</h2><p>All active names, IDs, roles, shops and supervisors only. A separate file cannot be revoked. Share only with authorised members.</p><label>Separate passphrase<input type=password id=memberKey required minlength=12></label><label>Repeat passphrase<input type=password id=confirmKey required></label><button class=primary>Download directory</button> <button type=button id=exitShare>Cancel</button></form></dialog>')
+$('exitShare').onclick=()=>$('share').close()
+$('shareForm').onsubmit=async e=>{
+ e.preventDefault()
+ let pass=$('memberKey').value
+ if(pass!==$('confirmKey').value)return alert('Passphrases differ')
+ let s=random(16),base=await subtle.importKey('raw',enc.encode(pass),'PBKDF2',false,['deriveKey'])
+ const derive=salt=>subtle.deriveKey({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt'])
+ let iv=random(12),probe=k=>subtle.encrypt({name:'AES-GCM',iv},k,new Uint8Array())
+ if(String(new Uint8Array(await probe(key)))===String(new Uint8Array(await probe(await derive(salt)))))return alert('Use a different passphrase from the main register.')
+ saveBlob(await encrypted(JSON.stringify({mode:'directory',rows:data.filter(r=>!r.Left).map(summary)}),await derive(s),s),'Members.jja')
+ $('shareForm').reset();$('share').close()
+}
+function line(el,tag,txt){let n=document.createElement(tag);n.textContent=txt;el.append(n);return n}
+function dashboard(){
+ let active=data.filter(r=>!r.Left),m=$('metrics'),d=$('directory')
+ m.replaceChildren();d.replaceChildren()
+ for(let [title,num] of [['Active',active.length],['Karigars',active.filter(r=>r.Role==='Karigar').length],['Independent',active.filter(r=>r['Works for']==='Independent').length],['Jewellers',new Set(active.map(r=>r[names[8]]).filter(Boolean)).size]]){
+ let box=line(m,'article',tr(title));line(box,'b',num)
+ }
+ for(let j of [8,9]){
+ line(d,'h2',tr(names[j]))
+ let list=active.map(r=>r[names[j]]).filter(Boolean)
+ for(let v of [...new Set(list)].sort())button(d,v+' ('+list.filter(x=>x===v).length+')',()=>{$('q').value=v;draw()})
+ if(!list.length)line(d,'p','—')
+ }
+ $('log').textContent=eventsList.join('\n')||'—'
+}
+function printRows(rows,mode){
+ if(!rows.length)return
+ let p=$('paper');p.replaceChildren()
+ for(let r of rows){
+ let a=line(p,'article','');a.className=mode
+ if(mode!=='report'&&/^data:image\/(jpeg|png);base64,/.test(r.files?.Photo||'')){let im=new Image();im.src=r.files.Photo;im.style.float='right';a.append(im)}
+ line(a,'small','Jagraon Jewellers Association')
+ line(a,'h2',r[names[0]]);line(a,'b',r.id+' · '+r.Role)
+ for(let n of (mode==='profile'?names:[names[8],names[9],'Works for','Left']))if(r[n]&&typeof r[n]==='string'&&n!==names[0]&&n!=='Role')line(a,'div',tr(n)+' — '+r[n])
+ }
+ Promise.all([...p.querySelectorAll('img')].map(i=>i.decode().catch(()=>{}))).then(()=>{window.print();p.replaceChildren()})
+}
+const dict={}
+for(let l of `Worker register|ਕਰਮਚਾਰੀ ਰਜਿਸਟਰ|कर्मचारी रजिस्टर
+Jewellers Association|ਜਵੈਲਰਜ਼ ਐਸੋਸੀਏਸ਼ਨ|ज्वेलर्स एसोसिएशन
+Open a saved register (leave blank to create)|ਰਜਿਸਟਰ ਖੋਲ੍ਹੋ (ਨਵੇਂ ਲਈ ਖਾਲੀ ਛੱਡੋ)|रजिस्टर खोलें (नए के लिए खाली छोड़ें)
+Register passphrase|ਪਾਸਵਰਡ|पासवर्ड
+Confirm new passphrase|ਪਾਸਵਰਡ ਦੁਬਾਰਾ ਭਰੋ|पासवर्ड फिर लिखें
+Create register|ਰਜਿਸਟਰ ਬਣਾਓ|रजिस्टर बनाएं
+Unlock register|ਰਜਿਸਟਰ ਖੋਲ੍ਹੋ|रजिस्टर खोलें
+Download encrypted file|ਸੁਰੱਖਿਅਤ ਫਾਈਲ ਡਾਊਨਲੋਡ ਕਰੋ|सुरक्षित फाइल डाउनलोड करें
+Close register|ਰਜਿਸਟਰ ਬੰਦ ਕਰੋ|रजिस्टर बंद करें
+＋ Add worker|＋ ਕਰਮਚਾਰੀ ਜੋੜੋ|＋ कर्मचारी जोड़ें
+Worker profile|ਕਰਮਚਾਰੀ ਦੀ ਜਾਣਕਾਰੀ|कर्मचारी विवरण
+Contact & residence|ਸੰਪਰਕ ਅਤੇ ਘਰ|संपर्क और निवास
+Work & employment history|ਕੰਮ ਦਾ ਵੇਰਵਾ|काम का विवरण
+Family · optional|ਪਰਿਵਾਰ · ਵਿਕਲਪਿਕ|परिवार · वैकल्पिक
+Father details (optional)|ਪਿਤਾ ਦਾ ਵੇਰਵਾ|पिता का विवरण
+Mother details (optional)|ਮਾਤਾ ਦਾ ਵੇਰਵਾ|माता का विवरण
+Police verification|ਪੁਲਿਸ ਤਸਦੀਕ|पुलिस सत्यापन
+Full name*|ਪੂਰਾ ਨਾਮ*|पूरा नाम*
+Phone*|ਫੋਨ*|फोन*
+Current address|ਮੌਜੂਦਾ ਪਤਾ|वर्तमान पता
+Permanent address|ਪੱਕਾ ਪਤਾ|स्थायी पता
+Emergency contact and phone|ਐਮਰਜੈਂਸੀ ਸੰਪਰਕ ਅਤੇ ਫੋਨ|आपातकालीन संपर्क और फोन
+Date of birth|ਜਨਮ ਮਿਤੀ|जन्म तिथि
+Role|ਅਹੁਦਾ|पद
+Works for|ਕਿਸ ਕੋਲ ਕੰਮ ਕਰਦੇ ਹਨ|किसके लिए काम करते हैं
+Jeweller / shop|ਸੁਨਿਆਰਾ / ਦੁਕਾਨ|जौहरी / दुकान
+Head karigar|ਮੁੱਖ ਕਾਰੀਗਰ|मुख्य कारीगर
+Workplace address|ਕੰਮ ਦਾ ਪਤਾ|कार्यस्थल का पता
+Trade or speciality|ਹੁਨਰ|विशेषता
+Joined|ਸ਼ੁਰੂ ਮਿਤੀ|आरंभ तिथि
+Left|ਛੱਡਣ ਦੀ ਮਿਤੀ|छोड़ने की तिथि
+Previous workplaces and dates|ਪਿਛਲੇ ਕੰਮ ਅਤੇ ਤਾਰੀਖਾਂ|पिछले कार्यस्थल और तिथियां
+Marital status|ਵਿਆਹੁਤਾ ਸਥਿਤੀ|वैवाहिक स्थिति
+Spouse name|ਜੀਵਨ ਸਾਥੀ ਦਾ ਨਾਮ|जीवनसाथी का नाम
+Spouse phone|ਜੀਵਨ ਸਾਥੀ ਦਾ ਫੋਨ|जीवनसाथी का फोन
+Number of children|ਬੱਚਿਆਂ ਦੀ ਗਿਣਤੀ|बच्चों की संख्या
+Schools by child (use initials)|ਬੱਚਿਆਂ ਦੇ ਸਕੂਲ (ਨਾਮ ਦੇ ਪਹਿਲੇ ਅੱਖਰ)|बच्चों के स्कूल (नाम के शुरुआती अक्षर)
+Status|ਸਥਿਤੀ|स्थिति
+Verification date|ਤਸਦੀਕ ਦੀ ਮਿਤੀ|सत्यापन तिथि
+Police station|ਥਾਣਾ|थाना
+Reference number|ਹਵਾਲਾ ਨੰਬਰ|संदर्भ संख्या
+Apply changes|ਸੰਭਾਲੋ|सहेजें
+Cancel|ਰੱਦ ਕਰੋ|रद्द करें
+Delete worker|ਰਿਕਾਰਡ ਹਟਾਓ|रिकॉर्ड हटाएं
+Active|ਸਰਗਰਮ|सक्रिय
+Independent|ਸੁਤੰਤਰ|स्वतंत्र
+Jewellers|ਸੁਨਿਆਰੇ|जौहरी
+Karigars|ਕਾਰੀਗਰ|कारीगर
+View / edit|ਵੇਖੋ / ਸੋਧੋ|देखें / बदलें
+ID card|ਪਛਾਣ ਪੱਤਰ|पहचान पत्र
+Profile|ਵੇਰਵਾ|विवरण
+Activity history|ਕਾਰਵਾਈਆਂ|गतिविधि
+Jewellers & head karigars|ਸੁਨਿਆਰੇ ਅਤੇ ਮੁੱਖ ਕਾਰੀਗਰ|जौहरी और मुख्य कारीगर
+Photo, identity & police documents|ਫੋਟੋ ਅਤੇ ਦਸਤਾਵੇਜ਼|फोटो और दस्तावेज़`.split('\n')){
+ let a=l.split('|');dict[a[0]]=a
+}
+for(let [p,pb,hi] of [['Father','ਪਿਤਾ','पिता'],['Mother','ਮਾਤਾ','माता']])for(let [n,b,h] of [['name','ਨਾਮ','नाम'],['phone','ਫੋਨ','फोन'],['occupation','ਕਿੱਤਾ','व्यवसाय'],['address','ਪਤਾ','पता']])dict[p+' '+n]=[p+' '+n,pb+' ਦਾ '+b,hi+' का '+h]
+function tr(s){return Object.hasOwn(dict,s)?dict[s][$('lang').selectedIndex]:s}
+const original=new WeakMap()
+function translate(){
+ for(let el of document.querySelectorAll('header b,h1,h2,summary,label,button')){
+ if(el.closest('#directory')&&el.tagName==='BUTTON')continue
+ for(let node of el.childNodes)if(node.nodeType===3){
+ let s=node.textContent.trim()
+ if(Object.hasOwn(dict,s))original.set(node,s)
+ if(original.has(node))node.textContent=tr(original.get(node))+' '
+ }
+ }
+}
+$('lang').onchange=()=>{if(!$('desk').hidden)draw();translate()}
+const drawBase=draw
+draw=()=>{drawBase();translate()}
+$('source').addEventListener('change',translate)
+</script></html>
+

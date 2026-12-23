@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://nxnqwtjbzzvwjaqijfff.supabase.co; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:; form-action 'none'; base-uri 'none'"><meta name="robots" content="noindex"><meta name="theme-color" content="#093f38"><title>Jagraon Jewellers Association · Register</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; worker-src 'self'; manifest-src 'self'; connect-src https://nxnqwtjbzzvwjaqijfff.supabase.co; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src 'self' data: blob:; media-src blob:; form-action 'none'; base-uri 'none'"><meta name="robots" content="noindex"><meta name="theme-color" content="#093f38"><title>Jagraon Jewellers Association · Register</title><link rel="manifest" href="./manifest.webmanifest"><link rel="apple-touch-icon" href="./jja-192.png"><link rel="icon" href="./jja-192.png"><meta name="apple-mobile-web-app-capable" content="yes">
 <style>
 :root{--bg:#f6f7f3;--ink:#173732;--muted:#627570;--deep:#093f38;--brand:#106754;--sun:#edcf91;--edge:#dee6df;--tint:#e2f1e9;--serif:Georgia,'Times New Roman',serif;--side:238px;--sh:0 2px 5px #19312c04,0 5px 18px #19312c04;--pad:clamp(24px,3.6vw,70px)}
 *{box-sizing:border-box}
@@ -314,6 +314,140 @@ details,.photoBox,.tick{padding:14px 12px}.grid{gap:15px}
  #paper .profile{break-inside:auto}#paper .profile img{width:32mm;height:40mm;object-fit:cover}
  #paper h2{font-size:17pt;margin:2mm 0}
 }
+#railFoot{position:relative}#theme{position:absolute;right:calc(100% + 8px);top:0}
+.signed #theme{position:static;width:100%;margin-bottom:9px;border-color:#ffffff3d;color:#fff;justify-content:center}
+.signed #theme:after{content:attr(aria-label);font-size:.89rem;font-weight:500}
+.signed #theme:hover{background:#ffffff14}
+.avatar.portrait{position:relative}.portrait img,.portrait svg,.storeLogo{width:100%;height:100%;display:block;object-fit:cover;object-position:50% 28%}
+.storeLogo,#logoView{width:56px;height:56px;border-radius:13px;background:#fff;object-fit:contain;padding:3px;flex-shrink:0}
+#logoView{display:grid;place-items:center;border:1px solid var(--edge);color:var(--brand);background:var(--bg)}
+#logoView img{width:100%;height:100%}.logoRow{flex-wrap:nowrap;margin-bottom:14px}
+.logoRow label{flex:1}.logoRow input[type=file]{min-height:36px;padding:5px;font-size:.8rem}
+#dropLogo{font-size:.8rem}
+.info .storeLogo{border:1px solid var(--edge)}
+.watch{background:linear-gradient(105deg,#fff,#fdfbf5);border:1px solid var(--edge);box-shadow:var(--sh);padding:12px 20px 18px;border-radius:18px;margin-top:16px}
+.watch h3 small{font-size:.84rem;font-weight:400}
+.signalGrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:8px}
+.signal{display:flex;justify-content:space-between;text-align:left;padding:11px 12px;background:#f4f7f4;color:var(--muted);border-color:transparent;font-size:.88rem;gap:5px}
+.signal span{display:flex;align-items:center;gap:8px}.signal .ic{width:17px}
+.signal.lit{color:#794c18;background:#fbf1dc}.signal.lit:hover{border-color:#be954f;background:#fff2d3}
+.signal b{font-size:1.15rem;font-weight:650}
+.identityRow{min-width:0;display:flex;align-items:start;flex-direction:column}
+.identityRow .name{width:100%}
+.identityRow .timelineLink{margin-left:56px;background:transparent;border:none;text-align:left;font-size:.8rem;font-weight:550;min-height:30px!important;padding:3px 0!important;color:var(--brand);gap:5px;width:auto!important}
+.identityRow .timelineLink .ic{width:14px;height:14px}
+.jobList{list-style:none;padding:2px 0 0 14px;margin:22px 0 0}
+.jobList li{position:relative;padding:0 0 20px 23px;border-left:2px solid var(--edge);font-size:.91rem;color:var(--muted);overflow-wrap:anywhere}
+.jobList li:last-child{border-color:transparent}.jobList li:before{content:"";position:absolute;left:-7px;top:5px;width:12px;height:12px;border-radius:50%;background:#95a7a0;box-shadow:0 0 0 4px var(--bg)}
+.jobList li:first-child:before{background:var(--brand)}.jobList b{color:var(--ink);font-size:1.12rem;display:block}
+.jobDate{font-size:.86rem;color:var(--brand);font-weight:600;margin-bottom:4px}
+.previousJob{border-top:1px solid var(--edge);padding:14px 0}.previousJob .grid{margin-top:7px}
+.block{display:block}.notes{white-space:pre-wrap;overflow-wrap:anywhere}.backupNote{margin:19px 0 7px;font-weight:600}
+.reviewRow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between;padding:16px 0;overflow-wrap:anywhere}
+.reviewRow+.reviewRow{border-top:1px solid var(--edge)}
+.reviewRow b{font-size:1rem}.reviewRow>div:first-child{flex:1 0 200px;max-width:100%}
+.reviewRow button{font-size:.87rem;padding:9px 12px}
+.reminder{font-size:.88rem;color:#8f551a;margin-top:4px}
+.chipbar{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:16px}
+.chipbar button{font-size:.86rem;border-radius:24px;min-height:36px;padding:8px 12px}
+.chipbar button[aria-pressed=true]{color:#fff;background:#145e50;border-color:#145e50}
+#hubCount{margin-top:12px}
+.cardStatus,.callout{background:var(--tint);border-radius:15px;padding:19px;overflow-wrap:anywhere}
+.cardStatus{margin:20px 0}.callout p{margin-top:6px}
+.cardStatus.lost,.cardStatus.expired,.cardStatus.void,.cardStatus.none{background:#fbefd9;color:#6f4d1e}
+.cardStatus small{color:inherit}
+.serial,.serialLine{font:600 .9rem/1.3 Consolas,monospace;letter-spacing:.025em;overflow-wrap:anywhere}
+.serial{font-size:1.24rem;margin:10px 0 4px}.serialLine{margin-top:5px}
+.cardOps{gap:7px}.cardOps button{font-size:.88rem;padding-inline:10px}
+#issueFor{max-height:36vh;overflow:auto}
+.tree,.tree ul{list-style:none;margin:0;padding:0}
+.tree ul{border-left:1px solid #c6d8cf;margin-left:9px;padding-left:18px}
+.tree li{position:relative}.tree ul>li:before{content:'';width:18px;height:1px;background:#c6d8cf;position:absolute;top:34px;left:-18px}
+.tree summary{font-size:.93rem;color:var(--brand);padding:8px}
+.tree details{border:0;padding:0;margin:0 0 0 12px}
+.tree details[open] summary{margin:0;padding:7px 8px;border:none}
+.treeLine{display:flex;align-items:center;gap:12px;padding:12px 0;overflow-wrap:anywhere}.treeLine button{margin-left:auto}
+#preview{width:min(96vw,780px)}
+#preview .content{padding-top:16px;scrollbar-gutter:stable}
+.printChoice{margin:0 auto 16px;max-width:400px;display:flex;align-items:center;gap:12px}.printChoice select{margin:0;min-width:0;flex:1}
+#cards{display:flex;flex-direction:column;width:100%;align-items:center;gap:18px}
+.cardPair{display:flex;align-items:center;justify-content:center;max-width:100%;gap:12px;flex-wrap:wrap}
+#cards[data-mode=front] .cardWrap:last-child,#cards[data-mode=back] .cardWrap:first-child{display:none}
+.badge{position:relative}
+.badge .frontSerial{position:absolute;left:3.3mm;bottom:12mm;letter-spacing:.05mm;font:600 6.9pt/1.2 Consolas,monospace;color:#396155}
+.badge.reverse{display:grid;grid-template-rows:9.5mm 36mm 6.1mm}
+.reverse .backBody{display:flex;flex-direction:column;justify-content:space-evenly}
+.backRow{display:grid;grid-template-columns:1.1fr 1fr;gap:2mm;font-size:8pt}
+.backRow small{display:block;font-weight:600;font-size:6pt;color:#866023;letter-spacing:.24mm;margin-bottom:.5mm}
+.backRow b{overflow-wrap:anywhere}.backRow:first-child b{font:700 7.25pt/1.12 Consolas,monospace}
+.backNote{font-size:7.1pt;line-height:1.25;color:#334e48}
+.backFoot{border-top:.3mm solid #b6914d;text-align:center;font-weight:600;font-size:6.7pt;letter-spacing:.28mm;padding-top:1.4mm}
+@media(max-width:1260px){.signalGrid{grid-template-columns:1fr 1fr}}
+@media(max-width:900px){
+ .signed #theme{margin:0;width:36px;border-color:transparent}
+ .signed #theme:after{display:none}
+}
+@media(max-width:760px){
+ #theme{color:white}
+ .identityRow{grid-row:1;grid-column:1}
+ .identityRow .timelineLink{margin-left:55px}
+ #preview{width:100%}
+ .watch{padding:10px 13px 14px}
+ .signal{padding:11px 10px}
+}
+@media(max-width:500px){
+ .signalGrid{gap:7px}.signal{padding:10px 9px;font-size:.8rem}.signal .ic{display:none}.signal b{font-size:1.08rem}
+ .watch h3{font-size:1rem}.watch h3 small{font-size:.79rem}
+ .identityRow .timelineLink{margin-left:46px}
+ .member .identityRow{grid-column:1/-1}
+ .crewTop .avatar{width:42px;height:42px}
+ .signed #railFoot{gap:1px}.signed #rail{padding-inline:12px 6px}
+ .printChoice{gap:8px}.printChoice select{font-size:14px}
+ .chipbar button{font-size:.78rem;padding:7px 10px}
+ .tree .avatar{width:34px;height:34px}
+}
+@media(max-width:370px){
+ .printChoice{display:grid;grid-template-columns:minmax(0,1fr);gap:5px}
+ .printChoice select{width:100%}
+ .identityRow{grid-column:1/-1}
+ .word div span{max-width:92px;display:block}
+ .language,.signed .language{width:82px}
+ #lang{font-size:12px;padding-left:6px}.language i:last-child{right:6px}
+ .signed #theme,#account .icon{width:33px}
+ .watch h3 small{display:none}
+}
+@media screen{
+ html.dark{--bg:#0d1c1b;--ink:#ecf5f0;--deep:#bcedd5;--muted:#a2b9b3;--edge:#304743;--brand:#94ddbc;--tint:#25453b;--sh:0 6px 26px #00000012;color-scheme:dark}
+ .dark #gate,.dark #modal .content,.dark #preview .content{background:#0e1c1b}
+ .dark :is(button,.metric,.shop,.panel,.tool,dialog,.dialogHead,.bar,details,.tick,.photoBox,.watch),.dark #actions .icon,.dark #nav{background:#162b28;color:var(--ink);border-color:var(--edge)}
+ .dark button:hover:enabled{background:#213e38;color:white}
+ .dark :is(input:not([type=checkbox]),textarea,select,#lang option){background:#101f1e;border-color:#3b5851;color:var(--ink)}
+ .dark button.primary,.dark .chipbar button[aria-pressed=true]{background:#85d6b3;border-color:#85d6b3;color:#0a3326}
+ .dark button.primary:enabled:hover{color:#103b31;background:#baefd7}
+ .dark :is(.icon,.link,.identityRow .timelineLink){color:var(--brand);background:none;border-color:transparent}
+ .dark :is(.signal,.newShop,.owner,.roster button.icon,.newShop .tileIcon,.choice:has(:checked),.tag.dim){background:#213b35;color:#c8dbd4}
+ .dark :is(.signal.lit,.tag.amber,.cardStatus.none,.cardStatus.lost,.cardStatus.void,.cardStatus.expired),.dark #demoStrip{background:#463823;color:#ffdf9e}
+ .dark :is(.signal.lit:hover,.reminder){color:#ffd292}
+ .dark .stack small{color:var(--muted)}
+ .dark .stack .avatar{border-color:#162b28}
+ .dark :is(.danger,#status,.error,.teamTools button){color:#ffaaa0}
+ .dark #nav button{color:var(--muted)}
+ .dark #nav button:hover{background:#245447;color:#fff}
+ .dark .watch button.signal.lit{background:#463823;color:#ffdf9e}
+ .dark .watch button.signal.lit:hover{background:#594327;color:#ffdfa1;border-color:#be954f}
+ @media(min-width:901px){.dark #nav,.dark #nav button:not([aria-current=page]){background:transparent}}
+ .dark #nav [aria-current=page]{background:#245447;color:#fff}
+ .dark #nav [aria-current=page] svg{color:#f8d99e}
+ .dark #demoStrip button{color:#f5e6c5;background:#5d482c}
+ .dark #rail .language,.dark #rail #account button{color:#f0f9f3}
+ .dark #rail #lang{background:transparent;color:inherit}
+ .dark #rail .word{color:white}
+ .dark .examples button{border-color:var(--edge)}
+ .dark .badge{color:#113f35;color-scheme:light}
+ .dark .cardOps button.primary{color:#0c3529}
+ .dark #notice{background:#493925;color:#ffdf9e}
+}
+@media print{html.dark{color:#14352e!important;background:#fff!important}.reverse .backRow small{color:#70501c}}
 </style>
 <body>
 <div id="paper"></div>
@@ -321,7 +455,7 @@ details,.photoBox,.tick{padding:14px 12px}.grid{gap:15px}
 <header id="rail">
 <div class="word"><span class="mark" data-i="gem"></span><div><strong>Jagraon</strong><span data-t>Jewellers Association</span></div></div>
 <nav id="nav" hidden></nav>
-<div id="railFoot">
+<div id="railFoot"><button class=icon id=theme aria-label="Dark mode"></button>
 <div class="language"><i data-i="globe"></i><select id="lang" aria-label="Language"><option>English</option><option>ਪੰਜਾਬੀ</option><option>हिन्दी</option></select><i data-i="down"></i></div>
 <div id="account" hidden><span class=seal>JA</span><b id=identity></b><button id="lock" class=icon aria-label="Sign out" title="Sign out" data-i="out"></button></div>
 </div>
@@ -350,11 +484,15 @@ details,.photoBox,.tick{padding:14px 12px}.grid{gap:15px}
 </main></div>
 <div id=toast role=status hidden></div>
 <dialog id=preview><div class=dialogHead><h2 data-t>Worker ID cards</h2><button id=closePreview class=icon data-i=close aria-label="Close"></button></div><div class=content>
-<div id=cards></div><p class=printHint id=printingNote data-t>A4 · Actual size (100%) · Headers and footers off. Cut along the card borders.</p></div>
+<label class=printChoice><span data-t>Print layout</span><select id=sides>
+<option value=pairs>Front + back · side by side</option>
+<option value=duplex>Double-sided · long edge</option>
+<option value=front>Front only</option>
+<option value=back>Back only</option></select></label><div id=cards data-mode=pairs></div><p class=printHint id=printingNote data-t>A4 · Actual size (100%) · Headers and footers off. Cut along the card borders.</p></div>
 <div class=bar><span>85.6 × 54 mm</span><button class=primary id=printNow><i data-i=printer></i><span data-t>Print / Save PDF</span></button></div></dialog>
 <dialog id=shopEdit><form id=shopForm>
 <div class=dialogHead><h2 id=shopTitle></h2><button type=button data-close=shopEdit class=icon data-i=close aria-label=Close></button></div>
-<div class=content><label><span data-t>Shop name *</span><input id=sname maxlength=160 required autocomplete=off></label>
+<div class=content><div class="row logoRow"><span id=logoView></span><label><span data-t>Shop logo</span><input type=file id=logoPick accept="image/jpeg,image/png,image/webp"></label><button class=icon data-i=close type=button id=dropLogo aria-label="Remove logo"></button></div><label><span data-t>Shop name *</span><input id=sname maxlength=160 required autocomplete=off></label>
 <div class=grid><label><span data-t>Business phone</span><input id=sphone type=tel maxlength=40 autocomplete=off></label><label><span data-t>Address or locality</span><input id=saddr maxlength=500 autocomplete=off></label></div>
 <div class="spread divided"><h3 data-t>Owners</h3><button type=button class=link id=moreOwners><i data-i=plus></i><span data-t>Add owner</span></button></div>
 <p class=help data-t>Only admins see these details. Adding owners does not give them access.</p>
@@ -374,6 +512,7 @@ details,.photoBox,.tick{padding:14px 12px}.grid{gap:15px}
 <input hidden type=file id=shot accept="image/*" capture=environment><input hidden type=file id=gallery accept="image/jpeg,image/png"></div>
 <div hidden id=viewer><video muted autoplay playsinline id=cam></video><button type=button class=primary id=snap data-t>Capture</button> <button type=button id=stopCam data-t>Close camera</button></div>
 <div id=fields></div>
+<details id=pastBox><summary data-t>Employment timeline</summary><p class=help data-t>Transfers are recorded automatically. Add earlier jobs below.</p><div id=recorded></div><div id=jobs></div><button type=button class=link id=addPast><i data-i=plus></i><span data-t>Add previous job</span></button></details>
 <details><summary data-t>Identity & police documents</summary><p class=help data-t>Check that the first eight Aadhaar digits are masked before attaching. PDF, JPG or PNG up to 2 MB each.</p><div id=docs></div></details>
 <label class=tick><input type=checkbox required id=consent><span data-t>Worker agreed to the recorded details and documents.</span></label>
 <div role=status class=error id=editError></div></div>
@@ -381,6 +520,41 @@ details,.photoBox,.tick{padding:14px 12px}.grid{gap:15px}
 </form></dialog>
 <dialog id=activityDlg><div class=dialogHead><h2 id=historyTitle>Activity history</h2><button class=icon data-i=close data-close=activityDlg aria-label=Close></button></div><div class=content id=historyList></div></dialog>
 <dialog id=confirmBox><form id=confirmForm><h2 id=question></h2><p id=reason></p><div class=row><button type=button id=stay data-t>Cancel</button><button class=primary id=yes data-t>Continue</button></div></form></dialog>
+<dialog id=hub>
+ <div class=dialogHead><h2 id=hubTitle></h2><button class=icon data-i=close data-close=hub aria-label=Close></button></div>
+ <div class=content>
+  <div id=hubTabs class=chipbar></div>
+  <input id=hubQ type=search aria-label="Find a worker or card" autocomplete=off>
+  <p id=hubCount class=help></p>
+  <div id=hubRows></div>
+ </div>
+</dialog>
+<dialog id=cardDesk>
+ <div class=dialogHead><h2 data-t>ID card management</h2><button class=icon data-i=close data-close=cardDesk aria-label=Close></button></div>
+ <div class=content id=manageBody></div>
+</dialog>
+<dialog id=issue>
+ <form id=issueForm><h2 id=issueTitle></h2><p id=issueFor></p>
+ <label><span data-t>Valid through (optional)</span><input id=validTo type=date></label>
+ <p class=help data-t>Leave blank for no expiry. Reminders start 30 days before the date you choose.</p>
+ <div class=row><button type=button data-close=issue data-t>Cancel</button><button type=submit class=primary id=issueOK data-t>Issue card</button></div>
+ </form>
+</dialog>
+<dialog id=timelineBox>
+ <div class=dialogHead><h2 data-t>Employment timeline</h2><button class=icon data-i=close data-close=timelineBox aria-label=Close></button></div>
+ <div class=content id=timelineContent></div>
+ <div class=bar><button class=primary id=editPast data-t>Edit work history</button></div>
+</dialog>
+<dialog id=restore>
+ <div class=dialogHead><h2 data-t>Automatic backups</h2><button class=icon data-i=close data-close=restore aria-label=Close></button></div>
+ <div class=content>
+  <div class=callout><strong data-t>Daily at 2 AM IST · 14 days</strong>
+  <p class=help data-t>Recovery copies are kept in the register database. Download an encrypted copy for separate storage.</p></div>
+  <div id=restoreRows></div>
+ </div>
+</dialog>
+<dialog id=installBox><h2 data-t>Install register</h2>
+<p id=installCopy></p><button class=primary data-close=installBox data-t>Close</button></dialog>
 <dialog id=factorBox><form id=factorForm><h2>Two-step verification</h2><p id=factorText></p><div id=factorSecret></div><label>Authenticator code<input id=otp inputmode=numeric required pattern="[0-9]{6}" autocomplete=one-time-code></label><button class=primary>Verify</button> <button id=cancelFactor type=button>Cancel</button></form></dialog>
 <dialog id=resetBox><form id=resetForm><h2>Reset password</h2><label>New password (12+ characters)<input type=password autocomplete=new-password id=fresh required minlength=12></label><label>Repeat password<input type=password autocomplete=new-password id=verifyFresh required minlength=12></label><button class=primary>Update password</button> <button type=button id=cancelReset>Cancel</button></form></dialog>
 <dialog id=legacy><h2>Import encrypted register</h2><form id=importForm><label>Old .jja file<input type=file id=source accept=".jja" required></label><label>File passphrase<input type=password id=old required></label><p>New shops, owners, profiles and attachments will be sent to the association database. Existing IDs are skipped.</p><button class=primary>Review import</button> <button type=button id=back>Cancel</button></form></dialog>
@@ -472,6 +646,7 @@ const groups=[
 ['Family · optional','Marital status:Undisclosed|Married|Single|Widowed|Divorced|Separated','Spouse name','Spouse phone','Number of children:number','Schools by child (use initials):area','Spouse agreed to share contact details:check','Guardian agreed to school details for association welfare:check'],
 ['Police verification','Status:Not recorded|Pending|Completed','Verification date:date','Police station','Reference number'],
  ...['Father','Mother'].map(p=>[p+' details (optional)',p+' name',p+' phone',p+' occupation',p+' address',p+' agreed to share details:check'])]
+groups[3].push('Review due:date')
 const names=[]
 groups.forEach(([title,...items],i)=>{
  let d=document.createElement('details');d.open=i<2;d.innerHTML='<summary>'+title+'</summary><div class=grid></div>'
@@ -497,8 +672,8 @@ function registerClient(url,publishableKey){
   const result=await fetch(url+path,{method:body===undefined?'GET':'POST',credentials:'omit',redirect:'error',cache:'no-store',headers:{apikey:publishableKey,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(body)})
   if(!result.ok){
    let error=await result.json().catch(()=>({})), msg=error.message||''
-   if(['Shop still has linked workers.','Shop changed. Refresh first.','Record changed. Refresh first.','Invalid owner details','Invalid shop details','Reassign or unlink the team first.','This assignment would create a loop.','Select an active head karigar.','A worker cannot lead their own team assignment.'].includes(msg))throw Error(msg)
-   if(result.status===409)throw Error(path.endsWith('shop_save')?'A shop with this name already exists.':'Duplicate worker name and phone or ID. Refresh and open the existing profile.')
+   if(['Shop still has linked workers.','Shop changed. Refresh first.','Record changed. Refresh first.','Check the new joining date against the previous employment.','Check card status and refresh.','Check the leaving date.','Choose a future expiry date.','Backup unavailable. Refresh first.','Invalid owner details','Invalid shop details','Reassign or unlink the team first.','This assignment would create a loop.','Select an active head karigar.','A worker cannot lead their own team assignment.'].includes(msg))throw Error(msg)
+   if(result.status===409)throw Error(path.endsWith('store_save')?'A shop with this name already exists.':'Duplicate worker name and phone or ID. Refresh and open the existing profile.')
    if(path.includes('grant_type=password'))throw Error('Check your email and password, and make sure you have verified your email.')
    throw Error(result.status===401?'Please sign in again.':result.status===429?'Please wait before retrying.':'Request failed. Check access or refresh before retrying.')
   }
@@ -516,8 +691,8 @@ function registerClient(url,publishableKey){
   if(!session||await rpc('role')!==role)throw Error('Sign in again.')
   const rows=[]
   for(let offset=0;;offset+=250){
-   let batch=await request('/rest/v1/'+(role==='admin'?'jja_workers':'rpc/jja_directory')+'?order=id.asc&limit=250&offset='+offset)
-   for(const {profile,id,revision,store_id,head_id,changed_at} of batch)rows.push({...profile,id,revision,store_id,head_id,changed_at,files:{}})
+   let batch=await request('/rest/v1/'+(role==='admin'?'jja_workers':'rpc/jja_directory')+'?'+(role==='admin'?'select=*,jja_documents(kind)&':'')+'order=id.asc&limit=250&offset='+offset)
+   for(const {profile,id,revision,store_id,head_id,changed_at,work_log,card_log,jja_documents} of batch)rows.push({...profile,id,revision,store_id,head_id,changed_at,work_log,card_log,jja_documents,files:{}})
    if(batch.length<250)return rows
   }
  }
@@ -528,7 +703,7 @@ function registerClient(url,publishableKey){
   if(!current||current.revision!==row.revision)throw Error('Record changed. Refresh first.')
   return {...row,files:Object.fromEntries(files.map(f=>[f.kind,f.content])),loaded:true}
  }
- async function save({id,revision,files,loaded,store_id,head_id,changed_at,sample,...details},removing=false){
+ async function save({id,revision,files,loaded,store_id,head_id,changed_at,sample,work_log,card_log,jja_documents,...details},removing=false){
   if(role!=='admin'||(revision&&!loaded&&!removing))throw Error('Open the full record before editing.')
   if(store_id)details._store=store_id;if(head_id)details._head=head_id;else if(!details['Head karigar'])details._head='';return rpc('write',{worker:id,expected:revision||null,details,attachments:files,removing})
  }
@@ -584,7 +759,12 @@ function registerClient(url,publishableKey){
    if(batch.length<250)return rows
   }
  }
- return {rpc,shops,login,list,full,save,logout,signup,membership,enroll,recover,resetPassword}
+ async function photo(id){
+  if(role!=='admin')throw Error('Admin required')
+  let [row]=await request('/rest/v1/jja_documents?worker_id=eq.'+encodeURIComponent(id)+'&kind=eq.Photo&select=content')
+  return row?.content
+ }
+ return {rpc,shops,photo,login,list,full,save,logout,signup,membership,enroll,recover,resetPassword}
 }
 
 const api=registerClient('https://nxnqwtjbzzvwjaqijfff.supabase.co','sb_publishable_VeDIqMguXIxOpKJTss-IVQ_2nukQGRi')
@@ -617,7 +797,7 @@ $('edit').onsubmit=async e=>{
  names.forEach((n,j)=>{let f=$('f'+j);row[n]=f.type==='checkbox'?f.checked:f.value.trim()})
  if(!row[names[0]]||!row[names[1]])return alert('Enter name and phone')
  if((row[names[16]]||row[names[17]])&&!row[names[20]]||row[names[19]]&&!row[names[21]])return alert('Confirm the relevant family permission or clear those details.')
- if(!workFields(row)||!reviewWorker(row))return;for(const parent of ['Father','Mother']){
+ if(!workFields(row)||!collectHistory(row)||!reviewWorker(row))return;for(const parent of ['Father','Mother']){
   if([' name',' phone',' occupation',' address'].some(s=>row[parent+s])&&!row[parent+' agreed to share details'])return alert('Confirm permission or clear the details for '+parent.toLowerCase()+'.')
  }
  $('modal').inert=true
@@ -628,7 +808,7 @@ $('edit').onsubmit=async e=>{
  row.files[name]=await new Promise((resolve,reject)=>{let r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)})
  }
  let original=data[index];row.revision=original?.revision;row.loaded=original?.loaded
- row.revision=demo?newRev():await api.save(row);row.loaded=true
+ extendHistory(original,row);row.revision=demo?newRev():await api.save(row);row.loaded=true
  record(index<0?'Added':'Edited',row.id);data[index<0?data.length:index]=row;await workerSaved(row,original)
  }catch(err){formError('editError','Not saved. '+err.message)}finally{$('modal').inert=false}
 
@@ -763,7 +943,7 @@ const active=r=>!r.Left
 let headcounts=new Map()
 const countAt=id=>headcounts.get(id)||0
 const locate=r=>r['Works for']==='Independent'?tr('Independent'):[r[names[8]],r[names[9]]].filter(Boolean).join(' / ')||tr('Unassigned')
-const matches=(r,s)=>match(s,r.id,r[names[0]],r[names[1]],r[names[8]],r[names[9]],r.Role,r['Trade or speciality'])
+const matches=(r,s)=>match(s,r.id,r.head_id,...(r.card_log||[]).map(c=>c.serial),r[names[0]],r[names[1]],r[names[8]],r[names[9]],r.Role,r['Trade or speciality'])
 const newRev=()=>crypto.randomUUID()
 const today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Kolkata'}).format(new Date())
 function toast(s){clearTimeout(toastTimer);say('toast',s);$('toast').hidden=false;toastTimer=setTimeout(()=>$('toast').hidden=true,3500)}
@@ -838,13 +1018,13 @@ function overview(){
  let metrics=metric(shops.length,'Jewellers','shop','shops',0)+metric(shops.reduce((n,s)=>n+s.owners.length,0),'Owners','owners','owners',1)+metric(current.length,'Active workers','team','workers',2)+metric(current.filter(r=>/karigar/i.test(r.Role)).length,'Karigars','gem','karigars',3)
  let top=[...shops].sort((a,b)=>countAt(b.id)-countAt(a.id)||collate(a,b)).slice(0,matchMedia('(min-width:601px) and (max-width:1080px)').matches?4:3)
  let recent=current.slice().sort((a,b)=>(b.changed_at||'').localeCompare(a.changed_at||'')||byName(a,b)).slice(0,5)
- put('body','<div class=metrics>'+metrics+'</div>'+section('Jewellers',act('shops','View all','right','link'))+tiles(top,top.length<3)+teamStrip()+section('Recent workers',act('workers','View all','right','link'))+(recent.length?roster(recent):empty('Add your first worker','add','Add worker')))
+ put('body','<div class=metrics>'+metrics+'</div>'+watchPanel()+section('Jewellers',act('shops','View all','right','link'))+tiles(top,top.length<3)+teamStrip()+section('Recent workers',act('workers','View all','right','link'))+(recent.length?roster(recent):empty('Add your first worker','add','Add worker')))
 }
 function tiles(list,more=false){
  return `<div class=tiles>${list.map(s=>{
  let o=s.owners,n=countAt(s.id),i=shops.indexOf(s)%5
  return `<button class="shop v${i}" data-action=detail data-id="${esc(s.id)}">
- <span class=cardTop><svg aria-hidden="true" class=storefront viewBox="0 0 175 120">${boutique('var(--cover)')}</svg><span class=monogram>${initials(s.name)}</span></span>
+ <span class=cardTop><svg aria-hidden="true" class=storefront viewBox="0 0 175 120">${boutique('var(--cover)')}</svg>${logoTag(s)}</span>
  <span class=shopCopy><strong>${esc(s.name)}</strong><small>${esc(s.address||s.phone||tr('Address not added'))}</small>
  <span class=stack>${o.slice(0,3).map((p,j)=>avatar(p.name,j)).join('')}<small>${o.length?esc(o.slice(0,2).map(p=>p.name).join(', '))+(o.length>2?' +'+(o.length-2):''):trans('Add owners')}</small></span></span>
  <span class=lower><span class=count>${icon('team')}${n} ${trans(n===1?'worker':'workers')}</span>${icon('right')}</span></button>`
@@ -855,15 +1035,15 @@ function ownerBox(p,i,shop){
 }
 function storeHeader(s){
  let a=s.owners
- return `<div class=panel><div class=info>${s.address?'<span>'+icon('pin')+esc(s.address)+'</span>':''}${s.phone?'<span>'+icon('phone')+phone(s.phone)+'</span>':''}<span>${icon('team')}${countAt(s.id)} ${trans('Active workers')}</span></div>
+ return `<div class=panel><div class=info>${s.logo?logoTag(s):''}${s.address?'<span>'+icon('pin')+esc(s.address)+'</span>':''}${s.phone?'<span>'+icon('phone')+phone(s.phone)+'</span>':''}<span>${icon('team')}${countAt(s.id)} ${trans('Active workers')}</span></div>
  <div class=spread><h2>${trans('Owners')} (${a.length})</h2>${act('editShop','Manage owners','edit','link',s.id)}</div>
  ${a.length?'<div class=owners>'+a.map((p,i)=>ownerBox(p,i)).join('')+'</div>':'<p>'+trans('No owners added yet.')+'</p>'}</div>`+section('Workers')
 }
 function roster(rows){
  return '<div class="panel list">'+rows.map((r,i)=>{
  let former=r.Left,stat=former?'Former':r.Status||'Not recorded'
- let name=avatar(r[names[0]],i)+`<span><b>${esc(r[names[0]])}</b><small>${esc(r.id)}</small></span>`
- return `<div class=roster>${member?'<div class=name>'+name+'</div>':'<button class="name link" data-action="edit" data-id="'+esc(r.id)+'">'+name+'</button>'}
+ let name=(isHead(r)?personIcon(r,i):avatar(r[names[0]],i))+`<span><b>${esc(r[names[0]])}</b><small>${esc(r.id)}</small></span>`
+ return `<div class=roster><div class=identityRow>${member?'<div class=name>'+name+'</div>':'<button class="name link" data-action="edit" data-id="'+esc(r.id)+'">'+name+'</button>'+act('timeline','Timeline','history','timelineLink',r.id)}</div>
  <div class=place>${trans(r.Role||'Worker')}<small>${esc(locate(r))}</small>${!member&&r[names[1]]?'<span class=contact>'+phone(r[names[1]])+'</span>':''}</div>
  ${member?'':`<div class=check><span title="Police verification" class="tag ${stat==='Completed'?'':stat==='Pending'?'amber':'dim'}">${trans(stat==='Completed'?'Verified':stat)}</span></div><div class=row>${!former?act('id','ID card','card','',r.id):''}${act('profile','Print profile','printer','icon',r.id)}${act('edit','View / edit','edit','icon',r.id)}</div>`}</div>${view==='team'?`<div class=teamTools><span>${esc(r.id)}</span>${act('leaveTeam','Remove from team','close','link',r.id)}</div>`:''}`
  }).join('')+'</div>'
@@ -904,7 +1084,7 @@ function teamCards(list,showAdd){
  return `<div class="tiles crews">${list.map((r,i)=>{
  let count=totals.get(r.id)||0
  return `<button class="shop crew" data-action="team" data-id="${esc(r.id)}">
- <span class=crewTop>${avatar(r[names[0]],i)}<span><strong>${esc(r[names[0]])}</strong><small>${esc(r.id)}</small></span></span>
+ <span class=crewTop>${personIcon(r,i)}<span><strong>${esc(r[names[0]])}</strong><small>${esc(r.id)}</small></span></span>
  <span class=crewPlace>${icon(r.store_id?'shop':'gem')}${esc(locate(r))}</span>
  <span class=lower><span class=count>${icon('team')}${count} ${trans(count===1?'team member':'team members')}</span>${icon('right')}</span></button>`
  }).join('')}${showAdd?`<button class="newShop newTeam" data-action="newHead"><span class=tileIcon>${icon('plus')}</span><span>${trans('Add head karigar')}<small>${trans('No shop required')}</small></span></button>`:''}</div>`
@@ -929,9 +1109,9 @@ function directoryResults(){
 function headSummary(leader){
  const rows=membersOf(leader.id),n=rows.filter(active).length
  return `<div class="panel captain">
- <div class="crewTop">${avatar(leader[names[0]])}<div><b>${trans(headRole)} · ${esc(leader.id)}</b>
+ <div class="crewTop">${personIcon(leader,0)}<div><b>${trans(headRole)} · ${esc(leader.id)}</b>
  <div class=crewPlace>${icon(leader.store_id?'shop':'gem')}${esc(locate(leader))}</div></div></div>
- <div class=row>${phone(leader[names[1]])}${act('id','ID card','card','',leader.id)}${act('edit','Edit head','edit','',leader.id)}</div></div>`+
+ <div class=row>${phone(leader[names[1]])}${act('tree','Team tree','team','',leader.id)}${act('id','ID card','card','',leader.id)}${act('edit','Edit head','edit','',leader.id)}</div></div>`+
  section('Team members',`<span class=tag>${n} ${trans('Active')}</span>`)+
  (rows.length>n?`<p class="help formerHint">${trans('Choose All workers to see former team members.')}</p>`:'')
 }
@@ -947,6 +1127,7 @@ function teamAssignments(id){
  if(isHead(leader))assignments(null,leader)
 }
 function teamLinkUpdate(r,leader,unlink){
+ const before={...r}
  const prior=r[names[9]],name=leader[names[0]]
  let msg=unlink?'Left team of '+name:'Joined team of '+name+(prior?' (formerly '+prior+')':'')
  r[names[14]]=[r[names[14]],today()+' · '+msg].filter(Boolean).join('\n')
@@ -954,6 +1135,7 @@ function teamLinkUpdate(r,leader,unlink){
  r[names[9]]=unlink?'':name
  r['Works for']=unlink?(r.store_id?'Jeweller':'Independent'):(r.store_id?'Both':headRole)
  r.changed_at=new Date().toISOString()
+ if(demo)extendHistory(before,r)
  record(unlink?'Left team':'Assigned to head karigar',r.id)
 }
 async function updateTeam(leader,rows,unlink=false){
@@ -1036,7 +1218,7 @@ function ownerField(p={}){
 }
 $('moreOwners').onclick=()=>ownerField().focus()
 function shopForm(s=null,nested=false){
- editingShop=s;fromWorker=nested
+ editingShop=s;fromWorker=nested;logoGeneration++;$('saveShop').disabled=false;setLogo(s?.logo)
  say('shopTitle',tr(s?'Edit shop':'Add jeweller'));say('shopError','')
  $('sname').value=s?.name||'';$('sphone').value=s?.phone||'';$('saddr').value=s?.address||''
  $('ownerFields').replaceChildren()
@@ -1056,10 +1238,10 @@ function shopData(){
  if(owners.some(p=>normalize(p.name)===normalize(person)&&digits(phone)===digits(p.phone)))throw Error('This owner is listed twice.')
  owners.push({name:person,phone})
  }
- return {name,owners,phone:$('sphone').value.trim(),address:$('saddr').value.trim()}
+ return {name,owners,logo:shopLogo,phone:$('sphone').value.trim(),address:$('saddr').value.trim()}
 }
 async function saveShop(removing=false){
- if(busy||member)return
+ if(busy||member||$('saveShop').disabled)return
  let s=editingShop
  if(removing){
  if(!s)return
@@ -1073,7 +1255,7 @@ async function saveShop(removing=false){
  let updated
  if(demo)updated={...info,id:s?.id||newRev(),revision:newRev()}
  else{
- let res=await api.rpc('shop_save',{sid:s?.id||null,expected:s?.revision||null,info,removing})
+ let res=await api.rpc('store_save',{sid:s?.id||null,expected:s?.revision||null,info,removing})
  updated=Array.isArray(res)?res[0]:res
  if(!updated?.id)throw Error('Refresh to check your changes.')
  }
@@ -1121,9 +1303,11 @@ $('assignForm').onsubmit=async e=>{
  try{
  if(!demo)await api.rpc('assign_workers',{sid:s.id,changes:rows.map(({id,revision})=>({id,revision}))})
  for(let r of rows){
+ const before={...r}
  record('Assigned to shop',r.id)
  r[names[14]]=[r[names[14]],locate(r)+' · '+(r.Joined||'—')+' → '+today()].filter(Boolean).join('\n')
  Object.assign(r,{store_id:s.id,[names[8]]:s.name,[names[10]]:s.address,Joined:today(),'Works for':r[names[9]]?'Both':'Jeweller',changed_at:new Date().toISOString()})
+ if(demo)extendHistory(before,r)
  }
  $('assign').close();go('shop',s.id);await reloadAfter();toast(rows.length+' assigned')
  }catch(e){formError('assignError',e.message)}finally{$('assign').inert=false}
@@ -1171,7 +1355,7 @@ function setupProfile(i,store,mode){
  shopOptions(current?.id)
  lastAddress=current?.address||''
  if(i<0){$('f10').value=lastAddress;$('f12').value=today()}
- headChoices(r,mode.leader)
+ headChoices(r,mode.leader);addHistoryFields(r)
  if(current&&['Independent','Head karigar'].includes($('f7').value))$('f7').value=$('f9').value?'Both':'Jeweller'
  workMode()
  Array.from($('edit').querySelectorAll('details')).forEach((d,k)=>d.open=k<2)
@@ -1195,7 +1379,16 @@ async function openFull(id,mode){
  let i=data.findIndex(r=>r.id===id)
  if(i<0)throw Error('Refresh to load the latest worker details.')
  let row=await full(data[i])
- if(mode==='id')await printCards([row]);else if(mode==='profile')await printRows([row],mode);else{data[i]=row;profile(i)}
+ if(mode==='profile')await printRows([row],mode);else{
+ data[i]=row;profile(i)
+ if(mode==='past'||mode==='fix'){
+  for(let box of $('fields').querySelectorAll('details'))box.open=false
+  let target=mode==='past'?$('pastBox'):$('f22').closest('details')
+  target.open=true
+  if(mode==='fix')$('docs').closest('details').open=true
+  target.scrollIntoView({block:'start'})
+ }
+ }
  })
 }
 function changed(){
@@ -1217,39 +1410,94 @@ async function derive(pass,salt){
  const base=await subtle.importKey('raw',enc.encode(pass),'PBKDF2',false,['deriveKey'])
  return subtle.deriveKey({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])
 }
+let exportDay='',backupDays=[]
+function startDownload(day=''){
+ exportDay=day
+ $('exportBox').querySelector('h2').textContent=tr('Encrypted backup')+(day?' · '+formatDay(day):'')
+ $('exportBox').showModal()
+}
+const fetchBackup=(d,rev=null)=>api.rpc('recovery',{day_key:d,ref_id:rev})
+async function backups(){
+ if(member)return
+ backupDays=demo?[{day:today(),workers:data.length,shops:shops.length}]:await fetchBackup(null)
+ const recent=backupDays[0]
+ let message=demo?tr('Demo only. Downloads and restores are disabled.'):!recent?tr('No backup available yet.'):recent.day<shiftDay(-1)?tr('Backup overdue. Download a separate copy.'):tr('Latest backup')+' · '+formatDay(recent.day)
+ put('restoreRows','<p class=backupNote>'+esc(message)+'</p>'+backupDays.map(b=>`<div class="reviewRow archiveRow"><div><b>${formatDay(b.day)}</b><small class=block>${b.workers} ${trans(b.workers===1?'worker':'workers')} · ${b.shops===null?trans('Legacy copy'):b.shops+' '+trans(b.shops===1?'jeweller':'jewellers')}</small></div>
+ <div class=row>${act('pickBackup','Review restore','history','',b.day)}${act('dayFile','Encrypted backup','download','icon',b.day)}</div></div>`).join(''))
+ if(demo)for(let b of $('restoreRows').querySelectorAll('button'))b.disabled=true
+ $('restore').showModal()
+}
+function missingEntries(payload){
+ const rows=Array.isArray(payload)?payload:payload.rows
+ if(payload.mode==='directory'||!Array.isArray(rows))throw Error('Use a full register backup.')
+ let seen=new Set(data.map(r=>r.id)),pending=[]
+ for(let r of rows){
+  if(!r[names[0]]||!r[names[1]])throw Error('Missing worker name or phone.')
+  if(r.id&&seen.has(r.id)||[...data,...pending].some(x=>matchWorker(x,r)==='duplicate'))continue
+  let id=r.id||newId();seen.add(id)
+  let row={...Object.fromEntries(names.map(n=>[n,r[n]??''])),id,head_id:r.head_id||null,files:r.files||{},
+    past_jobs:Array.isArray(r.past_jobs)?r.past_jobs:[],_history:r.work_log||[],_archive:r.card_log||[]}
+  if(findShop(r.store_id))row.store_id=r.store_id
+  pending.push({row,backupRef:r.revision})
+ }
+ let existing=new Set(shops.map(s=>normalize(s.name)))
+ let missing=(payload.shops||[]).filter(s=>s.name&&!findShop(s.id)&&!existing.has(normalize(s.name)))
+ let ordered=orderForRestore(pending.map(p=>p.row),data)
+ const byId=new Map(pending.map(p=>[p.row.id,p]))
+ return {workers:ordered.map(r=>byId.get(r.id)),missing,skipped:rows.length-pending.length}
+}
+async function restoreNew(payload,day=''){
+ if(member||demo)throw Error('Admin required')
+ await sync()
+ let {workers,missing,skipped}=missingEntries(payload)
+ if(!workers.length&&!missing.length)return alert('No missing records. Existing workers and shops have been kept.')
+ let preview=[...missing.map(s=>s.name),...workers.map(w=>w.row[names[0]])].slice(0,6).join(', ')
+ let count=0,stores=0
+ if(!await question(day?'Restore missing records?':'Import encrypted register?',(day?formatDay(day)+' · ':'')+workers.length+' workers with their files and '+missing.length+' shops. '+preview+(missing.length+workers.length>6?'…':'')+'. Existing records stay unchanged ('+skipped+' workers skipped). Restored ID cards need a new serial.','Restore missing'))return
+ try{
+  for(let {name,phone,address,owners,logo} of missing){
+   await api.rpc('store_save',{sid:null,expected:null,info:{name,phone,address,owners,logo:logo||''},removing:false})
+   stores++
+  }
+  for(let {row,backupRef} of workers){
+   if(day)row.files=await fetchBackup(day,backupRef)
+   await api.save(row);count++
+  }
+  alert('Restored '+count+' workers and '+stores+' shops.')
+  $('legacy').close();$('restore').close()
+ }catch(e){throw Error('Restored '+count+' workers and '+stores+' shops before the error. '+e.message)}
+ finally{await sync()}
+}
 $('back').onclick=()=>$('legacy').close()
 $('legacy').onclose=()=>$('importForm').reset()
 $('importForm').onsubmit=e=>{
  e.preventDefault()
  task(async()=>{
- $('legacy').inert=true
- let count=0
- try{
- let bytes=new Uint8Array(await $('source').files[0].arrayBuffer())
- let k=await derive($('old').value,bytes.slice(0,16))
- let payload=JSON.parse(new TextDecoder().decode(await subtle.decrypt({name:'AES-GCM',iv:bytes.slice(16,28)},k,bytes.slice(28))))
- let rows=Array.isArray(payload)?payload:payload.rows
- if(payload.mode==='directory'||!Array.isArray(rows))throw Error('Use a full register backup.')
- await sync()
- let seen=new Set(data.map(r=>r.id)),pending=[]
- for(let r of rows){
- if(!r[names[0]]||!r[names[1]])throw Error('Missing worker name or phone.')
- if(r.id&&seen.has(r.id))continue
- if([...data,...pending].some(x=>matchWorker(x,r)==='duplicate'))continue
- let id=r.id||newId();seen.add(id)
- pending.push({...Object.fromEntries(names.map(n=>[n,r[n]??''])),id,head_id:r.head_id||null,files:r.files||{}})
- }
- let existing=new Set(shops.map(s=>normalize(s.name)))
- let missing=(payload.shops||[]).filter(s=>s.name&&!existing.has(normalize(s.name)))
- if(!pending.length&&!missing.length)return alert('No new records.')
- pending=orderForRestore(pending,data)
- if(!confirm('Import '+pending.length+' workers with documents and '+missing.length+' shops with owners into the shared database? Skipped '+(rows.length-pending.length)+' duplicates.'))return
- for(let {name,phone,address,owners} of missing)await api.rpc('shop_save',{sid:null,expected:null,info:{name,phone,address,owners},removing:false})
- for(let row of pending){row.revision=await api.save(row);count++;data.push(row);record('Imported',row.id)}
- alert('Imported '+count+' workers and '+missing.length+' shops.');$('legacy').close()
- }catch(err){alert('Imported '+count+' records. Check the file and passphrase. '+err.message)}
- finally{$('legacy').inert=false;await sync()}
+  $('legacy').inert=true
+  try{
+   let bytes=new Uint8Array(await $('source').files[0].arrayBuffer())
+   let k=await derive($('old').value,bytes.slice(0,16))
+   let payload=JSON.parse(new TextDecoder().decode(await subtle.decrypt({name:'AES-GCM',iv:bytes.slice(16,28)},k,bytes.slice(28))))
+   await restoreNew(payload)
+  }catch(e){alert(e.name==='OperationError'?'Check the backup file and passphrase.':e.message)}
+  finally{$('legacy').inert=false}
  })
+}
+async function exportArchive(k,salt){
+ let rows=[],allShops
+ if(exportDay){
+  let saved=await fetchBackup(exportDay)
+  for(let {revision,...row} of saved.rows)rows.push({...row,files:await fetchBackup(exportDay,revision)})
+  allShops=saved.shops
+ }else{
+  for(let row of await api.list()){
+   let {loaded,revision,jja_documents,changed_at,...r}=await api.full(row)
+   rows.push(r)
+  }
+  allShops=await api.shops()
+ }
+ let contents=JSON.stringify({mode:'admin',rows,shops:allShops})
+ saveBlob(await encrypted(contents,k,salt),'Jagraon-'+(exportDay||today())+'.jja')
 }
 document.body.insertAdjacentHTML('beforeend','<dialog id=exportBox><form id=exportForm><h2>Encrypted backup</h2><label>Separate backup passphrase<input id=secret type=password required minlength=12></label><label>Repeat passphrase<input id=checkSecret type=password required></label><button class=primary>Download .jja</button> <button type=button id=exitExport>Cancel</button></form></dialog>')
 $('exitExport').onclick=()=>$('exportBox').close()
@@ -1260,9 +1508,7 @@ $('exportForm').onsubmit=e=>{
  task(async()=>{
  $('exportBox').inert=true
  try{
- let s=random(16),k=await derive($('secret').value,s),rows=[]
- for(let row of await api.list()){let {loaded,revision,store_id,changed_at,...r}=await api.full(row);rows.push(r)}
- saveBlob(await encrypted(JSON.stringify({mode:'admin',rows,shops:await api.shops()}),k,s),'Jagraon-'+Date.now()+'.jja')
+ let s=random(16),k=await derive($('secret').value,s);await exportArchive(k,s)
  $('exportBox').close()
  }finally{$('exportBox').inert=false}
  })
@@ -1312,7 +1558,7 @@ function card(r){
  a.className='badge'
  a.innerHTML=`<div class=badgeHead>${icon('gem')}Jagraon Jewellers Association</div>
  <div class=badgeBody><div class=face>${r.sample?samplePic:'No photo'}</div><div class=details><b>${esc(r[names[0]])}</b><span class=role>${esc(r.Role)}</span><span class=place>${esc(locate(r))}</span></div></div>
- <footer><div class=number><span>${r.sample||demo?'SAMPLE ID':'WORKER ID'}</span><b>${esc(r.id)}</b></div><div class=sig><b>BK SINGH</b><span>President</span></div></footer>`
+ <span class=frontSerial>${esc(currentCard(r)?.serial||'SAMPLE')}</span><footer><div class=number><span>${r.sample||demo?'SAMPLE ID':'WORKER ID'}</span><b>${esc(r.id)}</b></div><div class=sig><b>BK SINGH</b><span>President</span></div></footer>`
  if(/^data:image\/(jpeg|png);base64,/.test(src||'')){let im=new Image();im.src=src;im.alt='Worker photo';a.querySelector('.face').replaceChildren(im)}
  return a
 }
@@ -1328,22 +1574,29 @@ function fitCard(a){
 }
 function scaleCards(){
  if(!$('preview').open)return
- for(let box of $('cards').children){
- let a=box.firstChild,s=Math.min(1,$('cards').clientWidth/(85.6*96/25.4))
+ let s=Math.min(1,$('cards').clientWidth/(85.6*96/25.4))
+ for(let box of $('cards').querySelectorAll('.cardWrap')){
+ let a=box.firstChild
  a.style.transform='scale('+s+')';box.style.width=(85.6*s)+'mm';box.style.height=(54*s)+'mm'
  }
 }
 window.addEventListener('resize',scaleCards)
 async function printCards(rows){
- let selected=rows.filter(active)
+ let selected=rows.filter(r=>r.sample&&!demo||validCard(r))
  if(!selected.length)return alert('No active workers in this selection.')
  if(selected.length>50)return alert('Filter the list to 50 active workers or fewer before printing.')
  let wrap=$('cards'),note=$('printingNote')
- wrap.replaceChildren()
+ wrap.replaceChildren();previewSet=[];wrap.dataset.mode='pairs'
  let cards=[]
  for(let r of selected){
  let fresh=r.sample&&!demo?r:await full(r)
- let box=document.createElement('div');box.className='cardWrap';let a=card(fresh);box.append(a);cards.push(a);wrap.append(box)
+ previewSet.push(fresh)
+ let pair=document.createElement('div');pair.className='cardPair'
+ let a=card(fresh);cards.push(a)
+ for(let side of [a,cardBack(fresh)]){
+  let box=document.createElement('div');box.className='cardWrap';box.append(side);pair.append(box)
+ }
+ wrap.append(pair)
  }
  $('printNow').disabled=true;$('preview').showModal()
  $('preview').querySelector('.content').scrollTop=0
@@ -1352,33 +1605,372 @@ async function printCards(rows){
  await document.fonts.ready
  if(!$('preview').open)return
  let overflow=cards.map(fitCard).map((ok,i)=>ok?'':selected[i].id).filter(Boolean)
+ wrap.dataset.mode=$('sides').value
  scaleCards()
- note.textContent=overflow.length?'Shorten the name or workplace to fit the card for '+overflow.join(', ')+'.':'A4 · Actual size (100%) · Headers and footers off. Cut along the card borders.'
+ note.textContent=overflow.length?'Shorten the name or workplace to fit the card for '+overflow.join(', ')+'.':printHint()
  $('printNow').disabled=!!overflow.length
  }catch{note.textContent='Photo could not load. Check the profile before printing.'}
 }
 $('closePreview').onclick=()=>$('preview').close()
-$('preview').onclose=()=>$('cards').replaceChildren()
-$('printNow').onclick=async()=>{
- let p=$('paper');p.replaceChildren();let sheet
- Array.from($('cards').querySelectorAll('.badge')).forEach((a,i)=>{
- if(i%8===0){sheet=document.createElement('section');sheet.className='sheet';p.append(sheet)}
- let copy=a.cloneNode(true);copy.style.transform='';sheet.append(copy)
- })
- $('preview').close()
- try{await Promise.all(Array.from(p.querySelectorAll('img'),im=>im.decode()));window.print()}catch{p.replaceChildren();alert('Photo unavailable. Please try again.')}
-}
+$('preview').onclose=()=>{$('cards').replaceChildren();previewSet=[]}
 window.addEventListener('afterprint',()=>$('paper').replaceChildren())
-$('sample').onclick=()=>printCards([sampleWorker()])
+$('sample').onclick=()=>printCards([{...sampleWorker(),card_log:[{serial:'SAMPLE-ABC123',issued:today(),expires:shiftDay(365),status:'active'}]}])
+let shopLogo='',logoGeneration=0,installPrompt
+const safePhoto=src=>typeof src==='string'&&/^data:image\/(png|jpeg);base64,[a-zA-Z0-9+/=]+$/.test(src)
+const logoTag=s=>safePhoto(s.logo)?`<img class=storeLogo alt="" src="${s.logo}">`:`<span class=monogram>${initials(s.name)}</span>`
+function setLogo(src){
+ shopLogo=safePhoto(src)?src:''
+ $('logoPick').value='';$('dropLogo').hidden=!shopLogo
+ put('logoView',shopLogo?logoTag({logo:shopLogo}):icon('shop'))
+}
+$('dropLogo').onclick=()=>{logoGeneration++;setLogo('');$('saveShop').disabled=false}
+$('logoPick').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return
+ const generation=++logoGeneration
+ let temp=URL.createObjectURL(file)
+ $('saveShop').disabled=true
+ try{
+  if(file.size>8000000||!['image/jpeg','image/png','image/webp'].includes(file.type))throw Error()
+  const im=new Image();im.src=temp;await im.decode()
+  if(generation!==logoGeneration||!$('shopEdit').open)return
+  const canvas=document.createElement('canvas')
+  const scale=Math.min(216/im.naturalWidth,216/im.naturalHeight,1)
+  canvas.width=Math.max(1,Math.round(im.naturalWidth*scale))
+  canvas.height=Math.max(1,Math.round(im.naturalHeight*scale))
+  const ctx=canvas.getContext('2d');ctx.fillStyle='white';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(im,0,0,canvas.width,canvas.height)
+  let output=canvas.toDataURL('image/jpeg',.86)
+  if(!safePhoto(output)||output.length>80000)throw Error()
+  setLogo(output);say('shopError','')
+ }catch{if(generation===logoGeneration)formError('shopError','Select a JPG, PNG or WebP logo up to 8 MB.')}
+ finally{URL.revokeObjectURL(temp);if(generation===logoGeneration)$('saveShop').disabled=false}
+}
+function personIcon(r,i){
+ if(member)return avatar(r[names[0]],i)
+ let picture=safePhoto(r.files?.Photo)?`<img alt="" src="${r.files.Photo}">`:r.sample?samplePic:''
+ if(picture)return `<span class="avatar portrait">${picture}</span>`
+ if(isHead(r)&&checkFiles(r).includes('Photo'))return `<span class="avatar portrait v${i%5}" data-portrait="${esc(r.id)}">${initials(r[names[0]])}</span>`
+ return avatar(r[names[0]],i)
+}
+const pictureCache=new Map()
+async function reveal(el){
+ const r=getWorker(el.dataset.portrait)
+ if(member||demo||!r||!active(r)||$('desk').hidden)return
+ let key=r.id+'-'+r.revision
+ if(!pictureCache.has(key)){
+  if(pictureCache.size>=40)pictureCache.delete(pictureCache.keys().next().value)
+  pictureCache.set(key,api.photo(r.id))
+ }
+ try{
+  const pic=await pictureCache.get(key)
+  if(el.isConnected&&safePhoto(pic)){let img=new Image();img.alt='';img.src=pic;el.replaceChildren(img)}
+ }catch{pictureCache.delete(key)}
+}
+const lazyPortrait='IntersectionObserver' in window?new IntersectionObserver(list=>list.forEach(item=>{if(item.isIntersecting){lazyPortrait.unobserve(item.target);reveal(item.target)}})):null
+new MutationObserver(()=>{
+ for(let el of document.querySelectorAll('[data-portrait]:not([data-observed])')){
+  el.dataset.observed='1';if(lazyPortrait)lazyPortrait.observe(el);else reveal(el)
+ }
+}).observe(document.body,{childList:true,subtree:true})
+function drawTree(r,previous=new Set()){
+ if(previous.has(r.id))return ''
+ const branch=new Set(previous);branch.add(r.id)
+ let children=membersOf(r.id).filter(active).sort(byName)
+ return `<li><div class=treeLine>${personIcon(r,1)}<div><b>${esc(r[names[0]])}</b><small class=block>${esc(r.id)} · ${trans(r.Role)}${r[names[8]]?' · '+esc(r[names[8]]):''}</small></div>
+ ${children.length?'':act('edit','View / edit','edit','icon',r.id)}</div>
+ ${children.length?`<details ${branch.size===1?'open':''}><summary>${children.length} ${trans(children.length===1?'team member':'team members')}</summary><ul>${children.map(c=>drawTree(c,branch)).join('')}</ul></details>`:''}</li>`
+}
+function treeView(r){
+ say('historyTitle',tr('Team tree'))
+ put('historyList','<ul class=tree>'+drawTree(r)+'</ul>')
+ $('activityDlg').showModal()
+}
+shapes.moon='M20 15A9 9 0 0 1 9 3a9 9 0 1 0 11 12Z'
+shapes.sun='M17 12a5 5 0 1 1-10 0 5 5 0 1 1 10 0M12 1v3m0 16v3M1 12h3m16 0h3M4 4l2 2m12 12 2 2m0-16-2 2M6 18l-2 2'
+function theme(dark){
+ document.documentElement.classList.toggle('dark',dark)
+ const title=dark?'Light mode':'Dark mode'
+ $('theme').setAttribute('aria-label',title);$('theme').title=title
+ put('theme',icon(dark?'sun':'moon'))
+}
+$('theme').onclick=()=>{
+ let dark=!document.documentElement.classList.contains('dark')
+ theme(dark)
+ try{localStorage.setItem('jja-mode',dark?'dark':'light')}catch{}
+}
+try{theme(localStorage.getItem('jja-mode')==='dark')}catch{theme(false)}
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e})
+window.addEventListener('appinstalled',()=>{installPrompt=null;toast(tr('Register installed'))})
+async function installApp(){
+ if(installPrompt){
+  const prompt=installPrompt;installPrompt=null
+  try{await prompt.prompt();await prompt.userChoice;return}catch{}
+ }
+ const installed=matchMedia('(display-mode: standalone)').matches||navigator.standalone
+ say('installCopy',installed?'The register is already running as an app.':tr('Open this page in your phone browser. On Android, use the browser menu and choose Add to Home screen or Install app. On iPhone, open Safari, tap Share, then Add to Home Screen. Internet is required to sign in and load records.'))
+ $('installBox').showModal()
+}
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('./sw.js',{scope:'./',updateViaCache:'none'}).catch(()=>{})
+function demoExtras(){
+ data.forEach((r,i)=>{
+  r.loaded=true;r.Joined='2025-08-01';r.work_log=i===0?[{role:'Karigar',shop:'Moonstone Workshop',start:'2021-06-15',end:'2025-08-01'}]:[]
+  r.card_log=i===1?[{serial:'DEMO-LOST-01',status:'lost',issued:'2025-12-01',closed:shiftDay(-2)}]:[{serial:'DEMO-'+String(i+1).padStart(4,'0'),status:'active',issued:'2025-12-01',expires:shiftDay(i===0?8:160)}]
+  if(i===3)r['Review due']=shiftDay(4)
+  r.exampleDocs=i===0?['Masked Aadhaar','Police verification']:i<6?['Masked Aadhaar']:[]
+ })
+}
+function refreshDates(){
+ if(!$('gate').hidden||busy||member)return
+ if(view==='home')draw()
+ if($('hub').open)showAlerts()
+ if($('cardDesk').open&&getWorker(managing))cardManager(getWorker(managing))
+}
+let dateMarker=today()
+setInterval(()=>{if(dateMarker!==today()&&!busy){dateMarker=today();refreshDates()}},60000)
+const formatDay=d=>{
+ if(!d)return '—'
+ let t=new Date(String(d).slice(0,10)+'T12:00:00Z')
+ return isNaN(t)?'—':t.toLocaleDateString(['en-IN','pa-IN','hi-IN'][$('lang').selectedIndex],{day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Kolkata'})
+}
+const shiftDay=n=>{let dt=new Date(today()+'T12:00:00Z');dt.setUTCDate(dt.getUTCDate()+n);return dt.toISOString().slice(0,10)}
+const placement=(r,end=r.Left)=>({start:r.Joined,end,shop:r[names[8]],head:r[names[9]],role:r.Role,mode:r['Works for']})
+function extendHistory(r,next){
+ if(!r)return
+ let log=[...(r.work_log||[])]
+ if(demo&&r.sample){next.sample=true;next.exampleDocs=r.exampleDocs}
+ if((r.head_id||null)!==(next.head_id||null)||(r.store_id||null)!==(next.store_id||null)||r.Role!==next.Role||r['Works for']!==next['Works for']||r.Left&&!next.Left){
+  if(!next.Joined||r.Joined===next.Joined)next.Joined=[r.Joined,r.Left,today()].filter(Boolean).sort().pop()
+  log.push(placement(r,r.Left||next.Joined))
+ }
+ next.work_log=log
+ next.card_log=(r.card_log||[]).map(c=>c.status==='active'&&next.Left?{...c,status:'void',closed:today()}:c)
+}
+function lineHistory(r){
+ let list=[{...placement(r),current:active(r)},...(r.work_log||[]),...(r.past_jobs||[])]
+ .filter(x=>x&&typeof x==='object').sort((a,b)=>Number(!!b.current)-Number(!!a.current)||String(b.end||b.start||'').localeCompare(String(a.end||a.start||'')))
+ return `<ol class=jobList>${list.map(p=>`<li><div class=jobDate>${p.start?esc(formatDay(p.start)):trans('Start unknown')} – ${p.current?trans('Present'):esc(formatDay(p.end))}</div>
+ <b>${esc(p.shop||p.head||tr(p.mode||'Independent'))}</b>
+ <div>${trans(p.role||'Worker')}${p.head&&p.shop?' · '+trans('Head karigar')+' '+esc(p.head):p.head?' · '+trans('Head karigar'):''}</div></li>`).join('')}</ol>`+
+ (r[names[14]]?`<details><summary>${trans('Work notes')}</summary><p class=notes>${esc(r[names[14]])}</p></details>`:'')
+}
+function timeline(r){
+ put('timelineContent',`<div class="crewTop">${personIcon(r,0)}<div><b>${esc(r[names[0]])}</b><small class=block>${esc(r.id)}</small></div></div>`+lineHistory(r))
+ $('editPast').onclick=()=>{$('timelineBox').close();openFull(r.id,'past')}
+ $('timelineBox').showModal();$('timelineContent').scrollTop=0
+}
+function earlier(p={}){
+ let el=document.createElement('div');el.className='previousJob'
+ el.innerHTML=`<div class=spread><b>${trans('Previous job')}</b><button type=button class=icon aria-label="Remove previous job">${icon('close')}</button></div>
+ <div class=grid>${[['shop','Shop or employer'],['role','Role'],['start','Joined'],['end','Left']].map(([field,label],i)=>`<label>${trans(label)}<input type=${i<2?'text':'date'} maxlength=150 data-part="${field}" value="${esc(p[field])}" ${i===1?'':'required'}></label>`).join('')}</div>`
+ el.querySelector('button').onclick=()=>el.remove()
+ for(let input of el.querySelectorAll('input'))input.oninvalid=()=>$('pastBox').open=true
+ $('jobs').append(el)
+ return el
+}
+function collectHistory(r){
+ r.past_jobs=Array.from($('jobs').children,el=>Object.fromEntries(Array.from(el.querySelectorAll('input'),input=>[input.dataset.part,input.value.trim()])))
+ if(r.past_jobs.some(p=>!p.shop||!p.start||!p.end||p.end<p.start||p.end>today())){formError('editError',tr('Check the employer and dates for each previous job.'));return false}
+ if(r['Review due']&&r['Verification date']&&r['Review due']<r['Verification date']){formError('editError',tr('The review date must be on or after the verification date.'));return false}
+ return true
+}
+$('addPast').onclick=()=>earlier().querySelector('input').focus()
+const currentCard=r=>r.card_log?.at(-1)
+const statusText={active:'Valid',lost:'Lost',void:'Cancelled',replaced:'Replaced',expired:'Expired',none:'Not issued'}
+const statusOf=c=>!c?'none':c.status==='active'&&c.expires&&c.expires<today()?'expired':c.status
+const checkFiles=r=>[...new Set([...(r.loaded?Object.keys(r.files||{}):(r.jja_documents||[]).map(x=>x.kind)),...(demo&&r.sample?['Photo',...(r.exampleDocs||[])]:[])])]
+const missingDocs=r=>['Photo','Masked Aadhaar','Police verification'].filter(k=>!checkFiles(r).includes(k))
+function needs(r){
+ if(!active(r))return {}
+ let end=shiftDay(30),issues={},c=currentCard(r),state=statusOf(c)
+ if(r.Status!=='Completed')issues.police=tr('Police verification')+' · '+tr(r.Status||'Not recorded')
+ if(r['Review due']&&r['Review due']<=end)issues.police=tr('Police review')+' · '+tr(r['Review due']<today()?'Overdue':'Due')+' '+formatDay(r['Review due'])
+ let files=missingDocs(r)
+ if(files.length)issues.docs=tr('Missing')+' · '+files.map(tr).join(', ')
+ if(state==='lost')issues.lost=tr('Card reported lost')
+ if(state==='expired'||state==='active'&&c.expires&&c.expires<=end)issues.expiry=tr(state==='expired'?'Expired':'Expires')+' · '+formatDay(c.expires)
+ return issues
+}
+const categories={police:'Police checks',docs:'Missing documents',expiry:'ID expiry',lost:'Lost cards'}
+function watchPanel(){
+ let all=data.filter(active).map(needs),n=all.filter(o=>Object.keys(o).length).length
+ return `<section class=watch><div class=spread><h3>${trans('Reminders')} <small>· ${n} ${trans(n===1?'worker':'workers')}</small></h3>${act('hub','View all','right','link')}</div>
+ <div class=signalGrid>${Object.entries(categories).map(([key,name],i)=>{
+ let count=all.filter(o=>o[key]).length
+ return `<button class="signal ${count?'lit':''}" data-action=hub data-id="${key}"><span>${icon(['owners','upload','history','card'][i])}${trans(name)}</span><b>${count}</b></button>`
+ }).join('')}</div></section>`
+}
+let hubKey='all'
+function showHub(key='all'){
+ hubKey=key||'all';$('hubQ').value=''
+ $('hubQ').placeholder=tr('Name, phone, ID or card serial')
+ showAlerts()
+ $('hub').showModal();$('hub').querySelector('.content').scrollTop=0
+}
+function showAlerts(){
+ const center=hubKey==='serial'
+ say('hubTitle',tr(center?'ID card management':'Reminders'))
+ put('hubTabs',Object.entries({all:'All reminders',...categories,serial:'All ID cards'}).map(([k,v])=>`<button data-filter="${k}" aria-pressed="${hubKey===k}">${trans(v)}</button>`).join(''))
+ const term=$('hubQ').value
+ let rows=data.filter(r=>matches(r,term)||(r.card_log||[]).some(c=>match(term,c.serial)))
+ .map(r=>({r,issues:needs(r)})).filter(o=>center||(hubKey==='all'?Object.keys(o.issues).length:o.issues[hubKey])).sort((a,b)=>byName(a.r,b.r))
+ say('hubCount',rows.length+' '+tr(rows.length===1?'worker':'workers')+(center?'':' · '+tr('Due dates include the next 30 days.')))
+ put('hubRows',rows.map(({r,issues})=>{
+ const history=(r.card_log||[]).slice().reverse()
+ return `<div class=reviewRow><div><b>${esc(r[names[0]])}</b><small class=block>${esc(r.id)} · ${esc(locate(r))}</small>
+ ${center?history.map(c=>`<div class=serialLine>${esc(c.serial)} · ${trans(statusText[statusOf(c)]||'Cancelled')}</div>`).join('')||trans('Not issued'):Object.values(issues).map(s=>'<div class=reminder>'+esc(s)+'</div>').join('')}</div>
+ <div class=row>${center?'':act('fix','Review','edit','',r.id)}${act('manage','ID card','card','',r.id)}</div></div>`
+ }).join('')||empty(term?'No matches found':center?'No workers yet':'No reminders due'))
+}
+$('hubQ').oninput=showAlerts
+$('hubTabs').onclick=e=>{let b=e.target.closest('button');if(b){hubKey=b.dataset.filter;showAlerts()}}
+function addHistoryFields(r){
+ $('jobs').replaceChildren()
+ for(let p of r.past_jobs||[])earlier(p)
+ put('recorded',r.id?lineHistory({...r,past_jobs:[],[names[14]]:''}):'')
+}
+let managing='',issueBatch=[],policy='issue',issueDone,previewSet=[]
+const validCard=r=>active(r)&&statusOf(currentCard(r))==='active'
+function cardManager(r){
+ managing=r.id
+ let c=currentCard(r),state=statusOf(c)
+ let history=(r.card_log||[]).slice().reverse()
+ let label=c?state==='expired'?'Renew card':'Replace card':'Issue card'
+ put('manageBody',`<div class=crewTop>${personIcon(r,1)}<div><b>${esc(r[names[0]])}</b><small class=block>${esc(r.id)} · ${esc(locate(r))}</small></div></div>
+ <section class="cardStatus ${state}"><div class=spread><h3>${active(r)?trans(statusText[state]):trans('Former')}</h3>${icon('card')}</div>
+ <div class=serial>${esc(c?.serial||tr('No serial number'))}</div>
+ <small>${c?trans('Issued')+' '+formatDay(c.issued)+(c.expires?' · '+trans('Valid through')+' '+formatDay(c.expires):''):trans('Issue a numbered card to print it. You can also report an older unnumbered card lost.')}</small></section>
+ <div class="row cardOps">${active(r)?(validCard(r)?act('previewOne','Preview & print','printer','primary',r.id):'')+
+ act('makeID',label,'card',validCard(r)?'':'primary',r.id)+
+ (['none','active','expired'].includes(state)?act('lostID','Report lost','close','danger',r.id)+act('voidID','Cancel card','','link',r.id):''):''}</div>
+ ${history.length?section('Card history')+history.map(x=>`<div class=datum><div><b class=serialLine>${esc(x.serial)}</b><small class=block>${formatDay(x.issued)}${x.closed?' – '+formatDay(x.closed):x.expires?' · '+trans('Expires')+' '+formatDay(x.expires):''}</small></div><span class="tag ${statusOf(x)==='active'?'':'amber'}">${trans(statusText[statusOf(x)])}</span></div>`).join(''):''}`)
+ if(!$('cardDesk').open)$('cardDesk').showModal()
+ $('manageBody').scrollTop=0
+}
+function askIssue(rows,op,done){
+ if(!rows.length||rows.length>50)return alert('Select 1 to 50 workers.')
+ issueBatch=rows;policy=op;issueDone=done
+ let title=op==='replace'?'Replace card':rows.length===1?'Issue card':'Issue cards'
+ say('issueTitle',tr(title));say('issueOK',tr(title))
+ say('issueFor',rows.map(r=>r[names[0]]+' · '+r.id).join(', ')+(op==='replace'?' — '+tr('The old serial will stay invalid. A new serial will be issued.'):''))
+ $('validTo').value='';$('validTo').min=shiftDay(1)
+ $('issue').showModal()
+}
+async function cardChange(rows,op,expiry=null){
+ if(member||!rows.length||!$('gate').hidden)return
+ let changed
+ if(demo){
+  changed=rows.map(r=>{
+   let log=(r.card_log||[]).map(c=>({...c})),c=log.at(-1)
+   if(!c&&['lost','cancel'].includes(op)){c={serial:'LEGACY',status:'active'};log.push(c)}
+   if(c?.status==='active')Object.assign(c,{status:op==='lost'?'lost':op==='cancel'?'void':'replaced',closed:today()})
+   if(['issue','replace'].includes(op))log.push({serial:newRev().replaceAll('-','').slice(0,16).toUpperCase(),status:'active',issued:today(),expires:expiry})
+   record('Card '+op,r.id)
+   return {id:r.id,revision:newRev(),card_log:log}
+  })
+ }else changed=await api.rpc('cards',{changes:rows.map(({id,revision})=>({id,revision})),operation:op,valid_until:expiry})
+ for(let r of changed)Object.assign(getWorker(r.id),r)
+ draw()
+ if($('hub').open)showAlerts()
+ if($('cardDesk').open)cardManager(getWorker(managing))
+}
+$('issueForm').onsubmit=async e=>{
+ e.preventDefault()
+ if(busy)return
+ let batch=issueBatch,expiry=$('validTo').value||null,op=policy,done=issueDone
+ if(expiry&&expiry<=today())return alert('Choose a future expiry date.')
+ await task(async()=>{
+  $('issue').inert=true
+  try{await cardChange(batch,op,expiry);$('issue').close();if(done)await done()}finally{$('issue').inert=false}
+ })
+}
+async function blockCard(r,op){
+ let lost=op==='lost'
+ if(await question(lost?'Report lost?':'Cancel card?',r[names[0]]+' · '+(currentCard(r)?.serial||r.id)+' — '+tr('This card will be invalid. The worker record will be kept.'),lost?'Report lost':'Cancel card')){
+  await task(()=>cardChange([r],op))
+ }
+}
+async function prepareCards(rows){
+ let live=rows.filter(active),eligible=live.filter(validCard),pending=live.filter(r=>!currentCard(r))
+ if(live.length>50)return alert('Filter the list to 50 active workers or fewer before printing.')
+ if(!live.length)return alert('No active workers selected.')
+ let excluded=live.length-eligible.length-pending.length
+ if(excluded&&!await question('Inactive cards',excluded+(excluded===1?' lost, cancelled or expired card':' lost, cancelled or expired cards')+' will be skipped. Use ID card management to issue replacements.'))return
+ if(pending.length){
+  if(!eligible.length)return askIssue(pending,'issue',()=>printCards(live.filter(validCard)))
+  if(await question('Include new cards?',pending.length+' workers have no numbered card. Continue to issue them, or cancel to print only the '+eligible.length+' valid cards.','Issue cards'))return askIssue(pending,'issue',()=>printCards(live.filter(validCard)))
+ }
+ if(eligible.length)await task(()=>printCards(eligible))
+}
+function cardBack(r){
+ let c=currentCard(r)||{}
+ const a=document.createElement('article')
+ a.className='badge reverse'
+ a.innerHTML=`<div class=badgeHead>${icon('gem')}Jagraon Jewellers Association</div>
+ <div class=backBody><div class=backRow><div><small>${demo||r.sample?'SAMPLE SERIAL':'CARD SERIAL'}</small><b>${esc(c.serial||'SAMPLE')}</b></div><div><small>WORKER ID</small><b>${esc(r.id)}</b></div></div>
+ <div class=backRow><div><small>ISSUED</small><b>${formatDay(c.issued)}</b></div><div><small>VALID THROUGH</small><b>${c.expires?formatDay(c.expires):'No expiry set'}</b></div></div>
+ <div class=backNote>If found, please return this card to the Jagraon Jewellers Association, Jagraon, Punjab. Verify the serial with the association before accepting this card.</div></div>
+ <div class=backFoot>ASSOCIATION ID &nbsp; · &nbsp; NOT A GOVERNMENT ID</div>`
+ return a
+}
+function printHint(){
+ return {pairs:'Print single-sided. Cut out each side and join the two pieces back to back.',duplex:'Two-sided printing. Flip on the long edge. Test one sheet before a full batch.',front:'Fronts only. Up to eight cards per page.',back:'Backs only. Up to eight cards per page.'}[$('sides').value]+' A4 · Actual size (100%) · Headers and footers off.'
+}
+$('sides').onchange=()=>{
+ $('cards').dataset.mode=$('sides').value
+ if(!$('printNow').disabled)say('printingNote',printHint())
+}
+function sheetPlan(pairs,mode){
+ const sheets=[]
+ let n=mode==='pairs'?4:8
+ for(let i=0;i<pairs.length;i+=n){
+  const batch=pairs.slice(i,i+n)
+  if(mode==='pairs')sheets.push(batch.flat())
+  else if(mode==='duplex'){
+   sheets.push(batch.map(pair=>pair[0]))
+   const backs=[]
+   for(let j=0;j<batch.length;j+=2)backs.push(batch[j+1]?.[1]||null,batch[j][1])
+   sheets.push(backs)
+  }else sheets.push(batch.map(pair=>pair[mode==='front'?0:1]))
+ }
+ return sheets
+}
+$('printNow').onclick=async()=>{
+ let p=$('paper'),mode=$('sides').value
+ $('printNow').disabled=true
+ try{
+  if(!demo&&$('gate').hidden){
+   const latest=await api.list()
+   if(previewSet.some(row=>!latest.some(c=>row.id===c.id&&row.revision===c.revision&&validCard(c))))throw Error('A card changed. Close the preview and refresh before printing.')
+  }
+  const pairs=Array.from($('cards').children).map(box=>Array.from(box.querySelectorAll('.badge')))
+  if(!$('preview').open||!pairs.length)return
+  p.replaceChildren()
+  for(let page of sheetPlan(pairs,mode)){
+   let sheet=document.createElement('section');sheet.className='sheet';p.append(sheet)
+   for(let a of page){
+    let copy=a?a.cloneNode(true):document.createElement('div');copy.style.transform='';sheet.append(copy)
+   }
+  }
+  await Promise.all(Array.from(p.querySelectorAll('img'),im=>im.decode()))
+  if(!$('preview').open){p.replaceChildren();return}
+  $('preview').close()
+  for(let id of ['cardDesk','hub'])if($(id).open)$(id).close()
+  window.print()
+ }catch(e){p.replaceChildren();say('printingNote',e.message||'Photo unavailable. Please try again.')}
+ finally{if($('preview').open)$('printNow').disabled=false}
+}
 function toolPage(){
  let entries=[
+ ['hub','Reminders','Review police checks, missing documents and card expiry dates.','owners'],
+ ['cardHub','ID card management','Issue cards, report a loss and look up current or previous serials.','card'],
+ ['snapshots','Automatic backups','Review daily recovery copies and restore missing records.','history'],
+ ['install','Install register','Keep the register on your phone or desktop home screen.','download'],
  ['backup','Encrypted backup','Download shops, owners, workers and documents in a protected .jja file.','download'],
  ['import','Import .jja','Restore missing shops and workers. Existing entries are skipped.','upload'],
  ['history','Activity history','Review the most recent changes to the register.','history'],
  ['permissions','Member access','Approve or revoke read-only access to the active work directory.','team'],
  ['enroll','Two-step verification','Set up an authenticator app for your account.','lock'],
  ['idsAll','Print IDs','Prepare cards for all active workers, up to 50 at a time.','card']]
- put('body','<div class=toolgrid>'+entries.map(([k,t,help,ic],i)=>`<button class=tool data-action="${k}" ${demo&&!['history','idsAll'].includes(k)?'disabled':''}><span class="tileIcon v${i%5}">${icon(ic)}</span><span><b>${trans(t)}</b><small>${esc(help)}</small></span>${icon('right')}</button>`).join('')+'</div>')
+ put('body','<div class=toolgrid>'+entries.map(([k,t,help,ic],i)=>`<button class=tool data-action="${k}" ${demo&&!['history','idsAll','hub','cardHub','snapshots','install'].includes(k)?'disabled':''}><span class="tileIcon v${i%5}">${icon(ic)}</span><span><b>${trans(t)}</b><small>${esc(help)}</small></span>${icon('right')}</button>`).join('')+'</div>')
 }
 async function activity(){
  let items=demo?eventsList:await api.rpc('recent')
@@ -1400,6 +1992,23 @@ document.addEventListener('click',e=>{
  if(k==='refresh')return task(async()=>{await sync();toast('Register refreshed')})
  if(k==='prev'||k==='next'){page+=k==='next'?1:-1;results();$('q').scrollIntoView({block:'center'});return}
  if(member)return
+ if(k==='hub'||k==='cardHub')return showHub(k==='cardHub'?'serial':id)
+ if(k==='install')return installApp()
+ if(k==='timeline')return timeline(getWorker(id))
+ if(k==='tree')return treeView(getWorker(id))
+ if(k==='fix'){$('hub').close();return openFull(id,'fix')}
+ if(k==='id'||k==='manage')return cardManager(getWorker(id))
+ if(k==='makeID'){const r=getWorker(id);return askIssue([r],currentCard(r)?'replace':'issue')}
+ if(k==='lostID'||k==='voidID')return blockCard(getWorker(id),k==='lostID'?'lost':'cancel')
+ if(k==='previewOne')return task(async()=>{
+  const r=getWorker(id)
+  if(!validCard(r))throw Error('Please refresh and check the current card.')
+  await printCards([r])
+ })
+ if(k==='snapshots')return task(backups)
+ if(k==='dayFile'&&!demo)return startDownload(id)
+ if(k==='pickBackup'&&!demo)return task(async()=>{await restoreNew(await fetchBackup(id),id)})
+ if(k==='edit'&&$('activityDlg').open)$('activityDlg').close()
  if(Object.hasOwn(navs,k))return go(k)
  if(k==='owners')return ownersList()
  if(k==='team')return go('team',id)
@@ -1413,13 +2022,13 @@ document.addEventListener('click',e=>{
  if(k==='editShop')return shopForm(findShop(id))
  if(k==='assign')return assignments(findShop(id))
  if(k==='add')return profile(-1,findShop(id))
- if(['id','profile','edit'].includes(k))return openFull(id,k)
- if(k==='ids'||k==='idsAll')return task(()=>printCards(k==='ids'?visibleRows:data))
+ if(['profile','edit'].includes(k))return openFull(id,k)
+ if(k==='ids'||k==='idsAll')return prepareCards(k==='ids'?visibleRows:data)
  if(k==='report')return printRows(visibleRows,'report')
  if(k==='csv')return csvExport()
  if(k==='history')return task(activity)
  if(demo)return
- if(k==='backup')$('exportBox').showModal()
+ if(k==='backup')startDownload()
  if(k==='import')$('legacy').showModal()
  if(k==='permissions')$('permissions').showModal()
  if(k==='enroll')task(api.enroll)
@@ -1451,7 +2060,7 @@ function showDemo(){
   Object.assign(r,{store_id:null,[names[8]]:'',[names[10]]:'','Works for':'Independent'})
  }
  for(let i of [4,8,0])teamLinkUpdate(data[i],leader,false)
- record('Demo opened','Sample data');unlock()
+ demoExtras();record('Demo opened','Sample data');unlock()
 }
 $('tryDemo').onclick=showDemo
 $('exitDemo').onclick=()=>location.reload()
@@ -1486,7 +2095,46 @@ $('start').onsubmit=async e=>{
  }catch(err){say('status',err.message)}
  finally{$('pw').value='';$('pw').type='password';$('showPass').setAttribute('aria-label','Show password');$('gate').inert=false;busy=false}
 }
-for(let l of `Teams|ਟੀਮਾਂ|टीमें
+for(let l of `Employment timeline|ਰੁਜ਼ਗਾਰ ਦਾ ਇਤਿਹਾਸ|रोज़गार का इतिहास
+Timeline|ਕੰਮ ਦਾ ਇਤਿਹਾਸ|कार्य इतिहास
+Previous job|ਪਿਛਲਾ ਕੰਮ|पिछला काम
+Add previous job|ਪਿਛਲਾ ਕੰਮ ਜੋੜੋ|पिछला काम जोड़ें
+Edit work history|ਕੰਮ ਦਾ ਵੇਰਵਾ ਸੋਧੋ|कार्य इतिहास बदलें
+Shop or employer|ਦੁਕਾਨ ਜਾਂ ਮਾਲਕ|दुकान या मालिक
+Present|ਹੁਣ ਤੱਕ|अब तक
+Review due|ਅਗਲੀ ਜਾਂਚ ਦੀ ਮਿਤੀ|अगली जाँच की तारीख
+Reminders|ਯਾਦ ਦਿਹਾਨੀਆਂ|अनुस्मारक
+Police checks|ਪੁਲਿਸ ਜਾਂਚ|पुलिस जाँच
+Missing documents|ਅਧੂਰੇ ਦਸਤਾਵੇਜ਼|अधूरे दस्तावेज़
+Police review|ਪੁਲਿਸ ਜਾਂਚ|पुलिस जाँच
+Lost cards|ਗੁੰਮ ਹੋਏ ਕਾਰਡ|खोए कार्ड
+ID expiry|ਮਿਆਦ|कार्ड की अवधि
+ID card management|ਪਛਾਣ ਪੱਤਰ ਪ੍ਰਬੰਧਨ|पहचान पत्र प्रबंधन
+Issue card|ਕਾਰਡ ਜਾਰੀ ਕਰੋ|कार्ड जारी करें
+Report lost|ਗੁੰਮ ਦਰਜ ਕਰੋ|खोया दर्ज करें
+Replace card|ਨਵਾਂ ਕਾਰਡ ਦਿਓ|नया कार्ड दें
+Cancel card|ਕਾਰਡ ਰੱਦ ਕਰੋ|कार्ड रद्द करें
+Preview & print|ਦੇਖੋ ਅਤੇ ਛਾਪੋ|देखें और छापें
+Card history|ਕਾਰਡ ਇਤਿਹਾਸ|कार्ड इतिहास
+Automatic backups|ਆਟੋਮੈਟਿਕ ਬੈਕਅੱਪ|स्वचालित बैकअप
+Review restore|ਬਹਾਲੀ ਦੇਖੋ|बहाली देखें
+Restore missing|ਗੁੰਮ ਰਿਕਾਰਡ ਬਹਾਲ ਕਰੋ|छूटे रिकॉर्ड बहाल करें
+Team tree|ਟੀਮ ਬਣਤਰ|टीम संरचना
+Shop logo|ਦੁਕਾਨ ਦਾ ਲੋਗੋ|दुकान का लोगो
+Install register|ਰਜਿਸਟਰ ਇੰਸਟਾਲ ਕਰੋ|रजिस्टर इंस्टॉल करें
+All reminders|ਸਾਰੀਆਂ ਸੂਚਨਾਵਾਂ|सभी सूचनाएँ
+All ID cards|ਸਾਰੇ ਕਾਰਡ|सभी कार्ड
+Lost|ਗੁੰਮ|खोया हुआ
+Cancelled|ਰੱਦ|रद्द
+Expired|ਮਿਆਦ ਮੁੱਕੀ|अवधि समाप्त
+Valid|ਵੈਧ|वैध
+Not issued|ਜਾਰੀ ਨਹੀਂ ਹੋਇਆ|जारी नहीं किया
+Work notes|ਕੰਮ ਦੇ ਨੋਟ|काम के नोट
+Valid through (optional)|ਅੰਤਿਮ ਮਿਤੀ (ਵਿਕਲਪਿਕ)|अंतिम तारीख (वैकल्पिक)
+Due|ਮਿਤੀ|तारीख
+Overdue|ਦੇਰੀ|विलंबित
+Review|ਜਾਂਚ|समीक्षा
+Teams|ਟੀਮਾਂ|टीमें
 Karigar teams|ਕਾਰੀਗਰਾਂ ਦੀਆਂ ਟੀਮਾਂ|कारीगरों की टीमें
 Team members|ਟੀਮ ਦੇ ਮੈਂਬਰ|टीम के सदस्य
 team member|ਟੀਮ ਮੈਂਬਰ|सदस्य

@@ -1,0 +1,25 @@
+{
+  "id": "./",
+  "name": "Jagraon Jewellers Association",
+  "short_name": "JJA Register",
+  "description": "Jewellers, karigar teams and association records",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f6f7f3",
+  "theme_color": "#093f38",
+  "icons": [
+    {
+      "src": "./jja-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./jja-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

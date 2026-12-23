@@ -1,225 +1,378 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://nxnqwtjbzzvwjaqijfff.supabase.co; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:; form-action 'none'; base-uri 'none'"><meta name="robots" content="noindex"><title>Jagraon • Worker register</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src https://nxnqwtjbzzvwjaqijfff.supabase.co; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:; media-src blob:; form-action 'none'; base-uri 'none'"><meta name="robots" content="noindex"><meta name="theme-color" content="#093f38"><title>Jagraon Jewellers Association · Register</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#f6f5ef;color:#163e39;font:15px/1.5 system-ui}header{background:#103d37;color:white;padding:22px 6%;display:flex;align-items:center;gap:15px}svg{width:44px;stroke:#efcb86;fill:none;stroke-width:2}small{display:block;font-size:11px;letter-spacing:2px;text-transform:uppercase}main{max-width:1050px;margin:5vh auto;padding:0 18px}section,dialog{background:white;border:1px solid #dddcd2;border-radius:16px;padding:clamp(18px,4vw,40px);color:inherit}section{max-width:560px;margin:7vh auto}h1,h2{font:normal 36px Georgia;margin:12px 0}h2{font-size:24px}p{color:#526861}button,input,select,textarea{font:inherit;padding:11px 14px;border-radius:8px;border:1px solid #cbd5ce;color:inherit;background:white;max-width:100%}button{cursor:pointer;font-weight:600}button:hover{border-color:#ae8035}.primary{background:#12584d;color:white;border-color:transparent}label{display:block;margin:12px 0;font-weight:500}input:not([type=checkbox]),select,textarea{display:block;width:100%;margin-top:5px;font-weight:400}.flex{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.flex>:first-child{margin-right:auto}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:0 18px}dialog{width:700px;max-height:92vh}dialog::backdrop{background:#102f2ccc}details{border-top:1px solid #ddd;padding:16px 0}summary{font-weight:bold;cursor:pointer}article{background:white;border:1px solid #deded5;margin:10px 0;border-radius:12px;padding:18px;overflow-wrap:anywhere}aside{padding:16px;background:#eee8d7;border-radius:10px;margin:20px 0}#rows span{background:#edf3ef;border-radius:20px;padding:6px 12px}hr{border:0;border-top:1px solid #ddd;margin:24px 0}
-#metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:10px}#metrics article{margin:0}#metrics b{font:32px Georgia;display:block}#paper{display:none}img{width:64px;height:76px;object-fit:cover;border-radius:9px}
-header{flex-wrap:wrap}
-header>svg{flex:none}
-header .language{position:relative;flex:none;margin:0 0 0 auto}
-#lang,#lang option{color:#103d37;background-color:#fff;color-scheme:light}
-#lang{appearance:none;-webkit-appearance:none;cursor:pointer;margin:0;width:100%;min-width:7.6rem;font:600 1rem/1.5 system-ui;padding:10px 36px 10px 14px;border:1px solid #cbd5ce;border-radius:9px}
-.language::after{content:"";position:absolute;right:15px;top:44%;width:7px;height:7px;border:solid #103d37;border-width:0 2px 2px 0;transform:translateY(-50%) rotate(45deg);pointer-events:none}
-#lang:focus-visible{outline:3px solid #efcb86;outline-offset:3px}
-@media(max-width:460px){header{padding:16px 12px;gap:9px}header>svg{width:33px}header>div:first-of-type{flex:1;min-width:100px;font-size:14px}#lang{min-width:6.4rem;font-size:15px;padding:10px 28px 10px 10px}.language::after{right:12px}}
-@media(forced-colors:active){#lang{appearance:auto}.language::after{display:none}}
-#log{max-height:250px;overflow:auto;white-space:pre-line}#directory{max-height:320px;overflow:auto}#directory button{margin:4px}#paper article{break-inside:avoid}#paper .card{width:86mm;min-height:54mm;border:2px solid #165248}button{font-size:14px}body{overflow-wrap:anywhere}@media print{body>*{display:none!important}body>#paper{display:block!important}body{background:white}}
+:root{--bg:#f6f7f3;--ink:#173732;--muted:#627570;--deep:#093f38;--brand:#106754;--sun:#edcf91;--edge:#dee6df;--tint:#e2f1e9;--serif:Georgia,'Times New Roman',serif;--side:238px;--sh:0 2px 5px #19312c04,0 5px 18px #19312c04;--pad:clamp(24px,3.6vw,70px)}
+*{box-sizing:border-box}
+html{background:var(--bg);color:var(--ink);font:15px/1.5 'Segoe UI',system-ui,sans-serif;scroll-padding:20px}
+body,h1,h2,h3,p,fieldset{margin:0}
+body:has(dialog[open]){overflow:hidden}
+[hidden],#paper{display:none!important}
+h1,h2{font:normal 2rem/1.12 var(--serif);letter-spacing:-.035em;overflow-wrap:anywhere}
+h1{font-size:clamp(33px,3.2vw,47px)}h3{font-size:1.08rem;line-height:1.3}
+b,strong,button,summary,label{font-weight:600}
+small,p,.help,#hint{color:var(--muted)}.help,#hint{font-size:.9rem}
+button,a,select,input,textarea{font:inherit;color:inherit;max-width:100%;min-width:0;-webkit-tap-highlight-color:transparent}
+button,a,.row,.spread,.headline,.bar,.dialogHead,#actions,.word,.language,#account,.hasicon,.over,.secure,.examples,.photoBox,.sectionTitle,.metric,.stack,.roster,.name,.datum,.owner,.tool,.choice,.tick,.filters,.info,.cardTop,.lower,.count,#demoStrip{display:flex;align-items:center;gap:10px;min-width:0}
+button,a{display:inline-flex;text-decoration:none;font-weight:600;cursor:pointer}
+button{border:1px solid #d4dfd8;border-radius:11px;background:white;min-height:43px;justify-content:center;line-height:1.25;padding:10px 16px;font-size:.94rem;transition:background .16s,border-color .16s,box-shadow .16s,transform .16s}
+button.primary{background:var(--brand);border-color:var(--brand);color:white;box-shadow:0 2px 4px #002c2312}
+button.icon,.link{background:none;border-color:transparent;padding:0;gap:6px;min-height:40px;color:var(--brand)}
+button.icon{width:40px;flex-shrink:0}
+button.danger,.error,#status{color:#a03530}.danger{background:transparent;border-color:transparent}
+button:disabled{cursor:default;opacity:.53}
+@media(hover:hover){button:enabled:hover{background:#f1f6f3;border-color:#a6bbb1}button.primary:enabled:hover{background:#084c40}.link:enabled:hover{border-color:transparent;background:none;text-decoration:underline}button.shop:enabled:hover,button.tool:enabled:hover{background:white;transform:translateY(-2px);border-color:#abc7ba;box-shadow:0 8px 22px #042b2110}}
+button:enabled:active{transform:translateY(1px)}
+:focus-visible{outline:3px solid #bc9144;outline-offset:3px}
+input:not([type=checkbox]),textarea,select{display:block;border:1px solid #cedbd4;min-height:44px;padding:10px 13px;width:100%;border-radius:10px;background:white;color:var(--ink);font-size:1rem;font-weight:400;line-height:1.45}
+input::placeholder{color:#80918d}input:not([type=checkbox]):focus,select:focus,textarea:focus{border-color:var(--brand);outline:none;box-shadow:0 0 0 3px #18765b21}
+input[type=checkbox]{accent-color:var(--brand);width:18px;height:18px;flex-shrink:0;margin:1px 0}
+input[type=file]{font-size:.9rem}input::file-selector-button{background:var(--tint);color:var(--deep);border:none;padding:6px 12px;border-radius:6px;cursor:pointer}
+textarea{resize:vertical;min-height:76px}label{display:block;min-width:0;font-size:.91rem}
+label>input,label>textarea,label>select,label>.hasicon{margin-top:7px}
+svg.ic{width:19px;height:19px;display:block;flex:none}i[data-i]{display:inline-flex;font-style:normal}
+.wide{width:100%}.row,.spread,.headline,#actions,.filters,.bar{flex-wrap:wrap}
+.spread,.headline,.bar,.dialogHead,.sectionTitle,.lower,#account{justify-content:space-between}
+.over,.secure{font-size:.715rem;letter-spacing:.16em;font-weight:700;text-transform:uppercase}
+.hasicon{position:relative;width:100%;gap:0}.hasicon>button,.hasicon>.ic{position:absolute;right:5px}.hasicon input{padding-right:48px}
+#rail{color:#fff;z-index:3;display:flex}
+body:not(.signed) #rail{position:absolute;align-items:center;justify-content:space-between;top:0;width:100%;padding:36px 5vw 0}
+.word{gap:11px;line-height:1.2}.word strong{display:block;font:1.75rem/1.15 var(--serif);letter-spacing:-.02em}.word div span{font-size:.82rem;color:#e0ede7;font-weight:500}
+.mark{color:var(--sun)}.mark .ic{width:43px;height:46px}
+.language{position:relative;color:var(--ink);width:132px;max-width:100%;font-size:14px}
+.language i{position:absolute;left:12px;pointer-events:none}.language i:last-child{left:auto;right:10px}.language .ic{width:17px}
+#lang{appearance:none;padding:8px 24px 8px 37px;background:transparent;color:inherit;cursor:pointer;min-height:40px;font-size:14px;font-weight:500}
+#lang option{color:var(--ink);background:#fff}
+#gate{min-height:100svh;display:grid;grid-template-columns:48% 52%;background:#fbfcf9}
+.cover{position:relative;isolation:isolate;background:radial-gradient(ellipse at 57% 90%,#277967 0%,transparent 55%),linear-gradient(145deg,#072f2c,#0a5044);color:#fff;overflow:hidden;min-height:680px}
+.copy{padding:0 5vw;position:absolute;top:25%;width:100%}
+.copy .over{color:var(--sun);gap:15px}.copy .over i{display:block;height:1px;width:38px;background:currentColor}
+.copy h1{font-size:clamp(3.5rem,6.1vw,7.8rem);margin:2.5vh 0;line-height:.99;letter-spacing:-.05em}
+.copy h1 em{color:#f6d79c;font-weight:400}
+.copy p{color:#d3e6dc;font-size:clamp(15px,1.25vw,21px)}
+#market{position:absolute;inset:auto 0 0;height:40%;z-index:-1}#market svg{width:100%;height:100%;display:block}
+.access{display:grid;place-items:center;padding:120px 7vw 74px}
+.login{width:min(100%,415px)}
+.secure{letter-spacing:.12em;color:var(--brand);margin-bottom:20px}.secure .ic{width:16px;height:16px}
+.login h2{font-size:clamp(38px,3.6vw,55px);margin-bottom:10px}
+.login p{font-size:1.06rem;margin-bottom:28px}
+#start>label,.passField{margin-bottom:14px}.passField .spread{min-height:32px;margin-bottom:7px}
+#start input{height:51px;padding-left:15px}
+#forgot{min-height:28px;font-size:.9rem}#go{height:50px;margin-top:11px;font-size:1.02rem}
+.switch{text-align:center;color:var(--muted);margin-top:15px;font-size:.94rem}
+.examples{border-top:1px solid var(--edge);margin-top:24px;padding-top:24px}
+.examples button{flex:1;background:none;min-height:46px;padding:9px 6px}
+#status,.error:not(:empty),#notice{font-size:.94rem;margin-top:14px;overflow-wrap:anywhere}
+#status:empty{display:none}
+#notice{padding:15px;border-radius:12px;color:#825123;background:#fceccb}
+#toast{position:fixed;left:50%;transform:translateX(-50%);bottom:32px;background:#0a443a;color:white;padding:13px 20px;box-shadow:0 5px 26px #0b352b30;border-radius:13px;z-index:10;max-width:90vw;width:max-content}
+body.waiting:before{content:'';position:fixed;z-index:1000;top:0;left:0;width:40%;height:3px;background:#c9a050;animation:wait 1s linear infinite}
+@keyframes wait{from{transform:translateX(-100%)}to{transform:translateX(250%)}}
+.signed #rail{flex-direction:column;position:fixed;inset:0 auto 0 0;width:var(--side);padding:35px 18px 22px;background:linear-gradient(165deg,#073b35,#093d35 52%,#072e2a)}
+.signed .word{padding:0 7px}.signed .mark svg{width:36px}
+#nav{display:grid;gap:7px;margin-top:48px}
+#nav button,#account button{background:none;border:0;color:#c2dad0;justify-content:start;gap:15px;font-size:1rem;min-height:48px;font-weight:500}
+#nav button:hover,#account button:hover{color:white;background:#ffffff0c}
+#nav [aria-current=page]{background:#ffffff17;color:#fff}#nav [aria-current=page] svg{color:var(--sun)}
+.signed #railFoot{margin-top:auto}.signed .language{width:100%;color:#edf5f2}.signed #lang{border-color:#ffffff3d}
+#account{border-top:1px solid #ffffff22;padding-top:17px;margin-top:17px;font-size:14px}
+#account button{justify-content:center}
+#identity{margin-right:auto}
+.seal{border-radius:50%;background:var(--sun);color:#113c32;font:17px var(--serif);display:grid;place-items:center;width:37px;height:37px}
+#desk{margin-left:var(--side);padding:0 var(--pad) 54px}
+#desk>*{max-width:1480px;margin-inline:auto}
+#demoStrip{font-size:.88rem;background:#f6ecd7;color:#754d1e;padding:8px 16px;border-radius:0 0 14px 14px}
+#demoStrip button{margin-left:auto;min-height:34px;font-size:.86rem;white-space:nowrap;padding:7px 12px;border:none;background:#fff9ed}
+.headline{padding:38px 0 30px;gap:18px}
+#eyebrow{color:var(--brand);font-weight:650;margin-bottom:9px}#eyebrow .link{min-height:22px;font-weight:600}
+#actions button{min-height:45px}#actions .icon{background:#fff;border:1px solid var(--edge);width:45px}
+#actions{margin-left:auto}
+.metrics,.tiles,.toolgrid,.grid,.owners{display:grid;gap:18px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.metrics{grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.tiles,.owners{grid-template-columns:repeat(3,minmax(0,1fr))}
+.metric,.shop,.panel,.tool{box-shadow:var(--sh);border:1px solid var(--edge);background:#fff;border-radius:18px}
+.metric{padding:21px 18px;text-align:left;gap:15px;justify-content:start}
+.metric small,.tool small,.roster small,.name small,.info small,.shop small{display:block;font-weight:400;font-size:.88rem;line-height:1.4}
+.metric b{font-size:1.92rem;line-height:1.16;display:block;letter-spacing:-.045em;font-weight:600}
+.metric small{font-weight:500;margin-top:3px}
+.v0{--tone:#14604e;--tint:#e0f1e9;--cover:#105749}
+.v1{--tone:#996324;--tint:#fbefd8;--cover:#895027}
+.v2{--tone:#416492;--tint:#e7eef9;--cover:#2b526d}
+.v3{--tone:#785680;--tint:#f1eaf4;--cover:#66435e}
+.v4{--tone:#a35049;--tint:#faeae5;--cover:#954b3a}
+.tileIcon,.avatar{background:var(--tint);color:var(--tone,var(--deep));width:48px;height:48px;border-radius:15px;display:grid;place-items:center;flex-shrink:0;overflow:hidden}
+.tileIcon svg{width:24px;height:24px}
+.sectionTitle{margin:33px 0 15px;gap:12px}.sectionTitle h2,.panel h2{font-size:1.76rem}
+.sectionTitle .link{flex-shrink:0}
+.shop{padding:0;overflow:hidden;display:flex;flex-direction:column;align-items:stretch;justify-content:start;gap:0;text-align:left}
+.cardTop{padding:16px 19px;height:84px;position:relative;isolation:isolate;background:linear-gradient(105deg,#0002,transparent),var(--cover);color:#fff}
+.cardTop>.storefront{position:absolute;height:109px;width:auto;right:0;bottom:-3px;z-index:-1;color:#ffe4ad;opacity:.78}
+.monogram{font:normal 23px var(--serif);color:#ffe9b9;border:1px solid #fbe4ac8c;background:#0001;width:50px;height:50px;border-radius:50%;display:grid;place-items:center}
+.shopCopy{flex:1;display:flex;flex-direction:column;gap:7px;padding:18px 19px 0;overflow:hidden;overflow-wrap:anywhere}
+.shopCopy strong,.shopCopy>small{line-height:1.35;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.shopCopy strong{font:normal 1.47rem/1.2 var(--serif);color:var(--ink);letter-spacing:-.025em}
+.shopCopy>small{margin-bottom:7px}
+.stack{gap:0;margin-top:auto;padding-top:4px}.stack small{margin-left:9px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#365a50}
+.avatar{border-radius:50%;font-size:.9rem;font-weight:600;width:41px;height:41px}
+.stack .avatar{margin-left:-6px;border:2px solid white;width:31px;height:31px;font-size:.71rem}.stack .avatar:first-child{margin:0}
+.lower{border-top:1px solid var(--edge);margin:15px 19px 0;padding:13px 0;font-weight:600;color:var(--brand);font-size:.87rem}
+.count{gap:7px}
+.newShop{background:#eff4ee;min-height:220px;border:1.5px dashed #a9c6b6;border-radius:18px;flex-direction:column;gap:13px;color:var(--brand);font-size:1rem}.newShop .tileIcon{background:white;border-radius:50%}
+.panel{padding:22px 24px;overflow-wrap:anywhere}
+.panel+.panel{margin-top:18px}
+.info{gap:16px;flex-wrap:wrap;color:var(--muted);margin-bottom:22px}.info span,.info a{display:inline-flex;gap:7px;align-items:center}
+.owners{margin-top:18px;gap:14px}
+.owner,.tool{text-align:left;justify-content:start;gap:13px;padding:16px 18px;background:#f6f8f5;border-radius:13px;overflow-wrap:anywhere}
+.owner a,.owner small{font-size:.91rem;color:var(--brand);margin-top:3px;display:block}
+.tool{padding:24px 18px;background:#fff;border-radius:17px}.tool small{margin-top:6px}.tool>.ic{margin-left:auto}
+.tool b{font-size:1.06rem}
+.filters{margin:0 0 18px;gap:12px}.filters .hasicon{flex:1;min-width:192px}.filters .hasicon svg{right:auto;left:14px;color:var(--muted)}
+.filters .hasicon input{padding:12px 16px 12px 41px}
+.filters select{width:auto;padding-block:12px;flex:0 1 auto}
+#resultCount{color:var(--muted);font-size:.93rem;margin:10px 0 16px}
+.list{padding:0 21px}
+.roster{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.95fr) minmax(100px,.58fr) auto;gap:15px;padding:16px 0}
+.roster+.roster,.datum+.datum{border-top:1px solid var(--edge)}
+.roster>*,.name>span{min-width:0;overflow-wrap:anywhere}
+.name{text-align:left;justify-content:start;line-height:1.4;font-size:1rem;color:var(--ink);gap:13px}
+.roster .name:hover{color:var(--brand)}.name .avatar{width:43px;height:43px}
+.roster .row{gap:6px}.roster button:not(.name){padding:8px 10px;font-size:.88rem}
+.tag{display:inline-flex;align-items:center;border-radius:20px;padding:5px 10px;font-weight:600;font-size:.78rem;color:var(--brand);background:var(--tint)}
+.tag.dim{color:#626e6a;background:#eff2ef}.tag.amber{color:#8f581b;background:#fff1d6}
+.member .roster{grid-template-columns:1fr 1fr}
+.empty{display:flex;flex-direction:column;align-items:center;justify-content:center;padding:42px 20px;gap:14px;text-align:center}
+.datum{padding:12px 0;justify-content:space-between;flex-wrap:wrap;overflow-wrap:anywhere}.datum small{font-size:.83rem}
+.pager{justify-content:center;margin-top:20px}
+dialog{color:var(--ink);padding:0;border:0;max-height:92dvh;width:min(94vw,632px);max-width:none;border-radius:22px;background:#fff;box-shadow:0 24px 100px #092c2744;overscroll-behavior:contain}
+dialog::backdrop{background:#041e1b88;backdrop-filter:blur(3px)}
+dialog[open]:has(.dialogHead),dialog[open] form:has(.dialogHead){display:flex;flex-direction:column;overflow:hidden}
+.dialogHead,.bar{background:#fff;flex:none;padding:15px 24px;border-bottom:1px solid var(--edge)}
+.dialogHead h2{font-size:1.7rem}.bar{border:0;border-top:1px solid var(--edge);font-size:.9rem;color:var(--muted)}
+.bar>button:last-child{margin-left:auto}
+.content{padding:22px 24px;min-height:0;overflow:auto;overscroll-behavior:contain;scroll-padding:18px}
+#modal{width:min(96vw,790px)}
+#modal .content{background:#f6f8f5}
+.photoBox,details,.tick{padding:17px 18px;margin-bottom:12px;border:1px solid var(--edge);border-radius:14px;background:#fff}
+.photoBox{gap:19px}.photoBox h3{margin-bottom:10px}.photoTools button{font-size:.88rem;padding:9px 11px}
+.picture{width:78px;aspect-ratio:4/5;border-radius:12px;overflow:hidden;background:var(--tint);flex-shrink:0;display:grid;place-items:center;position:relative}
+.picture img,.face img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;object-position:50% 34%}
+#noPic svg{width:36px;height:36px;color:var(--brand)}
+#viewer{margin-bottom:18px;text-align:center}video{max-width:100%;max-height:40vh;display:block;margin:0 auto 12px;border-radius:15px}
+summary{cursor:pointer;font-size:1.04rem}details[open] summary{margin-bottom:16px;padding-bottom:12px;border-bottom:1px solid var(--edge)}
+.tick,label:has(>input[type=checkbox]),.choice{display:flex;align-items:center;gap:10px;cursor:pointer;line-height:1.4;font-weight:500}
+.tick{margin:0}label:has(>textarea),label:has(>input[type=checkbox]){grid-column:1/-1}
+#docs label{margin-top:14px}#docs button{margin:7px 6px 0 0}
+#shopForm .grid,.divided{margin-top:19px}.divided{padding-top:12px;border-top:1px solid var(--edge)}
+.ownerInput{display:grid;grid-template-columns:1.2fr 1fr auto;align-items:end;gap:10px;margin-top:17px}
+.ownerInput .icon{color:#8d453a}
+#assignQ{margin:18px 0 10px}
+.choice{padding:12px 6px;border-bottom:1px solid var(--edge);gap:13px;overflow-wrap:anywhere}.choice small{display:block;margin-top:3px}
+.choice:has(:checked){background:#edf6ef}
+dialog:not(:has(.dialogHead)){padding:28px;width:min(94vw,455px);overflow-wrap:anywhere}
+dialog:not(:has(.dialogHead)) h2{font-size:1.82rem;margin-bottom:15px}
+dialog:not(:has(.dialogHead)) :is(p,label,select){margin-bottom:17px}
+#confirmForm .row{justify-content:end}
+#cards{display:grid;justify-items:center;gap:18px}
+#preview .content{background:#eef2ee;padding:26px 12px}
+.printHint{text-align:center;font-size:.86rem;margin:20px auto 0;max-width:390px}
+#preview{width:min(98vw,480px)}
+@media(max-width:1240px){
+:root{--side:210px;--pad:28px}.signed #rail{padding-inline:12px}.signed .word{padding:0 3px}.metric{padding:17px 13px;gap:11px}.metric .tileIcon{width:41px;height:41px}.tiles,.owners{gap:13px}.shopCopy{padding-inline:14px}.lower{margin-inline:14px}.roster{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr) auto}.roster .check{display:none}.member .roster .check{display:none}
+}
+@media(max-width:1080px){
+.tiles,.owners{grid-template-columns:repeat(2,minmax(0,1fr))}.metrics{gap:9px}.metric{align-items:start;flex-direction:column;gap:10px}.metric b{font-size:1.72rem}.metric .tileIcon{width:35px;height:35px;border-radius:10px}.metric .ic{width:20px}.cover{min-height:640px}.access{padding-inline:5vw}
+}
+@media(max-width:900px){
+:root{--side:0px;--pad:23px}
+html{scroll-padding-bottom:100px}
+.signed #rail{position:relative;inset:0;width:auto;padding:12px var(--pad);flex-direction:row;align-items:center;justify-content:space-between}
+.signed #railFoot{display:flex;align-items:center;gap:9px;margin:0}
+#account{border:0;margin:0;padding:0}#account .seal,#identity{display:none}
+#nav{display:flex;position:fixed;inset:auto 0 0 0;background:#fff;border-top:1px solid var(--edge);padding:6px 8px calc(6px + env(safe-area-inset-bottom));gap:6px;box-shadow:0 -4px 18px #082b2309}
+#nav button{flex:1;color:#5c706a;font-size:.78rem;flex-direction:column;padding:7px 1px;gap:4px;justify-content:center;min-height:54px}
+#nav button svg{width:21px;height:21px}#nav button:hover,#nav [aria-current=page]{color:var(--brand);background:#e6f3ec}#nav [aria-current=page] svg{color:var(--brand)}
+#desk{padding-bottom:calc(100px + env(safe-area-inset-bottom))}#toast{bottom:calc(78px + env(safe-area-inset-bottom))}
+.headline{padding:24px 0}
+}
+@media(max-width:760px){
+#gate{grid-template-columns:100%;grid-template-rows:184px 1fr}
+body:not(.signed) #rail{padding:20px 6vw 0}.language{color:#fff;width:125px}
+.cover{min-height:0}.copy{display:none}#market{height:131px}
+#market svg{width:100%;height:100%;opacity:.92}
+.access{align-items:start;padding:32px 6vw}
+.secure{margin-bottom:12px}.login p{margin-bottom:21px}
+#lang{border-color:#ffffff45}input:not([type=checkbox]),textarea,select{font-size:16px}
+#actions{margin-left:0}.headline{align-items:start;flex-direction:column;gap:17px}
+.toolgrid{grid-template-columns:100%;gap:12px}.info{gap:9px}
+.filters .hasicon{flex-basis:100%}.filters select{flex:1;min-width:0;font-size:14px;padding-inline:8px}
+.list{padding:0 16px}.roster,.member .roster{grid-template-columns:1fr auto;gap:9px 7px}.roster .place{grid-row:2;grid-column:1;padding-left:55px;font-size:.88rem}
+.roster .row{grid-column:2;grid-row:1;gap:3px}.roster .row span{display:none}.roster button:not(.name){width:41px;min-height:42px}.roster .check{display:block;justify-self:end}.roster .tag{font-size:.72rem}
+.panel:not(.list){padding:18px 16px}
+}
+@media(max-width:600px){
+:root{--pad:16px}
+body:not(.signed) #rail{padding-inline:20px}
+.word,.signed .word{gap:8px;padding:0}.word strong{font-size:1.47rem}.word div span{font-size:.72rem}.mark .ic,.signed .mark .ic{width:31px;height:38px}
+.signed #rail{padding-right:10px}.signed #railFoot{gap:2px}.language,.signed .language{width:93px}.language i:first-child{display:none}
+#lang{padding-left:9px;font-size:13px}
+#demoStrip{font-size:.76rem;padding:8px 10px}#demoStrip strong{display:none}
+.headline{padding:22px 0 18px}.over{font-size:.67rem}#eyebrow{margin-bottom:6px}
+#actions{width:100%;gap:8px}#actions button:not(.icon){flex:1 auto;padding-inline:9px;gap:5px;font-size:.9rem}
+.metrics{grid-template-columns:1fr 1fr;gap:10px}.metric{flex-direction:row;align-items:center;padding:14px 11px;border-radius:14px;gap:10px}.metric small{font-size:.8rem}.metric b{font-size:1.52rem}
+.sectionTitle{margin:20px 0 10px}.sectionTitle h2,.panel h2{font-size:1.55rem}.sectionTitle .link{font-size:.88rem}
+.tiles,.owners,.grid{grid-template-columns:100%}.tiles{gap:15px}.newShop{min-height:74px;flex-direction:row;font-size:.95rem}
+.cardTop{height:74px}.cardTop>.storefront{height:100px}.shopCopy{padding:16px 17px 0}.lower{margin:12px 17px 0}
+.filters{gap:8px;margin-bottom:11px}.filters button{flex:1;padding:8px 5px;font-size:.86rem;gap:6px}
+dialog,#modal,#preview{width:100%;margin:auto auto 0;border-radius:19px 19px 0 0;max-height:96dvh}
+.dialogHead,.bar,.content{padding:13px 16px}.bar{padding-bottom:calc(13px + env(safe-area-inset-bottom));gap:4px}
+.dialogHead h2{font-size:1.55rem}.bar button{padding-inline:11px}
+.photoBox{gap:11px}.picture{width:63px}.photoTools .row{gap:5px}.photoTools button{padding:6px;font-size:.8rem}.photoBox h3{font-size:1rem}
+details,.photoBox,.tick{padding:14px 12px}.grid{gap:15px}
+.ownerInput{grid-template-columns:1fr 40px;gap:8px;padding-bottom:12px;border-bottom:1px solid var(--edge)}.ownerInput .icon{grid-row:1;grid-column:2}.ownerInput label:nth-child(2){grid-column:1/-1}
+}
+@media(max-width:380px){:root{--pad:12px}.examples button{font-size:.82rem}.metric{gap:7px}.metric .tileIcon{width:31px;height:32px}.metric small{font-size:.75rem}#actions button:not(.icon){font-size:.83rem}.roster .place{padding-left:0}.bar{font-size:.78rem}.bar button{padding:9px;font-size:.86rem}.name{gap:8px}.name .avatar{width:34px;height:34px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.name .avatar{flex-shrink:0}.owner{min-width:0}.owner>div{min-width:0}.owner .link{display:flex;text-align:left}
+.shopCopy{min-width:0}.stack{width:100%}
+.headline>div:first-child,.photoTools{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.tag{max-width:100%}
+@media(min-width:601px) and (max-width:1080px){.tiles>.shop:last-child:nth-child(odd){grid-column:1/-1}}
+@media(max-width:480px){
+ .roster{gap:6px 8px;padding:16px 0 13px}
+ .roster .name{grid-column:1;grid-row:1;gap:10px}
+ .roster .name .avatar{width:36px;height:36px}
+ .roster .check{grid-column:2;grid-row:1;align-self:start;max-width:95px}
+ .roster .place{grid-column:1/-1;grid-row:2;padding-left:46px;line-height:1.35}
+ .roster .row{grid-column:1/-1;grid-row:3;justify-content:flex-end;gap:8px;margin-top:5px}
+ .roster button:not(.name){width:auto;gap:6px;padding:8px 12px;min-height:41px}
+ .roster .row span{display:inline}
+ .roster button.icon{background:#f4f7f4;width:44px}
+ .roster .row button:first-child:not(.icon){margin-right:auto;flex:1;color:var(--brand);border-color:#d4e6dc}
+ .member .roster .name{grid-column:1/-1}
+ .filters .hasicon input{padding-right:12px}
+}
+@media(max-width:350px){
+ .roster .name{grid-column:1/-1}.roster .check{grid-row:2;grid-column:2}.roster .place{grid-column:1;padding:0}
+ .filters button{font-size:.79rem;gap:4px;padding-inline:3px}.filters button svg{width:16px}
+ .examples button{gap:6px}.word div span{font-size:.7rem}
+}
 
-.badge{box-sizing:border-box;display:grid;grid-template-rows:8mm 26mm 18mm;align-content:center;width:85.6mm;height:54mm;background:white;color:#103d37;border:0.35mm solid #103d37;border-radius:3mm;padding:0 3mm;break-inside:avoid;margin:0;font:10pt/1.23 system-ui;overflow:hidden}
-.badge strong,.badge footer{display:flex;align-items:center;font-weight:bold}
-.badge strong{font-size:11pt;border-bottom:0.5mm solid #b9954e}
-.badge footer{justify-content:space-between;font-size:9pt;letter-spacing:.2mm}
-.badge .workerNo{border-top:.35mm solid #b9954e;padding-top:1.4mm;width:39mm}
-.badge .workerNo span{display:block;font-size:7pt;font-weight:500;letter-spacing:.45mm;margin-bottom:.6mm}
-.badge .signature{width:35mm;text-align:center;align-self:end;padding:0 0 .8mm;line-height:1.1}
-.badge .signature span{display:block;border-top:.25mm solid #103d37;padding-top:.8mm;margin-top:9mm}
-.badge .signature em{font:normal 7.5pt system-ui;letter-spacing:.2mm}
-.badge>div{display:flex;align-items:center;gap:3mm}
-.badge>div>div:last-child{width:56mm;max-height:24mm;overflow-wrap:anywhere}
-.badge b{display:block;font-size:1.22em;margin-bottom:1mm}
-.badge .face,.badge img{width:19mm;height:24mm;object-fit:cover;border-radius:1mm}
-.badge .face{border:1px solid #bdcbc5;display:grid;place-items:center;overflow:hidden}
-#cards,#paper.sheet{display:flex;gap:3mm;flex-wrap:wrap}
-#cards{overflow:auto;padding:5px 0}
-#factorSecret{user-select:all;font:16px monospace;overflow-wrap:anywhere}
+
+.contact{font-size:.86rem;color:var(--brand);font-variant-numeric:tabular-nums}
+.contact a:hover{text-decoration:underline}.stack small{min-width:0}
+@media(min-width:761px) and (max-width:1240px){
+ body:not(.member) .roster{grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) auto auto;gap:10px}
+ .roster .check{display:block}
+ .roster .row span{display:none}
+ .roster button:not(.name){width:40px;padding:8px}
+}
+.cardWrap{position:relative;width:85.6mm;height:54mm}
+.badge{width:85.6mm;height:54mm;padding:0 3.3mm 1.9mm;box-sizing:border-box;display:grid;grid-template-rows:9.5mm 25.5mm 16.6mm;overflow:hidden;border:.25mm solid #19483c;border-radius:3mm;background:white;color:#113f35;font:9pt/1.15 'Segoe UI',Arial,sans-serif;text-align:left;box-shadow:0 5px 15px #143e3418;transform-origin:left top;print-color-adjust:exact;-webkit-print-color-adjust:exact;break-inside:avoid}
+.badge .badgeHead{display:flex;gap:1.8mm;align-items:center;justify-content:center;border-bottom:.35mm solid #b6914d;text-align:center;white-space:nowrap;font:600 10.6pt/1.1 Georgia,serif;letter-spacing:-.06mm}
+.badge .badgeHead svg{width:6.5mm;height:6.5mm;color:#906824}
+.badge .badgeBody{display:grid;grid-template-columns:18mm 1fr;gap:3.4mm;padding:2mm 0 1mm;align-items:center;min-width:0}
+.face{height:22.5mm;width:18mm;border-radius:1.5mm;border:.22mm solid #ccdbd3;position:relative;overflow:hidden;background:#edf3ef;display:grid;place-items:center;text-align:center;font-size:7pt;color:#516861}
+.face svg{width:100%;height:100%;position:absolute;inset:0}
+.details{min-width:0;width:100%;display:flex;flex-direction:column;justify-content:center;height:22.5mm;gap:.75mm;overflow:hidden;overflow-wrap:anywhere}
+.details>*{flex-shrink:0}
+.details b{display:block;line-height:1.13;letter-spacing:-.02em;font-weight:700}.details .role{color:#7b531e;font-weight:600}.details .place{color:#384f48}
+.badge footer{display:grid;grid-template-columns:39mm 34.5mm;justify-content:space-between;align-items:end;gap:2mm}
+.badge .number,.badge .sig{padding-top:.85mm;height:8.3mm;line-height:1.13;display:flex;flex-direction:column;justify-content:flex-start;gap:.38mm}
+.number{border-top:.3mm solid #b6914d;font-size:8.8pt;white-space:nowrap;font-weight:700;letter-spacing:.12mm}
+.number span{color:#455c54;font-size:6.5pt;font-weight:600;letter-spacing:.37mm}
+.badge .sig{border-top:.22mm solid #184439;text-align:center;font-size:8.1pt;letter-spacing:.2mm}
+.badge .sig span{font-size:7pt;letter-spacing:.09mm}
 @page{size:A4 portrait;margin:12mm}
-@media print{body>#paper.sheet{display:block!important}#paper.sheet .badge{display:inline-grid;vertical-align:top;margin:0 3mm 3mm 0}#paper.sheet .badge:nth-child(8n+1){break-before:auto}}
+@media print{
+ html,body{width:auto!important;margin:0!important;padding:0!important;overflow:visible!important;background:#fff!important}
+ body>*:not(#paper),body::before{display:none!important}#paper{display:block!important}#paper:empty{display:none!important}
+ .sheet{display:grid;grid-template-columns:repeat(2,85.6mm);grid-auto-rows:54mm;gap:5mm;justify-content:center;break-after:page;page-break-after:always}
+ .sheet:last-child{break-after:auto;page-break-after:auto}
+ .badge{transform:none!important;box-shadow:none}
+ #paper .report,#paper .profile{font-size:10pt;padding:4mm 0;border-bottom:1px solid #abb9ae;break-inside:avoid;overflow-wrap:anywhere;white-space:pre-line}
+ #paper .profile{break-inside:auto}#paper .profile img{width:32mm;height:40mm;object-fit:cover}
+ #paper h2{font-size:17pt;margin:2mm 0}
+}
 </style>
-<header><svg viewBox="0 0 48 44"><path d="M3 15L13 4H35L45 15L24 40Z M3 15H45 M13 4L16 15L24 40L32 15L35 4 M16 15L24 4L32 15"/></svg><div><small>Jagraon</small><b>Jewellers Association</b></div><div class="language"><select id="lang" aria-label="Language"><option>English</option><option>ਪੰਜਾਬੀ</option><option>हिन्दी</option></select></div></header><div id="paper"></div>
-<dialog id=preview><h2>Worker ID cards</h2><p>Print on A4 at 100% scale. Turn off browser headers and footers. Cut along the outlines. Each card measures 85.6 × 54 mm.</p><div id=cards></div><button class=primary id=printNow>Print / Save PDF</button> <button id=closePreview>Close</button></dialog>
+<body>
+<div id="paper"></div>
+<div id="layout">
+<header id="rail">
+<div class="word"><span class="mark" data-i="gem"></span><div><strong>Jagraon</strong><span data-t>Jewellers Association</span></div></div>
+<nav id="nav" hidden></nav>
+<div id="railFoot">
+<div class="language"><i data-i="globe"></i><select id="lang" aria-label="Language"><option>English</option><option>ਪੰਜਾਬੀ</option><option>हिन्दी</option></select><i data-i="down"></i></div>
+<div id="account" hidden><span class=seal>JA</span><b id=identity></b><button id="lock" class=icon aria-label="Sign out" title="Sign out" data-i="out"></button></div>
+</div>
+</header>
+<main id=gate>
+<div class="cover"><div class="copy"><div class="over"><i></i><span data-t>Jagraon, Punjab</span></div><h1><span data-t>Jewellers</span><br><em data-t>Association</em></h1><p data-t>Shop directory and worker register</p></div><div id=market></div></div>
+<section class="access">
+<div class="login">
+<span class="secure"><i data-i="lock"></i><span data-t>Private register</span></span>
+<h2 id=greeting data-t>Welcome back</h2>
+<p id=intro data-t>Sign in to your association account.</p>
+<form id=start>
+<label><span data-t>Email address</span><input type=email id=email required autocomplete=username placeholder="name@example.com"></label>
+<div class="passField"><span class="spread"><label data-t for=pw>Password</label><button class="link" type=button id=forgot data-t>Forgot password?</button></span><span class=hasicon><input type=password id=pw required autocomplete=current-password placeholder="••••••••••"><button type=button id=showPass class=icon data-i="eye" aria-label="Show password"></button></span></div>
+<button class="primary wide" id=go><span data-t>Sign in</span><i data-i="right"></i></button>
+</form>
+<div id=status role=status></div>
+<div class=switch><span id=prompt data-t>First time here?</span> <button type=button id=join class=link data-t>Activate account</button></div>
+<div class=examples><button id=tryDemo><i data-i="grid"></i><span data-t>Try demo</span></button><button id=sample><i data-i="card"></i><span data-t>Sample ID card</span></button></div>
+</div></section></main>
+<main id="desk" hidden>
+<div id=demoStrip hidden><strong data-t>Demo</strong><span data-t>Sample data only. Changes disappear on exit.</span><button id=exitDemo data-t>Exit demo</button></div>
+<div class=headline><div><div class=over id=eyebrow></div><h1 id=title></h1></div><div id=actions></div></div>
+<div id=notice role=status hidden></div>
+<div id=body></div>
+</main></div>
+<div id=toast role=status hidden></div>
+<dialog id=preview><div class=dialogHead><h2 data-t>Worker ID cards</h2><button id=closePreview class=icon data-i=close aria-label="Close"></button></div><div class=content>
+<div id=cards></div><p class=printHint id=printingNote data-t>A4 · Actual size (100%) · Headers and footers off. Cut along the card borders.</p></div>
+<div class=bar><span>85.6 × 54 mm</span><button class=primary id=printNow><i data-i=printer></i><span data-t>Print / Save PDF</span></button></div></dialog>
+<dialog id=shopEdit><form id=shopForm>
+<div class=dialogHead><h2 id=shopTitle></h2><button type=button data-close=shopEdit class=icon data-i=close aria-label=Close></button></div>
+<div class=content><label><span data-t>Shop name *</span><input id=sname maxlength=160 required autocomplete=off></label>
+<div class=grid><label><span data-t>Business phone</span><input id=sphone type=tel maxlength=40 autocomplete=off></label><label><span data-t>Address or locality</span><input id=saddr maxlength=500 autocomplete=off></label></div>
+<div class="spread divided"><h3 data-t>Owners</h3><button type=button class=link id=moreOwners><i data-i=plus></i><span data-t>Add owner</span></button></div>
+<p class=help data-t>Only admins see these details. Adding owners does not give them access.</p>
+<div id=ownerFields></div><div role=status class=error id=shopError></div></div>
+<div class=bar><button type=button class=danger id=deleteShop data-t>Delete shop</button><button class=primary id=saveShop data-t>Save jeweller</button></div>
+</form></dialog>
+<dialog id=assign><form id=assignForm>
+<div class=dialogHead><h2 data-t>Assign workers</h2><button type=button class=icon data-i=close data-close=assign aria-label=Close></button></div>
+<div class=content><h3 id=dest></h3><p class=help data-t>Selected workers will move to this shop from today. The previous workplace stays in their history.</p><input type=search id=assignQ placeholder="Search name, phone or ID" aria-label="Find workers"><div id=choices></div><div class=error id=assignError></div></div>
+<div class=bar><span id=chosen></span><button class=primary id=move data-t>Confirm assignment</button></div>
+</form></dialog>
+<dialog id=modal><form id=edit>
+<div class=dialogHead><div><h2 id=workerTitle></h2><small id=workerSub></small></div><button id=cancel type=button class=icon data-i=close aria-label=Close></button></div>
+<div class=content>
+<div class=photoBox><div class=picture><span id=noPic data-i=user></span><img id=portrait hidden alt="Worker portrait"></div><div class=photoTools><h3 data-t>Karigar photo</h3><div class=row>
+<button type=button id=take data-t>Take photo</button><button id=choose type=button data-t>Choose photo</button><button type=button id=clearPic hidden data-t>Remove photo</button><button type=button id=getPic hidden data-t>Download photo</button></div><div id=hint role=status></div></div>
+<input hidden type=file id=shot accept="image/*" capture=environment><input hidden type=file id=gallery accept="image/jpeg,image/png"></div>
+<div hidden id=viewer><video muted autoplay playsinline id=cam></video><button type=button class=primary id=snap data-t>Capture</button> <button type=button id=stopCam data-t>Close camera</button></div>
+<div id=fields></div>
+<details><summary data-t>Identity & police documents</summary><p class=help data-t>Check that the first eight Aadhaar digits are masked before attaching. PDF, JPG or PNG up to 2 MB each.</p><div id=docs></div></details>
+<label class=tick><input type=checkbox required id=consent><span data-t>Worker agreed to the recorded details and documents.</span></label>
+<div role=status class=error id=editError></div></div>
+<div class=bar><button type=button id=remove class=danger data-t>Delete worker</button><button type=submit id=apply class=primary data-t>Save worker</button></div>
+</form></dialog>
+<dialog id=activityDlg><div class=dialogHead><h2 id=historyTitle>Activity history</h2><button class=icon data-i=close data-close=activityDlg aria-label=Close></button></div><div class=content id=historyList></div></dialog>
+<dialog id=confirmBox><form id=confirmForm><h2 id=question></h2><p id=reason></p><div class=row><button type=button id=stay data-t>Cancel</button><button class=primary id=yes data-t>Continue</button></div></form></dialog>
 <dialog id=factorBox><form id=factorForm><h2>Two-step verification</h2><p id=factorText></p><div id=factorSecret></div><label>Authenticator code<input id=otp inputmode=numeric required pattern="[0-9]{6}" autocomplete=one-time-code></label><button class=primary>Verify</button> <button id=cancelFactor type=button>Cancel</button></form></dialog>
-<dialog id=resetBox><form id=resetForm><h2>Reset password</h2><label>New password (12+ characters)<input type=password autocomplete=new-password id=fresh required minlength=12></label><label>Repeat password<input type=password autocomplete=new-password id=verifyFresh required minlength=12></label><button class=primary>Update password</button> <button type=button id=cancelReset>Cancel</button></form></dialog><main><section id=gate><small>Private records</small><h1>Worker register</h1><p>Sign in to open the association register on this device.</p>
-<form id=start><label>Email<input type=email id=email required autocomplete=username></label><label>Password<input type=password id=pw required autocomplete=current-password></label><button class=primary id=go>Sign in</button> <button type=button id=join>Activate account</button></form><button type=button id=forgot>Forgot password?</button> <button type=button id=sample>Sample ID card</button><aside id=status role=status>First time? Use your approved email and a new password of at least 12 characters, then select Activate account. Verify your email before signing in.</aside></section>
-<dialog id=legacy><h2>Import encrypted register</h2><form id=importForm><label>Old .jja file<input type=file id=source accept=".jja" required></label><label>File passphrase<input type=password id=old required></label><p>New profiles and attachments will be sent to the association database. Existing IDs are skipped.</p><button class=primary>Review import</button> <button type=button id=back>Cancel</button></form></dialog>
-
-
-<div id=desk hidden><div class=flex><small>Association records</small><button id=backup>Export backup</button><button id=refresh>Refresh</button><button id=lock>Sign out</button></div>
-<div class=flex><h1>Worker register</h1><button class=primary id=add>＋ Add worker</button></div><div id=metrics></div><aside id=notice></aside>
-<div class=grid><input id=q placeholder="Search name, phone, shop or head karigar" aria-label=Search><select id=filter aria-label="Police verification"><option value="">All police verification statuses</option><option>Not recorded</option><option>Pending</option><option>Completed</option></select></div><div id=tools class=flex style="margin:16px 0"></div><details><summary>Jewellers & head karigars</summary><div id=directory></div></details><details id=historyBox><summary>Activity history</summary><div id=log></div></details><p id=stats></p><div id=rows></div></div></main>
-<dialog id=modal><form id=edit><div class=flex><h2>Worker profile</h2><button type=button id=cancel>Cancel</button></div><aside style="margin:16px 0;background:#eef4ef" class=flex>
-<div style="width:100px;height:120px;background:#d4e3dc;border-radius:10px;overflow:hidden;display:grid;place-items:center"><span id=noPic style="font:40px Georgia">JJA</span><img hidden id=portrait alt="Worker portrait" style="width:100px;height:120px"></div>
-<div style="flex:1;min-width:190px"><h2>Karigar photo</h2><div class=flex>
-<button class=primary id=take type=button>Take photo</button><button type=button id=choose>Choose photo</button>
-<button type=button id=clearPic hidden>Remove photo</button><button type=button id=getPic hidden>Download photo</button></div>
-<input hidden style="display:none" type=file id=shot accept="image/*" capture="environment"><input hidden style="display:none" type=file id=gallery accept="image/jpeg,image/png">
-<div id=hint role=status></div></div>
-<div hidden id=viewer style="width:100%"><video muted autoplay playsinline id=cam style="display:block;width:100%;max-height:300px;background:#132c28"></video><button type=button class=primary id=snap>Capture</button> <button type=button id=stopCam>Close camera</button></div></aside><div id=fields></div>
-<details><summary>Identity & police documents</summary><p>Only attach a masked Aadhaar with the first eight digits hidden. Check manually before attaching. PDF, JPG or PNG, up to 2 MB each.</p><div id=docs></div></details>
-<label><input type=checkbox required id=consent> Worker agreed to the recorded details and documents.</label>
-<div class=flex><button type=button id=remove style="color:#9a372e">Delete worker</button><button class=primary>Apply changes</button></div></form></dialog>
-<script>const $=id=>document.getElementById(id), enc=new TextEncoder(), subtle=crypto.subtle, random=n=>crypto.getRandomValues(new Uint8Array(n))
-let data=[],key,salt,dirty=false,index,attachments
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+<dialog id=resetBox><form id=resetForm><h2>Reset password</h2><label>New password (12+ characters)<input type=password autocomplete=new-password id=fresh required minlength=12></label><label>Repeat password<input type=password autocomplete=new-password id=verifyFresh required minlength=12></label><button class=primary>Update password</button> <button type=button id=cancelReset>Cancel</button></form></dialog>
+<dialog id=legacy><h2>Import encrypted register</h2><form id=importForm><label>Old .jja file<input type=file id=source accept=".jja" required></label><label>File passphrase<input type=password id=old required></label><p>New shops, owners, profiles and attachments will be sent to the association database. Existing IDs are skipped.</p><button class=primary>Review import</button> <button type=button id=back>Cancel</button></form></dialog>
+<script>
+const $=id=>document.getElementById(id), enc=new TextEncoder(), subtle=crypto.subtle, random=n=>crypto.getRandomValues(new Uint8Array(n))
 function download(url,name){let a=document.createElement('a');a.href=url;a.download=name;a.click()}
-
-
-
-
-
-
-
-
-
-
-const groups=[
-['Contact & residence','Full name*','Phone*','Current address','Permanent address','Emergency contact and phone','Date of birth:date'],
-['Work & employment history','Role:Employee|Karigar|Head karigar|Jeweller|Other','Works for:Jeweller|Head karigar|Independent|Both','Jeweller / shop','Head karigar','Workplace address','Trade or speciality','Joined:date','Left:date','Previous workplaces and dates:area'],
-['Family · optional','Marital status:Undisclosed|Married|Single|Widowed|Divorced|Separated','Spouse name','Spouse phone','Number of children:number','Schools by child (use initials):area','Spouse agreed to share contact details:check','Guardian agreed to school details for association welfare:check'],
-['Police verification','Status:Not recorded|Pending|Completed','Verification date:date','Police station','Reference number'],
- ...['Father','Mother'].map(p=>[p+' details (optional)',p+' name',p+' phone',p+' occupation',p+' address',p+' agreed to share details:check'])]
-const names=[]
-groups.forEach(([title,...items],i)=>{
- let d=document.createElement('details');d.open=i<2;d.innerHTML='<summary>'+title+'</summary><div class=grid></div>'
- for(let item of items){
- let [name,type='text']=item.split(':'),id='f'+names.length;names.push(name)
- let field=type.includes('|')?'<select>'+type.split('|').map(v=>'<option>'+v+'</option>').join('')+'</select>':type==='area'?'<textarea></textarea>':'<input type="'+(type==='check'?'checkbox':type)+'" min="0">'
- let l=document.createElement('label');l.innerHTML=name+' '+field;l.lastElementChild.id=id;l.lastElementChild.required=name.endsWith('*');l.lastElementChild.oninvalid=()=>d.open=true;d.lastElementChild.append(l)
- }
- $('fields').append(d)
-})
-function button(parent,title,fn){let b=document.createElement('button');b.type='button';b.textContent=title;b.onclick=fn;parent.append(b)}
-function profile(i){
- index=i;let row=data[i]||{};attachments={...row.files};$('edit').reset();$('remove').hidden=i<0
- names.forEach((n,j)=>{let f=$('f'+j);if(n in row)f[f.type==='checkbox'?'checked':'value']=row[n]})
- $('consent').checked=i>=0;$('docs').replaceChildren()
- for(let name of ['Masked Aadhaar','Police verification']){
- let l=document.createElement('label');l.textContent=name;let input=document.createElement('input');input.type='file';input.accept=name==='Photo'?'image/jpeg,image/png':'application/pdf,image/jpeg,image/png';input.id=name;l.append(input);$('docs').append(l)
- if(attachments[name]){let box=document.createElement('div');l.after(box);button(box,'Download existing',()=>download(attachments[name],name+'.'+attachments[name].split(/[\/;]/)[1]));button(box,'Remove attachment',()=>{delete attachments[name];box.remove()})}
- }
- renderPic();$('modal').showModal();$('modal').scrollTop=0;$('modal').scrollTop=0
-}
-$('edit').onsubmit=async e=>{
- e.preventDefault();if(processing||!$('viewer').hidden)return alert('Finish the photo or close the camera first.');let row={files:attachments,id:data[index]?.id||newId()}
- names.forEach((n,j)=>{let f=$('f'+j);row[n]=f.type==='checkbox'?f.checked:f.value.trim()})
- if(!row[names[0]]||!row[names[1]])return alert('Enter name and phone')
- if((row[names[16]]||row[names[17]])&&!row[names[20]]||row[names[19]]&&!row[names[21]])return alert('Confirm the relevant family permission or clear those details.')
- if(!reviewWorker(row))return;for(const parent of ['Father','Mother']){
-  if([' name',' phone',' occupation',' address'].some(s=>row[parent+s])&&!row[parent+' agreed to share details'])return alert('Confirm permission or clear the details for '+parent.toLowerCase()+'.')
- }
- $('modal').inert=true
- try{
- for(let name of ['Masked Aadhaar','Police verification']){
- let file=$(name).files[0];if(!file)continue
- if((name==="Photo"&&file.type==="application/pdf")||file.size>2000000||!['application/pdf','image/jpeg','image/png'].includes(file.type))return alert('Use PDF, JPG or PNG under 2 MB')
- row.files[name]=await new Promise((resolve,reject)=>{let r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)})
- }
- let original=data[index];row.revision=original?.revision;row.loaded=original?.loaded
- row.revision=await api.save(row);row.loaded=true
- record(index<0?'Added':'Edited',row.id);data[index<0?data.length:index]=row;changed()
- }catch(err){alert('Not saved. '+err.message)}finally{$('modal').inert=false}
-
-}
-function changed(){ $('modal').close();draw() }
-$('remove').onclick=async()=>{if(!confirm('Delete this worker and their documents from the shared register?'))return
- $('modal').inert=true
- try{await api.save(data[index],true);record('Removed',data[index].id);data.splice(index,1);changed()}catch(err){alert(err.message)}finally{$('modal').inert=false}}
-
-$('cancel').onclick=()=>$('modal').close();$('add').onclick=()=>profile(-1)
-function draw(){
- dashboard(); visibleRows=[]
- $('notice').textContent=member?'Read-only work directory':'Cloud register · Apply changes to save. Select Refresh for the latest records.'
- $('rows').replaceChildren()
- data.forEach((r,i)=>{
- if($('filter').value&&r.Status!==$('filter').value||![r.id,...[0,1,6,8,9].map(j=>r[names[j]])].join(' ').toLowerCase().includes($('q').value.trim().toLowerCase()))return
- visibleRows.push(r);let a=document.createElement('article');a.className='flex';a.innerHTML='<div><b></b><div></div></div><span></span>';a.querySelector('b').textContent=r.id+' / '+r[names[0]]+' · '+r.Role;a.querySelector('div div').textContent=[r[names[1]],r[names[8]],r[names[9]],r['Left']?'Former':r['Works for']].filter(Boolean).join(' · ');if(member)a.querySelector('span').remove();else a.querySelector('span').textContent='Police · '+r.Status;if(r.files?.Photo&&/^data:image\/(jpeg|png);base64,/.test(r.files.Photo)){let im=new Image();im.src=r.files.Photo;a.append(im)}if(!member){button(a,'ID card',()=>openFull(i,'card'));button(a,'Profile',()=>openFull(i,'profile'));button(a,'View / edit',()=>openFull(i))};$('rows').append(a)
- })
- $('stats').textContent=member?visibleRows.length+' directory entries':data.length?$('rows').childElementCount+' of '+data.length+' workers · '+data.filter(r=>r.Status==='Completed').length+' completed police verifications overall':'No workers yet. Add your first worker to begin.'
-}
-$('q').oninput=$('filter').onchange=draw
-let member=false,eventsList=[],visibleRows=[],folder,queue=Promise.resolve()
 const newId=()=>'JJA-'+crypto.randomUUID().slice(0,8).toUpperCase()
-function record(action,id){eventsList.unshift([new Date().toISOString(),action,id].join(' · '))}
-function snapshotText(){return JSON.stringify({rows:data,events:eventsList,mode:'admin'})}
 function summary(r){return Object.fromEntries(['id',names[0],'Role','Works for',names[8],names[9]].map(n=>[n,r[n]||'']))}
 async function encrypted(text,k,s){
  let iv=random(12)
  return new Blob([s,iv,await subtle.encrypt({name:'AES-GCM',iv},k,enc.encode(text))])
 }
-
-
-
-
-
-
-
-
-
-
-
-function setupTools(){
- for(let id of ['add','backup','filter','historyBox'])$(id).hidden=member
- if(member)return
- button($('tools'),'Two-step verification',()=>task(api.enroll));button($('tools'),'Print filtered IDs',()=>task(()=>printCards(visibleRows)));button($('tools'),'Excel CSV',()=>{
- if(!visibleRows.length||!confirm('Export the filtered work directory as an unencrypted CSV?'))return
- let rows=visibleRows.map(summary),csv=[Object.keys(rows[0]),...rows.map(Object.values)].map(row=>row.map(v=>'"'+String(v).replace(/^([\s]*[=+@-])/,"'$1").replaceAll('"','""')+'"').join(',')).join('\r\n')
- saveBlob(new Blob(['\uFEFF',csv],{type:'text/csv'}),'Directory.csv')
- })
- button($('tools'),'Print / PDF',()=>printRows(visibleRows,'report'))
- button($('tools'),'Import .jja',()=>$('legacy').showModal())
-}
-
-
-
-
-
-
-
 function saveBlob(blob,name){let u=URL.createObjectURL(blob);download(u,name);setTimeout(()=>URL.revokeObjectURL(u),60000)}
-
-
-
-
-
-
-
-
-
-
-
-
-
 function line(el,tag,txt){let n=document.createElement(tag);n.textContent=txt;el.append(n);return n}
-function dashboard(){
- let active=data.filter(r=>!r.Left),m=$('metrics'),d=$('directory')
- m.replaceChildren();d.replaceChildren()
- for(let [title,num] of [['Active',active.length],['Karigars',active.filter(r=>r.Role==='Karigar').length],['Independent',active.filter(r=>r['Works for']==='Independent').length],['Jewellers',new Set(active.map(r=>r[names[8]]).filter(Boolean)).size]]){
- let box=line(m,'article',tr(title));line(box,'b',num)
- }
- for(let j of [8,9]){
- line(d,'h2',tr(names[j]))
- let list=active.map(r=>r[names[j]]).filter(Boolean)
- for(let v of [...new Set(list)].sort())button(d,v+' ('+list.filter(x=>x===v).length+')',()=>{$('q').value=v;draw()})
- if(!list.length)line(d,'p','—')
- }
- $('log').textContent=eventsList.join('\n')||'—'
-}
-function printRows(rows,mode){
+async function printRows(rows,mode){
  if(!rows.length)return
  let p=$('paper');p.className='';p.replaceChildren()
  for(let r of rows){
@@ -229,7 +382,7 @@ function printRows(rows,mode){
  line(a,'h2',r[names[0]]);line(a,'b',r.id+' · '+r.Role)
  for(let n of (mode==='profile'?names:[names[8],names[9],'Works for','Left']))if(r[n]&&typeof r[n]==='string'&&n!==names[0]&&n!=='Role')line(a,'div',tr(n)+' — '+r[n])
  }
- Promise.all([...p.querySelectorAll('img')].map(i=>i.decode().catch(()=>{}))).then(()=>{window.print();p.replaceChildren()})
+ await Promise.all([...p.querySelectorAll('img')].map(i=>i.decode().catch(()=>{})));window.print()
 }
 const dict={}
 for(let l of `Worker register|ਕਰਮਚਾਰੀ ਰਜਿਸਟਰ|कर्मचारी रजिस्टर
@@ -290,21 +443,173 @@ Identity & police documents|ਫੋਟੋ ਅਤੇ ਦਸਤਾਵੇਜ਼|फ�
 }
 for(let [p,pb,hi] of [['Father','ਪਿਤਾ','पिता'],['Mother','ਮਾਤਾ','माता']])for(let [n,b,h] of [['name','ਨਾਮ','नाम'],['phone','ਫੋਨ','फोन'],['occupation','ਕਿੱਤਾ','व्यवसाय'],['address','ਪਤਾ','पता']])dict[p+' '+n]=[p+' '+n,pb+' ਦਾ '+b,hi+' का '+h]
 function tr(s){return Object.hasOwn(dict,s)?dict[s][$('lang').selectedIndex]:s}
-const original=new WeakMap()
-function translate(){
- for(let el of document.querySelectorAll('header b,h1,h2,summary,label,button')){
- if(el.closest('#directory')&&el.tagName==='BUTTON')continue
- for(let node of el.childNodes)if(node.nodeType===3){
- let s=node.textContent.trim()
- if(Object.hasOwn(dict,s))original.set(node,s)
- if(original.has(node))node.textContent=tr(original.get(node))+' '
+const groups=[
+['Contact & residence','Full name*','Phone*','Current address','Permanent address','Emergency contact and phone','Date of birth:date'],
+['Work & employment history','Role:Employee|Karigar|Head karigar|Jeweller|Other','Works for:Jeweller|Head karigar|Independent|Both','Jeweller / shop','Head karigar','Workplace address','Trade or speciality','Joined:date','Left:date','Previous workplaces and dates:area'],
+['Family · optional','Marital status:Undisclosed|Married|Single|Widowed|Divorced|Separated','Spouse name','Spouse phone','Number of children:number','Schools by child (use initials):area','Spouse agreed to share contact details:check','Guardian agreed to school details for association welfare:check'],
+['Police verification','Status:Not recorded|Pending|Completed','Verification date:date','Police station','Reference number'],
+ ...['Father','Mother'].map(p=>[p+' details (optional)',p+' name',p+' phone',p+' occupation',p+' address',p+' agreed to share details:check'])]
+const names=[]
+groups.forEach(([title,...items],i)=>{
+ let d=document.createElement('details');d.open=i<2;d.innerHTML='<summary>'+title+'</summary><div class=grid></div>'
+ for(let item of items){
+ let [name,type='text']=item.split(':'),id='f'+names.length;names.push(name)
+ let field=type.includes('|')?'<select>'+type.split('|').map(v=>'<option value="'+v+'">'+v+'</option>').join('')+'</select>':type==='area'?'<textarea></textarea>':'<input type="'+(type==='check'?'checkbox':type)+'" min="0">'
+ let l=document.createElement('label');l.innerHTML='<span data-t>'+name+'</span>'+field;l.lastElementChild.id=id;l.lastElementChild.required=name.endsWith('*');if(/phone/i.test(name))l.lastElementChild.type='tel';if(type==='check')l.prepend(l.lastElementChild);l.querySelector('input,select,textarea').oninvalid=()=>d.open=true;d.lastElementChild.append(l)
  }
+ $('fields').append(d)
+})
+function registerClient(url,publishableKey){
+ if(!/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(url)||!publishableKey.startsWith('sb_publishable_'))throw Error('Invalid project configuration')
+ let session,role,refreshing
+ async function request(path,body,token=session?.access_token){
+  if(session&&token===session.access_token&&session.expires_at*1000<Date.now()+45000&&session.refresh_token){
+   let last=session
+   refreshing??=request('/auth/v1/token?grant_type=refresh_token',{refresh_token:session.refresh_token},null).finally(()=>refreshing=null)
+   let refreshed=await refreshing
+   if(session===last)session=refreshed
+   if(!session)throw Error('Sign in again.')
+   token=session.access_token
+  }
+  const result=await fetch(url+path,{method:body===undefined?'GET':'POST',credentials:'omit',redirect:'error',cache:'no-store',headers:{apikey:publishableKey,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(body)})
+  if(!result.ok){
+   let error=await result.json().catch(()=>({})), msg=error.message||''
+   if(['Shop still has linked workers.','Shop changed. Refresh first.','Record changed. Refresh first.','Invalid owner details','Invalid shop details'].includes(msg))throw Error(msg)
+   if(result.status===409)throw Error(path.endsWith('shop_save')?'A shop with this name already exists.':'Duplicate worker name and phone or ID. Refresh and open the existing profile.')
+   if(path.includes('grant_type=password'))throw Error('Check your email and password, and make sure you have verified your email.')
+   throw Error(result.status===401?'Please sign in again.':result.status===429?'Please wait before retrying.':'Request failed. Check access or refresh before retrying.')
+  }
+  const text=await result.text();return text?JSON.parse(text):null
  }
-}
-$('lang').onchange=()=>{try{localStorage.setItem('jja-language',$('lang').value)}catch{};if(!$('desk').hidden)draw();translate()}
-const drawBase=draw
-draw=()=>{drawBase();translate()}
+ const rpc=(name,args={})=>request('/rest/v1/rpc/jja_'+name,args)
+ async function login(email,password){
+  session=null;role=null
+  const candidate=await secure(await request('/auth/v1/token?grant_type=password',{email,password}))
+  const access=await request('/rest/v1/rpc/jja_role',{},candidate.access_token)
+  if(!['admin','member'].includes(access))throw Error('This account has not been approved.')
+  session=candidate;role=access;return role
+ }
+ async function list(){
+  if(!session||await rpc('role')!==role)throw Error('Sign in again.')
+  const rows=[]
+  for(let offset=0;;offset+=250){
+   let batch=await request('/rest/v1/'+(role==='admin'?'jja_workers':'rpc/jja_directory')+'?order=id.asc&limit=250&offset='+offset)
+   for(const {profile,id,revision,store_id,changed_at} of batch)rows.push({...profile,id,revision,store_id,changed_at,files:{}})
+   if(batch.length<250)return rows
+  }
+ }
+ async function full(row){
+  if(role!=='admin')throw Error('Admin required')
+  const files=await request('/rest/v1/jja_documents?worker_id=eq.'+encodeURIComponent(row.id)+'&select=kind,content')
+  const [current]=await request('/rest/v1/jja_workers?id=eq.'+encodeURIComponent(row.id)+'&select=revision')
+  if(!current||current.revision!==row.revision)throw Error('Record changed. Refresh first.')
+  return {...row,files:Object.fromEntries(files.map(f=>[f.kind,f.content])),loaded:true}
+ }
+ async function save({id,revision,files,loaded,store_id,changed_at,sample,...details},removing=false){
+  if(role!=='admin'||(revision&&!loaded&&!removing))throw Error('Open the full record before editing.')
+  if(store_id)details._store=store_id;return rpc('write',{worker:id,expected:revision||null,details,attachments:files,removing})
+ }
+ async function logout(){const token=session?.access_token;session=null;role=null;if(token)await request('/auth/v1/logout?scope=local',{},token)}
+ async function signup(email,password){
+  const code_challenge=btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(32)))).replaceAll('+','-').replaceAll('/','_').replaceAll('=','')
+  return request('/auth/v1/signup?redirect_to='+encodeURIComponent('https://chiragseda.github.io/jagraon-register/'),{email,password,code_challenge,code_challenge_method:'s256'},null)
+ }
+ const membership=(address,enable_access)=>rpc('member',{address,enable_access})
+  async function verifyFactor(candidate,id,secret){
+ const code=await challengeInput(secret)
+ if(!code)throw Error('Verification cancelled.')
+ const path='/auth/v1/factors/'+encodeURIComponent(id)
+ const ch=await request(path+'/challenge',{},candidate.access_token)
+ const result=await request(path+'/verify',{challenge_id:ch.id,code},candidate.access_token)
+ if(!result.access_token)throw Error('Verification failed.')
+ return result
+ }
+ async function secure(candidate){
+ const factor=candidate.user?.factors?.find(f=>f.factor_type==='totp'&&f.status==='verified')
+ return factor?verifyFactor(candidate,factor.id):candidate
+ }
+ async function enroll(){
+ const user=await request('/auth/v1/user')
+ if(user.factors?.some(f=>f.status==='verified'))return alert('Two-step verification is already active.')
+ const f=await request('/auth/v1/factors',{factor_type:'totp',friendly_name:'JJA '+Date.now(),issuer:'Jagraon Jewellers'})
+ session=await verifyFactor(session,f.id,f.totp.secret)
+ alert('Two-step verification enabled. Your authenticator is required at the next sign-in.')
+ }
+ const b64=bytes=>btoa(String.fromCharCode(...new Uint8Array(bytes))).replaceAll('+','-').replaceAll('/','_').replaceAll('=','')
+ async function recover(email){
+ const verifier=b64(random(48))
+ const code_challenge=b64(await crypto.subtle.digest('SHA-256',enc.encode(verifier)))
+ await request('/auth/v1/recover?redirect_to='+encodeURIComponent('https://chiragseda.github.io/jagraon-register/'),{email,code_challenge,code_challenge_method:'s256'},null)
+ localStorage.setItem('jja-reset-key',verifier)
+ }
+ let resetSession
+ async function resetPassword(password){
+ if(!resetSession)resetSession=await request('/auth/v1/token?grant_type=pkce',{auth_code:resetCode,code_verifier:localStorage.getItem('jja-reset-key')},null)
+ const fresh=await secure(resetSession)
+ const result=await fetch(url+'/auth/v1/user',{method:'PUT',redirect:'error',headers:{apikey:publishableKey,'Content-Type':'application/json',Authorization:'Bearer '+fresh.access_token},body:JSON.stringify({password})})
+ if(!result.ok)throw Error('Password change failed. Choose a new password or request another link.')
+ localStorage.removeItem('jja-reset-key');resetSession=null
+ await request('/auth/v1/logout',{},fresh.access_token).catch(()=>{})
+ }
 
+ async function shops(){
+  if(role!=='admin')throw Error('Admin required')
+  let rows=[]
+  for(let offset=0;;offset+=250){
+   let batch=await request('/rest/v1/jja_shops?order=name.asc,id.asc&limit=250&offset='+offset)
+   rows.push(...batch)
+   if(batch.length<250)return rows
+  }
+ }
+ return {rpc,shops,login,list,full,save,logout,signup,membership,enroll,recover,resetPassword}
+}
+
+const api=registerClient('https://nxnqwtjbzzvwjaqijfff.supabase.co','sb_publishable_VeDIqMguXIxOpKJTss-IVQ_2nukQGRi')
+const tidy=v=>String(v||'').normalize('NFKC').toLowerCase().replace(/\s+/g,'')
+const digits=v=>String(v||'').replace(/\D/g,'').slice(-10)
+function matchWorker(a,b){
+ if(a.id&&a.id===b.id)return ''
+ const same=tidy(a[names[0]])===tidy(b[names[0]]),phone=digits(a[names[1]])===digits(b[names[1]])
+ return same&&phone?'duplicate':phone?'same phone':same&&a['Date of birth']&&a['Date of birth']===b['Date of birth']?'same name and date of birth':''
+}
+function reviewWorker(r){
+ if(digits(r[names[1]]).length!==10){alert('Enter a 10-digit Indian phone number.');return false}
+ let hits=data.filter(x=>matchWorker(x,r)), exact=hits.find(x=>matchWorker(x,r)==='duplicate')
+ if(exact){alert('Already registered as '+exact.id+'. Open that profile to edit it.');return false}
+ return !hits.length||confirm('Possible match: '+hits.map(x=>x.id+' '+x[names[0]]+' ('+matchWorker(x,r)+')').join(', ')+'\nContinue only if these are different people.')
+}
+function button(parent,title,fn){let b=document.createElement('button');b.type='button';b.textContent=title;b.onclick=fn;parent.append(b)}
+function profile(i,store){
+ index=i;let row=data[i]||{};attachments={...row.files};$('edit').reset();$('remove').hidden=i<0
+ names.forEach((n,j)=>{let f=$('f'+j);if(j!==8&&n in row)f[f.type==='checkbox'?'checked':'value']=row[n]})
+ $('consent').checked=i>=0;$('docs').replaceChildren()
+ for(let name of ['Masked Aadhaar','Police verification']){
+ let l=document.createElement('label');l.textContent=tr(name);let input=document.createElement('input');input.type='file';input.accept=name==='Photo'?'image/jpeg,image/png':'application/pdf,image/jpeg,image/png';input.id=name;l.append(input);$('docs').append(l)
+ if(attachments[name]){let box=document.createElement('div');l.after(box);button(box,'Download existing',()=>download(attachments[name],name+'.'+attachments[name].split(/[\/;]/)[1]));button(box,'Remove attachment',()=>{delete attachments[name];box.remove()})}
+ }
+ setupProfile(i,store);renderPic();$('modal').showModal();$('modal').querySelector('.content').scrollTop=0
+}
+$('edit').onsubmit=async e=>{
+ e.preventDefault();if(processing||!$('viewer').hidden)return alert('Finish the photo or close the camera first.');let row={files:attachments,id:data[index]?.id||newId()}
+ names.forEach((n,j)=>{let f=$('f'+j);row[n]=f.type==='checkbox'?f.checked:f.value.trim()})
+ if(!row[names[0]]||!row[names[1]])return alert('Enter name and phone')
+ if((row[names[16]]||row[names[17]])&&!row[names[20]]||row[names[19]]&&!row[names[21]])return alert('Confirm the relevant family permission or clear those details.')
+ if(!workFields(row)||!reviewWorker(row))return;for(const parent of ['Father','Mother']){
+  if([' name',' phone',' occupation',' address'].some(s=>row[parent+s])&&!row[parent+' agreed to share details'])return alert('Confirm permission or clear the details for '+parent.toLowerCase()+'.')
+ }
+ $('modal').inert=true
+ try{
+ for(let name of ['Masked Aadhaar','Police verification']){
+ let file=$(name).files[0];if(!file)continue
+ if((name==="Photo"&&file.type==="application/pdf")||file.size>2000000||!['application/pdf','image/jpeg','image/png'].includes(file.type))return alert('Use PDF, JPG or PNG under 2 MB')
+ row.files[name]=await new Promise((resolve,reject)=>{let r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)})
+ }
+ let original=data[index];row.revision=original?.revision;row.loaded=original?.loaded
+ row.revision=demo?newRev():await api.save(row);row.loaded=true
+ record(index<0?'Added':'Edited',row.id);data[index<0?data.length:index]=row;changed()
+ }catch(err){formError('editError','Not saved. '+err.message)}finally{$('modal').inert=false}
+
+}
 let generation=0,processing=false
 function stopCamera(){
  generation++
@@ -367,119 +672,365 @@ $('shot').onchange=$('gallery').onchange=async e=>{
  finally{URL.revokeObjectURL(url);if(id===generation)processing=false}
 }
 for(let [k,p,h] of [['Karigar photo','ਕਾਰੀਗਰ ਦੀ ਫੋਟੋ','कारीगर की फोटो'],['Take photo','ਫੋਟੋ ਖਿੱਚੋ','फोटो लें'],['Retake photo','ਦੁਬਾਰਾ ਖਿੱਚੋ','फिर से लें'],['Choose photo','ਫੋਟੋ ਚੁਣੋ','फोटो चुनें'],['Remove photo','ਫੋਟੋ ਹਟਾਓ','फोटो हटाएं'],['Download photo','ਫੋਟੋ ਡਾਊਨਲੋਡ ਕਰੋ','फोटो डाउनलोड करें'],['Capture','ਖਿੱਚੋ','खींचें'],['Close camera','ਕੈਮਰਾ ਬੰਦ ਕਰੋ','कैमरा बंद करें']])dict[k]=[k,p,h]
-function registerClient(url,publishableKey){
- if(!/^https:\/\/[a-z0-9]+\.supabase\.co$/.test(url)||!publishableKey.startsWith('sb_publishable_'))throw Error('Invalid project configuration')
- let session,role
- async function request(path,body,token=session?.access_token){
-  const result=await fetch(url+path,{method:body===undefined?'GET':'POST',credentials:'omit',redirect:'error',cache:'no-store',headers:{apikey:publishableKey,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(body)})
-  if(!result.ok)throw Error(result.status===401?'Please sign in again.':result.status===409?'Duplicate worker name and phone or ID. Refresh and open the existing profile.':'Request failed. Check access or refresh before retrying.')
-  return result.status===204?null:result.json()
- }
- const rpc=(name,args={})=>request('/rest/v1/rpc/jja_'+name,args)
- async function login(email,password){
-  session=null;role=null
-  const candidate=await secure(await request('/auth/v1/token?grant_type=password',{email,password}))
-  const access=await request('/rest/v1/rpc/jja_role',{},candidate.access_token)
-  if(!['admin','member'].includes(access))throw Error('This account has not been approved.')
-  session=candidate;role=access;return role
- }
- async function list(){
-  if(!session||await rpc('role')!==role)throw Error('Sign in again.')
-  const rows=[]
-  for(let offset=0;;offset+=250){
-   let batch=await request('/rest/v1/'+(role==='admin'?'jja_workers':'rpc/jja_directory')+'?order=id.asc&limit=250&offset='+offset)
-   for(const {profile,id,revision} of batch)rows.push({...profile,id,revision,files:{}})
-   if(batch.length<250)return rows
-  }
- }
- async function full(row){
-  if(role!=='admin')throw Error('Admin required')
-  const files=await request('/rest/v1/jja_documents?worker_id=eq.'+encodeURIComponent(row.id)+'&select=kind,content')
-  const [current]=await request('/rest/v1/jja_workers?id=eq.'+encodeURIComponent(row.id)+'&select=revision')
-  if(!current||current.revision!==row.revision)throw Error('Record changed. Refresh first.')
-  return {...row,files:Object.fromEntries(files.map(f=>[f.kind,f.content])),loaded:true}
- }
- async function save({id,revision,files,loaded,...details},removing=false){
-  if(role!=='admin'||(revision&&!loaded&&!removing))throw Error('Open the full record before editing.')
-  return rpc('write',{worker:id,expected:revision||null,details,attachments:files,removing})
- }
- async function logout(){const token=session?.access_token;session=null;role=null;if(token)await request('/auth/v1/logout?scope=local',{},token)}
- async function signup(email,password){
-  const code_challenge=btoa(String.fromCharCode(...crypto.getRandomValues(new Uint8Array(32)))).replaceAll('+','-').replaceAll('/','_').replaceAll('=','')
-  return request('/auth/v1/signup?redirect_to='+encodeURIComponent('https://chiragseda.github.io/jagraon-register/'),{email,password,code_challenge,code_challenge_method:'s256'},null)
- }
- const membership=(address,enable_access)=>rpc('member',{address,enable_access})
-  async function verifyFactor(candidate,id,secret){
- const code=await challengeInput(secret)
- if(!code)throw Error('Verification cancelled.')
- const path='/auth/v1/factors/'+encodeURIComponent(id)
- const ch=await request(path+'/challenge',{},candidate.access_token)
- const result=await request(path+'/verify',{challenge_id:ch.id,code},candidate.access_token)
- if(!result.access_token)throw Error('Verification failed.')
- return result
- }
- async function secure(candidate){
- const factor=candidate.user?.factors?.find(f=>f.factor_type==='totp'&&f.status==='verified')
- return factor?verifyFactor(candidate,factor.id):candidate
- }
- async function enroll(){
- const user=await request('/auth/v1/user')
- if(user.factors?.some(f=>f.status==='verified'))return alert('Two-step verification is already active.')
- const f=await request('/auth/v1/factors',{factor_type:'totp',friendly_name:'JJA '+Date.now(),issuer:'Jagraon Jewellers'})
- session=await verifyFactor(session,f.id,f.totp.secret)
- alert('Two-step verification enabled. Your authenticator is required at the next sign-in.')
- }
- const b64=bytes=>btoa(String.fromCharCode(...new Uint8Array(bytes))).replaceAll('+','-').replaceAll('/','_').replaceAll('=','')
- async function recover(email){
- const verifier=b64(random(48))
- const code_challenge=b64(await crypto.subtle.digest('SHA-256',enc.encode(verifier)))
- await request('/auth/v1/recover?redirect_to='+encodeURIComponent('https://chiragseda.github.io/jagraon-register/'),{email,code_challenge,code_challenge_method:'s256'},null)
- localStorage.setItem('jja-reset-key',verifier)
- }
- let resetSession
- async function resetPassword(password){
- if(!resetSession)resetSession=await request('/auth/v1/token?grant_type=pkce',{auth_code:resetCode,code_verifier:localStorage.getItem('jja-reset-key')},null)
- const fresh=await secure(resetSession)
- const result=await fetch(url+'/auth/v1/user',{method:'PUT',redirect:'error',headers:{apikey:publishableKey,'Content-Type':'application/json',Authorization:'Bearer '+fresh.access_token},body:JSON.stringify({password})})
- if(!result.ok)throw Error('Password change failed. Choose a new password or request another link.')
- localStorage.removeItem('jja-reset-key');resetSession=null
- await request('/auth/v1/logout',{},fresh.access_token).catch(()=>{})
- }
-
- return {login,list,full,save,logout,signup,membership,enroll,recover,resetPassword}
+const shapes={
+ gem:'M2 9 7 3h10l5 6-10 12L2 9Zm0 0h20M7 3l2 6 3 12 3-12 2-6M9 9l3-6 3 6',
+ grid:'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
+ shop:'M3 11v10h18V11M4 3h16l2 6q-2 5-5 1-2 4-5 0-3 4-5 0-3 4-5-1zM7 10l1-7m4 7V3m5 7-1-7M9 21v-6h6v6',
+ user:'M16 8a4 4 0 1 1-8 0 4 4 0 1 1 8 0zM4 21q0-6 8-6t8 6',
+ team:'M14 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0zM2 21q0-6 8-6t8 6M17 4q6 4 0 8m2 4q3 1 3 5',
+ owners:'M14 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0zM2 21q0-6 8-6t8 6m-2-10 2 2 4-5',
+ tools:'M10 2h4l.8 2.6 2 1.2 2.7-.6 2 3.5-2 2v2.6l2 2-2 3.5-2.7-.6-2 1.2L14 22h-4l-.8-2.6-2-1.2-2.7.6-2-3.5 2-2v-2.6l-2-2 2-3.5 2.7.6 2-1.2zM15.2 12a3.2 3.2 0 1 1-6.4 0 3.2 3.2 0 1 1 6.4 0',
+ globe:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0M2 12h20M12 2q-9 10 0 20 9-10 0-20',
+ lock:'M5 10h14v11H5zM8 10V7a4 4 0 0 1 8 0v3M12 14v3',
+ down:'m6 9 6 6 6-6',right:'M4 12h16m-7-7 7 7-7 7',left:'M20 12H4m7-7-7 7 7 7',plus:'M12 4v16M4 12h16',close:'M5 5l14 14M19 5 5 19',
+ out:'M10 3H4v18h6m-1-9h12m-5-5 5 5-5 5',eye:'M2 12q10-16 20 0-10 16-20 0M15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+ card:'M2 4h20v16H2zM14 10h5m-5 4h4M5 16q3-4 6 0M10 10a2 2 0 1 1-4 0 2 2 0 1 1 4 0',
+ printer:'M6 8V3h12v5M6 17H2V8h20v9h-4M6 14h12v7H6zM18 11h1',
+ edit:'M4 16 17 3l4 4-13 13-5 1zM14 6l4 4M13 21h8',
+ refresh:'M20 10a8 8 0 0 0-15-2L3 10m0-6v6h6m-5 4a8 8 0 0 0 15 2l2-2m0 6v-6h-6',
+ pin:'M20 10q0 5-8 12-8-7-8-12a8 8 0 1 1 16 0M15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0',
+ search:'M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0M15 15l6 6',
+ phone:'M3 3h5l2 5-3 2q2 5 7 7l2-3 5 2v5Q4 22 3 3z',history:'M3 11a9 9 0 1 1 2 7M3 5v6h6m3-4v5l3 2',
+ upload:'M3 16v5h18v-5M12 16V3l-6 6m6-6 6 6',download:'M3 16v5h18v-5M12 3v13l-6-6m6 6 6-6'
 }
-
-const api=registerClient('https://nxnqwtjbzzvwjaqijfff.supabase.co','sb_publishable_VeDIqMguXIxOpKJTss-IVQ_2nukQGRi')
-let busy=false
+const icon=k=>'<svg class="ic" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="'+(k==='gem'?1.2:1.75)+'" stroke-linecap="round" stroke-linejoin="round"><path d="'+shapes[k]+'"/></svg>'
+for(let el of document.querySelectorAll('[data-i]'))el.innerHTML=icon(el.dataset.i)
+const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
+function boutique(color){
+ const stand=x=>`<g transform="translate(${x} 83)"><path d="M-6 0H6Q6 6 15 7L10 20H-10L-15 7Q-6 6-6 0Z" fill="currentColor" fill-opacity=".18"/><path d="M-8 4Q0 23 8 4M-10 6Q0 25 10 6"/></g>`
+ return `<g stroke="currentColor" stroke-width=".86" stroke-linejoin="round" fill="${color}">
+ <path d="M8 118V37H152V118Z"/><path d="M4 35H156V41H4ZM12 33V26H148V33M6 25H154V21H6Z"/>
+ ${repeat(17,i=>`<path d="M${13+i*8} 30l3-3 3 3-3 3z"/>`)}
+ <path d="M12 65H148V113H12ZM58 116V67H102V116M63 114V69H97V114ZM80 70V113M17 68H53V108H17ZM107 68H143V108H107Z"/>
+ ${stand(35)}${stand(125)}
+ <path d="M16 105H54M106 105H144M74 91v7M86 91v7M12 109H54M106 109H148M5 117H155"/>
+ ${repeat(3,i=>`<g transform="translate(${35+45*i} 14)"><path d="M-19 7Q-20-4-5-5L0-11L5-5Q20-4 19 7Z"/><path d="M-12 6Q-13 0 0-5Q13 0 12 6M0-15V6M-3-14H3"/></g>`)}
+ ${repeat(12,i=>`<path d="M${8+i*12} 41h12l${i-5} 17v4q-6 8-13 0v-4Z" fill="${i%2?color:'currentColor'}" fill-opacity="${i%2?1:.38}"/>`)}
+ <path d="M2 58H158M2 118H158"/></g>`
+}
+function artwork(){
+ const home=`<g stroke="currentColor" stroke-width="1" fill="#104a3e"><path d="M2 210V83H158V210ZM-3 83H163V74H-3ZM12 73V41H148V73M8 39H152V33H8ZM0 213H160"/>
+ ${repeat(5,i=>`<g transform="translate(${17+26*i} 72)"><path d="M0 0V-17Q0-22 5-22Q5-26 10-28Q15-26 15-22Q20-22 20-17V0M10-27V0M0-14H20"/></g>`)}
+ ${repeat(19,i=>`<path d="M${8*i+5} 79h5"/>`)}
+ <path d="M49 33Q44 18 71 11L80 3L89 11Q116 18 111 33M56 33Q53 22 80 10Q107 22 104 33M80 33V-6M77-3H83"/></g>`
+ const scene=repeat(7,i=>`<g transform="translate(${i*153-98},${[44,12,-34,-69,-25,6,42][i]})"><g opacity=".64">${home}</g><g transform="translate(0 87)">${boutique('#0d493e')}</g></g>`)
+ $('market').innerHTML=`<svg aria-hidden="true" viewBox="0 -100 880 340" preserveAspectRatio="xMidYMax slice" color="#ebcd91" xmlns="http://www.w3.org/2000/svg">
+ <defs><radialGradient id="sun"><stop stop-color="#ffd88b" stop-opacity=".35"/><stop offset="1" stop-color="#ffd88b" stop-opacity="0"/></radialGradient></defs>
+ <circle fill="url(#sun)" cx="440" cy="130" r="240"/>
+ <g fill="none" stroke="currentColor" opacity=".35"><circle cx="439" cy="99" r="160"/><circle cx="439" cy="99" r="166"/><path d="M-10-77Q189 102 440-38Q654 107 890-77" stroke-dasharray="2 7" stroke-width="3"/></g>
+ ${repeat(28,i=>`<path fill="currentColor" opacity=".7" d="M${(i*157)%870} ${(i*37)%117-87}l1 5 4 1-4 1-1 5-1-5-4-1 4-1z"/>`)}
+ <g opacity=".9">${scene}</g><g stroke="currentColor" fill="none" opacity=".43">${repeat(15,i=>`<path d="M${(i*151)%880} ${183+(i*23)%55}l${(i*151)%880-430} 43"/>`)}<path d="M180 180H700M90 195H790M0 225H880"/></g>
+ </svg>`
+}
+let data=[],shops=[],visibleRows=[],demo=false,member=false,index,attachments,busy=false,view='home',shopId='',q='',filter='Active',police='',page=0,toastTimer,eventsList=[]
+const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const put=(id,html)=>$(id).innerHTML=html
+const say=(id,s)=>$(id).textContent=s
+const trans=s=>esc(tr(s))
+const act=(key,label,ico,cls='',id='')=>`<button type="button" class="${cls}" data-action="${key}" data-id="${esc(id)}" aria-label="${trans(label)}" title="${trans(label)}">${ico?icon(ico):''}${cls==='icon'?'':'<span>'+trans(label)+'</span>'}</button>`
+const avatar=(v,i=0)=>`<span class="avatar v${i%5}">${initials(v)}</span>`
+const initials=v=>esc((String(v||'?').match(/[\p{L}\p{M}\p{N}]+/gu)||['?']).slice(0,2).map(w=>Array.from(w)[0]).join('').toUpperCase())
+const findShop=id=>shops.find(s=>s.id===id)
+const phone=v=>v?`<a href="tel:${String(v).replace(/[^\d+]/g,'')}">${esc(v)}</a>`:''
+const collate=(a,b)=>a.name.localeCompare(b.name,undefined,{numeric:true})
+const byName=(a,b)=>String(a[names[0]]).localeCompare(b[names[0]])
+const match=(query,...vs)=>vs.map(tidy).join('|').includes(tidy(query))
+const listPerPage=36
+const active=r=>!r.Left
+let headcounts=new Map()
+const countAt=id=>headcounts.get(id)||0
+const locate=r=>r['Works for']==='Independent'?tr('Independent'):[r[names[8]],r[names[9]]].filter(Boolean).join(' / ')||tr('Unassigned')
+const matches=(r,s)=>match(s,r.id,r[names[0]],r[names[1]],r[names[8]],r[names[9]],r.Role,r['Trade or speciality'])
+const newRev=()=>crypto.randomUUID()
+const today=()=>new Intl.DateTimeFormat('sv-SE',{timeZone:'Asia/Kolkata'}).format(new Date())
+function toast(s){clearTimeout(toastTimer);say('toast',s);$('toast').hidden=false;toastTimer=setTimeout(()=>$('toast').hidden=true,3500)}
+function question(title,reason,answer='Continue'){
+ say('question',tr(title));say('reason',reason);say('yes',tr(answer))
+ return new Promise(resolve=>{let d=$('confirmBox');d.returnValue='';d.onclose=()=>resolve(d.returnValue==='yes');d.showModal();$('stay').focus()})
+}
+$('stay').onclick=()=>$('confirmBox').close()
+$('confirmForm').onsubmit=e=>{e.preventDefault();$('confirmBox').close('yes')}
+function record(action,ref){eventsList.unshift({action,ref,stamp:new Date().toISOString()})}
 async function task(fn){
  if(busy)return
- busy=true;$('desk').inert=true
- try{await fn()}catch(err){alert(err.message)}finally{busy=false;$('desk').inert=false}
+ busy=true;document.body.classList.add('waiting');$('desk').inert=true
+ try{await fn()}catch(e){alert(e.message||'Please check your connection.')}finally{busy=false;$('desk').inert=false;document.body.classList.remove('waiting')}
 }
-async function sync(){data=await api.list();draw()}
-async function openFull(i,mode){
- await task(async()=>{data[i]=await api.full(data[i]);if(mode==='card')await printCards([data[i]]);else if(mode)printRows([data[i]],mode);else profile(i)})
-}
-$('refresh').onclick=()=>task(sync)
-$('lock').onclick=async()=>{document.body.hidden=true;try{await api.logout()}finally{location.reload()}}
-async function sign(activate){
- if(!$('start').reportValidity()||busy)return
- busy=true;$('start').inert=true
- try{
- let email=$('email').value.trim(),password=$('pw').value
- if(activate){
- if(password.length<12)throw Error('Use at least 12 characters.')
- await api.signup(email,password)
- $('status').textContent='Check your inbox for a verification link. After verifying, return here to sign in.'
- }else{
- member=(await api.login(email,password))==='member'
- await sync();setupTools();if(!member)button($('tools'),'Member access',()=>$('permissions').showModal());$('gate').hidden=true;$('desk').hidden=false
+async function sync(){
+ if(!demo){
+ let [rows,stores]=await Promise.all([api.list(),member?[]:api.shops()])
+ data=rows;shops=stores
  }
- }catch(e){$('status').textContent=e.message}
- finally{$('pw').value='';$('start').inert=false;busy=false}
+ shops.sort(collate)
+ if(view==='shop'&&!findShop(shopId))view='shops'
+ $('notice').hidden=true
+ if($('gate').hidden)draw()
 }
-$('start').onsubmit=e=>{e.preventDefault();sign(false)}
-$('join').onclick=()=>sign(true)
+async function reloadAfter(){
+ try{await sync()}catch{draw();$('notice').hidden=false;say('notice','Saved. Refresh the register to load the latest details.')}
+}
+function go(to,id='',val='Active'){
+ view=to;shopId=id;q='';page=0;filter=val;police='';draw();window.scrollTo(0,0)
+}
+const headings={home:'Overview',shops:'Jewellers',workers:'Workers',tools:'Tools'}
+const navs={home:'grid',shops:'shop',workers:'team',tools:'tools'}
+function draw(){
+ headcounts=new Map()
+ for(let r of data)if(r.store_id&&active(r))headcounts.set(r.store_id,countAt(r.store_id)+1)
+ const store=findShop(shopId),home=view==='home',workers=view==='workers',detail=view==='shop',tools=view==='tools'
+ const refresh=act('refresh','Refresh','refresh','icon')
+ const add=act('add','Add worker','plus',home?'':'primary',store?.id)
+ const addShop=act('newShop','Add jeweller','plus','primary')
+ put('nav',Object.keys(navs).filter(k=>!member||k==='workers').map(k=>act(k,headings[k],navs[k]).replace('<button ',(detail?'shops':view)===k?'<button aria-current="page" ':'<button ')).join(''))
+ say('identity',tr(demo?'Demo':member?'Member':'Admin'))
+ say('title',detail?store.name:tr(home?'Dashboard':workers?'Worker register':headings[view]))
+ put('eyebrow',detail?act('shops','Jewellers','left','link'):home?esc(new Date().toLocaleDateString(['en-IN','pa-IN','hi-IN'][$('lang').selectedIndex],{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Kolkata'})):trans(member?'Member directory':'Jagraon Jewellers Association'))
+ put('actions',refresh+(member||tools?'':detail?act('editShop','Edit shop','edit','',shopId)+act('assign','Assign workers','team','',shopId)+add:home?add+addShop:workers?add:addShop))
+ if(home)return overview()
+ if(tools)return toolPage()
+ let html=detail?storeHeader(store):''
+ html+=`<div class=filters><div class=hasicon>${icon('search')}<input id=q type=search autocomplete=off placeholder="${trans(view==='shops'?'Search shops, owners, phone or address':member?'Name, shop or ID':matchMedia('(max-width:480px)').matches?'Name, shop, phone or ID':'Search name, phone, shop, head karigar or ID')}" aria-label="Search" value="${esc(q)}"></div>`
+ if(view!=='shops'){
+ html+=select('filter',member?['Active','Karigars','Head karigar','Independent']:['Active','All workers','Karigars','Head karigar','Independent','Unassigned','Former'],filter,'Employment')
+ if(!member)html+=select('police',['','Not recorded','Pending','Completed'],police,'Police verification')+`</div><div class=filters>${act('ids','Print IDs','card')+act('report','Print list','printer')+act('csv','Excel CSV','download')}`
+ }
+ put('body',html+'</div><div id=resultCount role=status></div><div id=results></div>')
+ $('q').oninput=e=>{q=e.target.value;page=0;results()}
+ if($('filter'))$('filter').onchange=e=>{filter=e.target.value;page=0;results()}
+ if($('police'))$('police').onchange=e=>{police=e.target.value;page=0;results()}
+ results()
+}
+function select(id,options,value,label){
+ return `<select id="${id}" aria-label="${trans(label)}">${options.map(v=>`<option value="${v}" ${v===value?'selected':''}>${trans(v||'Police status')}</option>`).join('')}</select>`
+}
+function metric(n,label,ico,k,i){
+ return `<button class="metric v${i}" data-action="${k}"><span class=tileIcon>${icon(ico)}</span><span><b>${n}</b><small>${trans(label)}</small></span></button>`
+}
+const section=(title,actions='')=>`<div class=sectionTitle><h2>${trans(title)}</h2>${actions}</div>`
+function overview(){
+ let current=data.filter(active)
+ let metrics=metric(shops.length,'Jewellers','shop','shops',0)+metric(shops.reduce((n,s)=>n+s.owners.length,0),'Owners','owners','owners',1)+metric(current.length,'Active workers','team','workers',2)+metric(current.filter(r=>/karigar/i.test(r.Role)).length,'Karigars','gem','karigars',3)
+ let top=[...shops].sort((a,b)=>countAt(b.id)-countAt(a.id)||collate(a,b)).slice(0,matchMedia('(min-width:601px) and (max-width:1080px)').matches?4:3)
+ let recent=current.slice().sort((a,b)=>(b.changed_at||'').localeCompare(a.changed_at||'')||byName(a,b)).slice(0,5)
+ put('body','<div class=metrics>'+metrics+'</div>'+section('Jewellers',act('shops','View all','right','link'))+tiles(top,top.length<3)+section('Recent workers',act('workers','View all','right','link'))+(recent.length?roster(recent):empty('Add your first worker','add','Add worker')))
+}
+function tiles(list,more=false){
+ return `<div class=tiles>${list.map(s=>{
+ let o=s.owners,n=countAt(s.id),i=shops.indexOf(s)%5
+ return `<button class="shop v${i}" data-action=detail data-id="${esc(s.id)}">
+ <span class=cardTop><svg aria-hidden="true" class=storefront viewBox="0 0 175 120">${boutique('var(--cover)')}</svg><span class=monogram>${initials(s.name)}</span></span>
+ <span class=shopCopy><strong>${esc(s.name)}</strong><small>${esc(s.address||s.phone||tr('Address not added'))}</small>
+ <span class=stack>${o.slice(0,3).map((p,j)=>avatar(p.name,j)).join('')}<small>${o.length?esc(o.slice(0,2).map(p=>p.name).join(', '))+(o.length>2?' +'+(o.length-2):''):trans('Add owners')}</small></span></span>
+ <span class=lower><span class=count>${icon('team')}${n} ${trans(n===1?'worker':'workers')}</span>${icon('right')}</span></button>`
+ }).join('')}${more?`<button class=newShop data-action=newShop><span class=tileIcon>${icon('plus')}</span>${trans('Add jeweller')}</button>`:''}</div>`
+}
+function ownerBox(p,i,shop){
+ return `<div class=owner>${avatar(p.name,i)}<div><b>${esc(p.name)}</b>${phone(p.phone)||'<small>'+trans('No phone')+'</small>'}${shop?act('detail',shop.name,'shop','link',shop.id):''}</div></div>`
+}
+function storeHeader(s){
+ let a=s.owners
+ return `<div class=panel><div class=info>${s.address?'<span>'+icon('pin')+esc(s.address)+'</span>':''}${s.phone?'<span>'+icon('phone')+phone(s.phone)+'</span>':''}<span>${icon('team')}${countAt(s.id)} ${trans('Active workers')}</span></div>
+ <div class=spread><h2>${trans('Owners')} (${a.length})</h2>${act('editShop','Manage owners','edit','link',s.id)}</div>
+ ${a.length?'<div class=owners>'+a.map((p,i)=>ownerBox(p,i)).join('')+'</div>':'<p>'+trans('No owners added yet.')+'</p>'}</div>`+section('Workers')
+}
+function roster(rows){
+ return '<div class="panel list">'+rows.map((r,i)=>{
+ let former=r.Left,stat=former?'Former':r.Status||'Not recorded'
+ let name=avatar(r[names[0]],i)+`<span><b>${esc(r[names[0]])}</b><small>${esc(r.id)}</small></span>`
+ return `<div class=roster>${member?'<div class=name>'+name+'</div>':'<button class="name link" data-action="edit" data-id="'+esc(r.id)+'">'+name+'</button>'}
+ <div class=place>${trans(r.Role||'Worker')}<small>${esc(locate(r))}</small>${!member&&r[names[1]]?'<span class=contact>'+phone(r[names[1]])+'</span>':''}</div>
+ ${member?'':`<div class=check><span title="Police verification" class="tag ${stat==='Completed'?'':stat==='Pending'?'amber':'dim'}">${trans(stat==='Completed'?'Verified':stat)}</span></div><div class=row>${!former?act('id','ID card','card','',r.id):''}${act('profile','Print profile','printer','icon',r.id)}${act('edit','View / edit','edit','icon',r.id)}</div>`}</div>`
+ }).join('')+'</div>'
+}
+const empty=(s,key,label)=>`<div class="panel empty"><span class=tileIcon>${icon('search')}</span><p>${trans(s)}</p>${key?act(key,label,'plus','',shopId):''}</div>`
+function results(){
+ let isShops=view==='shops'
+ let list=isShops?shops.filter(s=>match(q,s.name,s.phone,s.address,...s.owners.flatMap(p=>[p.name,p.phone]))):
+ data.filter(r=>(view!=='shop'||r.store_id===shopId)&&matches(r,q)&&(!police||(r.Status||'Not recorded')===police)&&
+ (filter==='All workers'||(filter==='Former'?!active(r):active(r)&&(
+ filter==='Active'||filter==='Karigars'&&/karigar/i.test(r.Role)||filter==='Head karigar'&&r.Role===filter||filter==='Independent'&&r['Works for']===filter||filter==='Unassigned'&&!r.store_id&&!r[names[9]]&&r['Works for']!=='Independent')))).sort(byName)
+ visibleRows=isShops?[]:list
+ let pages=Math.ceil(list.length/listPerPage)
+ page=Math.max(0,Math.min(page,pages-1))
+ say('resultCount',list.length+' '+tr(isShops?(list.length===1?'jeweller':'jewellers'):list.length===1?'worker':'workers')+(!member&&!isShops&&list.length?' · '+list.filter(r=>r.Status==='Completed').length+' '+tr('police verified'):''))
+ let part=list.slice(page*listPerPage,(page+1)*listPerPage)
+ put('results',(!part.length?empty(q||police||filter!=='Active'?'No matches found':isShops?'No jewellers yet':'No workers yet',member?'':isShops?'newShop':'add',isShops?'Add jeweller':'Add worker'):isShops?tiles(part):roster(part))+
+ (pages>1?`<div class="row pager">${page?act('prev','Previous','left'):''}${page+1} / ${pages}${page+1<pages?act('next','Next','right'):''}</div>`:''))
+}
+let editingShop,fromWorker,assignStore,picked
+function ownerField(p={}){
+ let div=document.createElement('div')
+ div.className='ownerInput'
+ div.innerHTML=`<label>${trans('Owner name')}<input maxlength=120 value="${esc(p.name)}" autocomplete=off></label><label>${trans('Owner phone')}<input maxlength=40 type=tel value="${esc(p.phone)}" autocomplete=off></label><button class=icon type=button aria-label="Remove owner">${icon('close')}</button>`
+ div.lastElementChild.onclick=()=>div.remove()
+ $('ownerFields').append(div)
+ return div.querySelector('input')
+}
+$('moreOwners').onclick=()=>ownerField().focus()
+function shopForm(s=null,nested=false){
+ editingShop=s;fromWorker=nested
+ say('shopTitle',tr(s?'Edit shop':'Add jeweller'));say('shopError','')
+ $('sname').value=s?.name||'';$('sphone').value=s?.phone||'';$('saddr').value=s?.address||''
+ $('ownerFields').replaceChildren()
+ if(s?.owners.length)s.owners.forEach(ownerField);else ownerField()
+ $('deleteShop').hidden=!s
+ $('shopEdit').showModal();$('shopEdit').querySelector('.content').scrollTop=0
+}
+const normalize=v=>v.trim().replace(/\s+/g,' ').toLowerCase()
+function shopData(){
+ let name=$('sname').value.trim().replace(/\s+/g,' '),owners=[]
+ if(!name)throw Error('Enter a shop name.')
+ if(shops.some(s=>s.id!==editingShop?.id&&normalize(s.name)===normalize(name)))throw Error('This shop already exists. Open the existing shop to edit it.')
+ for(let el of $('ownerFields').children){
+ let [person,phone]=Array.from(el.querySelectorAll('input'),i=>i.value.trim())
+ if(!person&&!phone)continue
+ if(!person)throw Error('Enter a name for each owner with a phone number.')
+ if(owners.some(p=>normalize(p.name)===normalize(person)&&digits(phone)===digits(p.phone)))throw Error('This owner is listed twice.')
+ owners.push({name:person,phone})
+ }
+ return {name,owners,phone:$('sphone').value.trim(),address:$('saddr').value.trim()}
+}
+async function saveShop(removing=false){
+ if(busy||member)return
+ let s=editingShop
+ if(removing){
+ if(!s)return
+ if(data.some(r=>r.store_id===s.id))return formError('shopError','This shop has linked workers. Move or unlink all current and former workers first.')
+ if(!await question('Delete shop?',s.name+' and its owner details will be removed.','Delete shop'))return
+ }
+ await task(async()=>{
+ $('shopEdit').inert=true
+ try{
+ const info=removing?{}:shopData()
+ let updated
+ if(demo)updated={...info,id:s?.id||newRev(),revision:newRev()}
+ else{
+ let res=await api.rpc('shop_save',{sid:s?.id||null,expected:s?.revision||null,info,removing})
+ updated=Array.isArray(res)?res[0]:res
+ if(!updated?.id)throw Error('Refresh to check your changes.')
+ }
+ if(s)shops=shops.filter(t=>t.id!==s.id)
+ if(!removing){
+ shops.push(updated);shops.sort(collate)
+ if(s&&s.name!==updated.name)for(let r of data)if(r.store_id===s.id)r[names[8]]=updated.name
+ }
+ record(removing?'Shop removed':s?'Shop edited':'Shop added',updated.id)
+ $('shopEdit').close()
+ if(fromWorker){shopOptions(updated.id);$('f8').onchange();draw();return}
+ if(s&&!removing&&s.name!==updated.name)await reloadAfter()
+ go(removing?'shops':'shop',removing?'':updated.id);toast(removing?'Shop deleted':'Jeweller saved')
+ }catch(e){formError('shopError',e.message)}finally{$('shopEdit').inert=false}
+ })
+}
+function formError(id,s){say(id,s);$(id).scrollIntoView({block:'nearest'})}
+$('shopForm').onsubmit=e=>{e.preventDefault();saveShop()}
+$('deleteShop').onclick=()=>saveShop(true)
+function assignments(s){
+ assignStore=s;picked=new Set()
+ say('dest',s.name);$('assignQ').value='';say('assignError','')
+ choices();$('assign').showModal()
+}
+function choices(){
+ let eligible=data.filter(r=>active(r)&&r.store_id!==assignStore.id&&matches(r,$('assignQ').value)).sort(byName)
+ put('choices',eligible.map(r=>`<label class=choice><input type=checkbox value="${esc(r.id)}" ${picked.has(r.id)?'checked':''}><span>${esc(r[names[0]])}<small>${esc(r.id)} · ${esc(locate(r))}</small></span></label>`).join('')||'<p>'+trans('No eligible workers found')+'</p>')
+ selected()
+}
+function selected(){say('chosen',picked.size+' '+tr('selected'));$('move').disabled=!picked.size}
+$('choices').onchange=e=>{let c=e.target;if(c.checked)picked.add(c.value);else picked.delete(c.value);selected()}
+$('assignQ').oninput=choices
+$('assignForm').onsubmit=async e=>{
+ e.preventDefault()
+ if(!picked.size||busy||member)return
+ let rows=data.filter(r=>picked.has(r.id)),s=assignStore
+ if(!await question('Assign workers?',rows.length+' → '+s.name+'. '+rows.map(r=>r[names[0]]).join(', '),'Confirm assignment'))return
+ await task(async()=>{
+ $('assign').inert=true
+ try{
+ if(!demo)await api.rpc('assign_workers',{sid:s.id,changes:rows.map(({id,revision})=>({id,revision}))})
+ for(let r of rows){
+ record('Assigned to shop',r.id)
+ r[names[14]]=[r[names[14]],locate(r)+' · '+(r.Joined||'—')+' → '+today()].filter(Boolean).join('\n')
+ Object.assign(r,{store_id:s.id,[names[8]]:s.name,[names[10]]:s.address,Joined:today(),'Works for':r[names[9]]?'Both':'Jeweller',changed_at:new Date().toISOString()})
+ }
+ $('assign').close();go('shop',s.id);await reloadAfter();toast(rows.length+' assigned')
+ }catch(e){formError('assignError',e.message)}finally{$('assign').inert=false}
+ })
+}
+const shopSelect=document.createElement('select')
+shopSelect.id='f8'
+$('f8').replaceWith(shopSelect)
+shopSelect.parentElement.insertAdjacentHTML('afterend','<button type=button class=link id=inlineShop>'+icon('plus')+'<span data-t>Add jeweller</span></button>')
+$('inlineShop').onclick=()=>shopForm(null,true)
+$('f9').setAttribute('list','heads')
+$('fields').insertAdjacentHTML('afterend','<datalist id=heads></datalist>')
+function shopOptions(id){
+ put('f8','<option value="">'+trans('Select jeweller')+'</option>'+shops.map(s=>'<option value="'+esc(s.id)+'">'+esc(s.name)+'</option>').join(''))
+ $('f8').value=id||''
+}
+let lastAddress=''
+function workMode(){
+ let mode=$('f7').value
+ let direct=mode==='Jeweller'||mode==='Both'
+ $('f8').parentElement.hidden=$('inlineShop').hidden=!direct
+ $('f9').parentElement.hidden=mode!=='Both'&&mode!=='Head karigar'
+ if(!direct&&$('f10').value===lastAddress)$('f10').value=''
+ if(direct&&!$('f10').value&&$('f8').value)$('f8').onchange()
+}
+$('f7').onchange=workMode
+$('f8').onchange=()=>{
+ let address=findShop($('f8').value)?.address||''
+ if($('f10').value===lastAddress||!$('f10').value)$('f10').value=address
+ lastAddress=address
+}
+function setupProfile(i,store){
+ let r=data[i]||{}
+ say('workerTitle',tr(i<0?'Add worker':'Worker profile'));say('workerSub',r.id||store?.name||'')
+ say('editError','')
+ let current=store||findShop(r.store_id)
+ shopOptions(current?.id)
+ lastAddress=current?.address||''
+ if(i<0){$('f10').value=lastAddress;$('f12').value=today()}
+ if(current&&['Independent','Head karigar'].includes($('f7').value))$('f7').value=$('f9').value?'Both':'Jeweller'
+ put('heads',data.filter(x=>x.Role==='Head karigar'&&active(x)&&r.id!==x.id).map(x=>'<option value="'+esc(x[names[0]])+'"></option>').join(''))
+ workMode()
+ Array.from($('edit').querySelectorAll('details')).forEach((d,k)=>d.open=k<2)
+ $('modal').querySelector('.content').scrollTop=0
+}
+function workFields(r){
+ let s=findShop(r[names[8]]),mode=r['Works for'],prev=data[index]
+ if(mode==='Independent'||mode==='Head karigar')s=null
+ if(mode==='Both'&&!s){alert('Select a jeweller or choose Head karigar.');return false}
+ if(mode==='Jeweller'&&!s&&prev?.store_id&&!confirm('Remove this worker from their current shop?'))return false
+ r.store_id=s?.id||null;r[names[8]]=s?.name||''
+ if(mode==='Independent'||mode==='Jeweller')r[names[9]]=''
+ if(r.Left&&r.Joined&&r.Left<r.Joined){alert('Leaving date must be on or after joining date.');return false}
+ if(prev?.store_id&&prev.store_id!==r.store_id)r[names[14]]=[r[names[14]],locate(prev)+' · '+(prev.Joined||'—')+' → '+today()].filter(Boolean).join('\n')
+ r.changed_at=new Date().toISOString()
+ return true
+}
+async function full(r){return demo?r:api.full(r)}
+async function openFull(id,mode){
+ await task(async()=>{
+ let i=data.findIndex(r=>r.id===id)
+ if(i<0)throw Error('Refresh to load the latest worker details.')
+ let row=await full(data[i])
+ if(mode==='id')await printCards([row]);else if(mode==='profile')await printRows([row],mode);else{data[i]=row;profile(i)}
+ })
+}
+function changed(){
+ $('modal').close();draw();toast('Register updated')
+}
+$('cancel').onclick=()=>$('modal').close()
+$('remove').onclick=async()=>{
+ if(busy||!await question('Delete worker?','This will delete '+data[index][names[0]]+' and their documents. To keep their history, enter a leaving date instead.','Delete worker'))return
+ $('modal').inert=true
+ try{if(!demo)await api.save(data[index],true);record('Removed',data[index].id);data.splice(index,1);changed()}catch(err){formError('editError',err.message)}finally{$('modal').inert=false}
+}
+function csvExport(){
+ if(!visibleRows.length||!confirm('Export the filtered work directory as an unencrypted CSV?'))return
+ let rows=visibleRows.map(summary),csv=[Object.keys(rows[0]),...rows.map(Object.values)].map(row=>row.map(v=>'"'+String(v).replace(/^([\s]*[=+@-])/,"'$1").replaceAll('"','""')+'"').join(',')).join('\r\n')
+ saveBlob(new Blob(['\uFEFF',csv],{type:'text/csv'}),'Directory.csv')
+}
 async function derive(pass,salt){
  const base=await subtle.importKey('raw',enc.encode(pass),'PBKDF2',false,['deriveKey'])
  return subtle.deriveKey({name:'PBKDF2',salt,iterations:600000,hash:'SHA-256'},base,{name:'AES-GCM',length:256},false,['encrypt','decrypt'])
@@ -506,19 +1057,18 @@ $('importForm').onsubmit=e=>{
  let id=r.id||newId();seen.add(id)
  pending.push({...Object.fromEntries(names.map(n=>[n,r[n]??''])),id,files:r.files||{}})
  }
- if(!pending.length)return alert('No new records.')
- if(!confirm('Import '+pending.length+' workers and documents into the shared database? Skipped '+(rows.length-pending.length)+' duplicates.'))return
+ let existing=new Set(shops.map(s=>normalize(s.name)))
+ let missing=(payload.shops||[]).filter(s=>s.name&&!existing.has(normalize(s.name)))
+ if(!pending.length&&!missing.length)return alert('No new records.')
+ if(!confirm('Import '+pending.length+' workers with documents and '+missing.length+' shops with owners into the shared database? Skipped '+(rows.length-pending.length)+' duplicates.'))return
+ for(let {name,phone,address,owners} of missing)await api.rpc('shop_save',{sid:null,expected:null,info:{name,phone,address,owners},removing:false})
  for(let row of pending){row.revision=await api.save(row);count++;data.push(row);record('Imported',row.id)}
- alert('Imported '+count+' workers.');$('legacy').close()
+ alert('Imported '+count+' workers and '+missing.length+' shops.');$('legacy').close()
  }catch(err){alert('Imported '+count+' records. Check the file and passphrase. '+err.message)}
- finally{$('legacy').inert=false;draw()}
+ finally{$('legacy').inert=false;await sync()}
  })
 }
-$('backup').onclick=()=>{
- $('legacy').showModal()
-}
-document.body.insertAdjacentHTML('beforeend','<dialog id=exportBox><form id=exportForm><h2>Encrypted backup</h2><label>Separate backup passphrase<input id=secret type=password required minlength=12></label><label>Repeat passphrase<input id=checkSecret type=password required></label><button>Download .jja</button> <button type=button id=exitExport>Cancel</button></form></dialog>')
-$('backup').onclick=()=>$('exportBox').showModal()
+document.body.insertAdjacentHTML('beforeend','<dialog id=exportBox><form id=exportForm><h2>Encrypted backup</h2><label>Separate backup passphrase<input id=secret type=password required minlength=12></label><label>Repeat passphrase<input id=checkSecret type=password required></label><button class=primary>Download .jja</button> <button type=button id=exitExport>Cancel</button></form></dialog>')
 $('exitExport').onclick=()=>$('exportBox').close()
 $('exportBox').onclose=()=>$('exportForm').reset()
 $('exportForm').onsubmit=e=>{
@@ -528,8 +1078,8 @@ $('exportForm').onsubmit=e=>{
  $('exportBox').inert=true
  try{
  let s=random(16),k=await derive($('secret').value,s),rows=[]
- for(let row of await api.list()){let {loaded,revision,...r}=await api.full(row);rows.push(r)}
- saveBlob(await encrypted(JSON.stringify({mode:'admin',rows}),k,s),'Jagraon-'+Date.now()+'.jja')
+ for(let row of await api.list()){let {loaded,revision,store_id,changed_at,...r}=await api.full(row);rows.push(r)}
+ saveBlob(await encrypted(JSON.stringify({mode:'admin',rows,shops:await api.shops()}),k,s),'Jagraon-'+Date.now()+'.jja')
  $('exportBox').close()
  }finally{$('exportBox').inert=false}
  })
@@ -545,65 +1095,6 @@ let lastActive=Date.now()
 for(let type of ['pointerdown','keydown','input','scroll'])document.addEventListener(type,()=>lastActive=Date.now())
 setInterval(()=>{if($('gate').hidden&&Date.now()-lastActive>900000)$('lock').click()},30000)
 const resetCode=new URLSearchParams(location.search).get('code');if(location.hash.includes('access_token=')||location.search.includes('code='))history.replaceState(null,'',location.pathname)
-try{const choice=localStorage.getItem('jja-language');if([...$('lang').options].some(o=>o.value===choice)){$('lang').value=choice;translate()}}catch{}
-const tidy=v=>String(v||'').normalize('NFKC').toLowerCase().replace(/\s+/g,'')
-const digits=v=>String(v||'').replace(/\D/g,'').slice(-10)
-function matchWorker(a,b){
- if(a.id&&a.id===b.id)return ''
- const same=tidy(a[names[0]])===tidy(b[names[0]]),phone=digits(a[names[1]])===digits(b[names[1]])
- return same&&phone?'duplicate':phone?'same phone':same&&a['Date of birth']&&a['Date of birth']===b['Date of birth']?'same name and date of birth':''
-}
-function reviewWorker(r){
- if(digits(r[names[1]]).length!==10){alert('Enter a 10-digit Indian phone number.');return false}
- let hits=data.filter(x=>matchWorker(x,r)), exact=hits.find(x=>matchWorker(x,r)==='duplicate')
- if(exact){alert('Already registered as '+exact.id+'. Open that profile to edit it.');return false}
- return !hits.length||confirm('Possible match: '+hits.map(x=>x.id+' '+x[names[0]]+' ('+matchWorker(x,r)+')').join(', ')+'\nContinue only if these are different people.')
-}
-function card(r){
- const a=document.createElement('article');a.className='badge'
- line(a,'strong','◇  Jagraon Jewellers Association')
- let body=line(a,'div',''),pic=line(body,'div','')
- pic.className='face'
- if(/^data:image\/(jpeg|png);base64,/.test(r.files?.Photo||'')){let im=new Image();im.src=r.files.Photo;pic.append(im)}else pic.textContent='No photo'
- let info=line(body,'div','')
- line(info,'b',r[names[0]])
- line(info,'div',r.Role)
- line(info,'div',r['Works for']==='Independent'?'Independent':[r[names[8]],r[names[9]]].filter(Boolean).join(' / '))
- const foot=line(a,'footer','')
- const num=line(foot,'div','');num.className='workerNo'
- line(num,'span','WORKER ID');num.append(r.id)
- const sig=line(foot,'div','');sig.className='signature'
- line(sig,'span','BK SINGH');line(sig,'em','President')
- return a
-}
-async function printCards(rows){
- if(!rows.length)return alert('No workers selected.')
- if(rows.length>50)return alert('Use search to select up to 50 workers at a time.')
- const wrap=$('cards');wrap.replaceChildren()
- for(let r of rows){
-  if(r.Left)continue
-  let full=r.loaded?r:await api.full(r)
-  wrap.append(card(full))
- }
- if(!wrap.children.length)return alert('No active workers in this selection.')
- $('preview').showModal()
- try{
- await Promise.all([...wrap.querySelectorAll('img')].map(i=>i.decode()))
- for(let el of wrap.querySelectorAll('.badge>div>div:last-child')){
- for(let size=11;size>=7;size-=0.5){el.style.fontSize=size+'pt';if(el.scrollHeight<=el.clientHeight+1)break}
- if(el.scrollHeight>el.clientHeight+1){$('printNow').disabled=true;return alert('Some details exceed the card. Shorten the workplace or name before printing.')}
- }
- $('printNow').disabled=false
- }catch{$('printNow').disabled=true;alert('Photo unavailable. Check the profile before printing.')}
-}
-$('closePreview').onclick=()=>$('preview').close()
-$('printNow').onclick=()=>{
- let p=$('paper');p.replaceChildren(...[...$('cards').children].map(c=>c.cloneNode(true)));p.className='sheet'
- $('preview').close()
- window.print()
-}
-window.addEventListener('afterprint',()=>{$('paper').replaceChildren();$('paper').className=''})
-$('sample').onclick=()=>printCards([{loaded:true,id:'JJA-SAMPLE',Role:'Karigar','Full name*':'Sample worker','Jeweller / shop':'Sample workshop'}])
 function challengeInput(secret=''){
  return new Promise(resolve=>{
  let d=$('factorBox');$('factorText').textContent=secret?'Add this setup key to an authenticator app. Keep a secure backup of the key before confirming.':'Enter the six-digit code from your authenticator.'
@@ -631,5 +1122,262 @@ $('resetForm').onsubmit=async e=>{
 $('cancelReset').onclick=()=>$('resetBox').close()
 if(resetCode&&localStorage.getItem('jja-reset-key'))$('resetBox').showModal()
 else if(resetCode)$('status').textContent='Return to sign in after email verification. For password reset, open the link in the original browser.'
-</script></html>
-
+const samplePic='<svg viewBox="0 0 72 90" aria-hidden="true"><path fill="#d6e5e0" d="M0 0h72v90H0z"/><path fill="#255946" d="M0 90Q1 64 36 63Q71 64 72 90Z"/><path fill="#af724e" d="M27 45h18v22l-9 10-9-10z"/><path fill="#efeee4" d="M26 62l10 15 10-15 6 6-8 13-8-4-8 4-8-13z"/><ellipse cx="36" cy="37" rx="18" ry="24" fill="#cb8d60"/><path d="M18 38Q8 13 36 5Q63 10 54 38L36 24Z" fill="#183b4c"/><path fill="none" stroke="#416581" d="M15 26Q26 16 43 9M16 32L47 12M36 21L55 32M27 11L32 14"/><path fill="#3b2a25" d="M18 40Q26 56 30 49Q36 45 42 49Q48 56 54 40Q54 62 36 64Q18 61 18 40Z"/><path stroke="#382922" fill="none" stroke-width="1.7" d="M23 34l8-2M41 32l8 2M25 38h4M43 38h4"/><path stroke="#e4ad85" d="M32 52q4 2 8 0"/></svg>'
+function card(r){
+ let a=document.createElement('article')
+ let src=r.files?.Photo
+ a.className='badge'
+ a.innerHTML=`<div class=badgeHead>${icon('gem')}Jagraon Jewellers Association</div>
+ <div class=badgeBody><div class=face>${r.sample?samplePic:'No photo'}</div><div class=details><b>${esc(r[names[0]])}</b><span class=role>${esc(r.Role)}</span><span class=place>${esc(locate(r))}</span></div></div>
+ <footer><div class=number><span>${r.sample||demo?'SAMPLE ID':'WORKER ID'}</span><b>${esc(r.id)}</b></div><div class=sig><b>BK SINGH</b><span>President</span></div></footer>`
+ if(/^data:image\/(jpeg|png);base64,/.test(src||'')){let im=new Image();im.src=src;im.alt='Worker photo';a.querySelector('.face').replaceChildren(im)}
+ return a
+}
+function fitCard(a){
+ let info=a.querySelector('.details'),num=a.querySelector('.number b'),head=a.querySelector('.badgeHead')
+ for(let size=11.8;size>=8;size-=.2){
+  info.firstChild.style.fontSize=size+'pt'
+  info.style.fontSize=Math.max(7.1,size*.76)+'pt'
+  if(info.scrollHeight<=info.clientHeight&&info.scrollWidth<=info.clientWidth)break
+ }
+ for(let el of [num,head])for(let size=el===num?8.9:10.6;size>=7&&el.scrollWidth>el.clientWidth;size-=.2)el.style.fontSize=size+'pt'
+ return info.scrollHeight<=info.clientHeight&&[info,head,num].every(el=>el.scrollWidth<=el.clientWidth)
+}
+function scaleCards(){
+ if(!$('preview').open)return
+ for(let box of $('cards').children){
+ let a=box.firstChild,s=Math.min(1,$('cards').clientWidth/(85.6*96/25.4))
+ a.style.transform='scale('+s+')';box.style.width=(85.6*s)+'mm';box.style.height=(54*s)+'mm'
+ }
+}
+window.addEventListener('resize',scaleCards)
+async function printCards(rows){
+ let selected=rows.filter(active)
+ if(!selected.length)return alert('No active workers in this selection.')
+ if(selected.length>50)return alert('Filter the list to 50 active workers or fewer before printing.')
+ let wrap=$('cards'),note=$('printingNote')
+ wrap.replaceChildren()
+ let cards=[]
+ for(let r of selected){
+ let fresh=r.sample&&!demo?r:await full(r)
+ let box=document.createElement('div');box.className='cardWrap';let a=card(fresh);box.append(a);cards.push(a);wrap.append(box)
+ }
+ $('printNow').disabled=true;$('preview').showModal()
+ $('preview').querySelector('.content').scrollTop=0
+ try{
+ await Promise.all(Array.from(wrap.querySelectorAll('img'),img=>img.decode()))
+ await document.fonts.ready
+ if(!$('preview').open)return
+ let overflow=cards.map(fitCard).map((ok,i)=>ok?'':selected[i].id).filter(Boolean)
+ scaleCards()
+ note.textContent=overflow.length?'Shorten the name or workplace to fit the card for '+overflow.join(', ')+'.':'A4 · Actual size (100%) · Headers and footers off. Cut along the card borders.'
+ $('printNow').disabled=!!overflow.length
+ }catch{note.textContent='Photo could not load. Check the profile before printing.'}
+}
+$('closePreview').onclick=()=>$('preview').close()
+$('preview').onclose=()=>$('cards').replaceChildren()
+$('printNow').onclick=async()=>{
+ let p=$('paper');p.replaceChildren();let sheet
+ Array.from($('cards').querySelectorAll('.badge')).forEach((a,i)=>{
+ if(i%8===0){sheet=document.createElement('section');sheet.className='sheet';p.append(sheet)}
+ let copy=a.cloneNode(true);copy.style.transform='';sheet.append(copy)
+ })
+ $('preview').close()
+ try{await Promise.all(Array.from(p.querySelectorAll('img'),im=>im.decode()));window.print()}catch{p.replaceChildren();alert('Photo unavailable. Please try again.')}
+}
+window.addEventListener('afterprint',()=>$('paper').replaceChildren())
+$('sample').onclick=()=>printCards([sampleWorker()])
+function toolPage(){
+ let entries=[
+ ['backup','Encrypted backup','Download shops, owners, workers and documents in a protected .jja file.','download'],
+ ['import','Import .jja','Restore missing shops and workers. Existing entries are skipped.','upload'],
+ ['history','Activity history','Review the most recent changes to the register.','history'],
+ ['permissions','Member access','Approve or revoke read-only access to the active work directory.','team'],
+ ['enroll','Two-step verification','Set up an authenticator app for your account.','lock'],
+ ['idsAll','Print IDs','Prepare cards for all active workers, up to 50 at a time.','card']]
+ put('body','<div class=toolgrid>'+entries.map(([k,t,help,ic],i)=>`<button class=tool data-action="${k}" ${demo&&!['history','idsAll'].includes(k)?'disabled':''}><span class="tileIcon v${i%5}">${icon(ic)}</span><span><b>${trans(t)}</b><small>${esc(help)}</small></span>${icon('right')}</button>`).join('')+'</div>')
+}
+async function activity(){
+ let items=demo?eventsList:await api.rpc('recent')
+ say('historyTitle',tr('Activity history'))
+ put('historyList',items.map(it=>`<div class=datum><div><b>${esc(it.action)}</b><br>${esc(findShop(it.ref)?.name||it.ref)}</div><small>${esc(new Date(it.stamp).toLocaleString('en-IN',{timeZone:'Asia/Kolkata'}))}</small></div>`).join('')||'<p>No recent activity</p>')
+ $('activityDlg').showModal()
+}
+function ownersList(){
+ say('historyTitle',tr('Owners'))
+ put('historyList',shops.flatMap(s=>s.owners.map((p,i)=>ownerBox(p,i,s))).join('')||'<p>'+trans('No owners added yet.')+'</p>')
+ $('activityDlg').showModal()
+}
+document.addEventListener('click',e=>{
+ let b=e.target.closest('button')
+ if(!b)return
+ if(b.dataset.close)return $(b.dataset.close).close()
+ let k=b.dataset.action,id=b.dataset.id
+ if(!k||busy||!$('gate').hidden)return
+ if(k==='refresh')return task(async()=>{await sync();toast('Register refreshed')})
+ if(k==='prev'||k==='next'){page+=k==='next'?1:-1;results();$('q').scrollIntoView({block:'center'});return}
+ if(member)return
+ if(Object.hasOwn(navs,k))return go(k)
+ if(k==='owners')return ownersList()
+ if(k==='detail'){$('activityDlg').close();return go('shop',id)}
+ if(k==='karigars')return go('workers','','Karigars')
+ if(k==='newShop')return shopForm()
+ if(k==='editShop')return shopForm(findShop(id))
+ if(k==='assign')return assignments(findShop(id))
+ if(k==='add')return profile(-1,findShop(id))
+ if(['id','profile','edit'].includes(k))return openFull(id,k)
+ if(k==='ids'||k==='idsAll')return task(()=>printCards(k==='ids'?visibleRows:data))
+ if(k==='report')return printRows(visibleRows,'report')
+ if(k==='csv')return csvExport()
+ if(k==='history')return task(activity)
+ if(demo)return
+ if(k==='backup')$('exportBox').showModal()
+ if(k==='import')$('legacy').showModal()
+ if(k==='permissions')$('permissions').showModal()
+ if(k==='enroll')task(api.enroll)
+})
+function unlock(){
+ document.body.classList.add('signed')
+ document.body.classList.toggle('member',member)
+ $('gate').hidden=true
+ $('nav').hidden=$('account').hidden=$('desk').hidden=false
+ $('demoStrip').hidden=!demo
+ go(member?'workers':'home')
+}
+const sampleWorker=()=>({id:'JJA-SAMPLE','Full name*':'Aman Singh',Role:'Karigar','Jeweller / shop':'Gulab Jewellers',loaded:true,sample:true,files:{}})
+function showDemo(){
+ if(busy||$('gate').hidden)return
+ demo=true;member=false;$('start').reset()
+ shops=[
+ ['Gulab Jewellers','Main Bazaar, Jagraon','Jaspreet Singh','Harleen Kaur'],
+ ['Noor Gold House','College Road, Jagraon','Ravi Mehra'],
+ ['Pearl & Co.','Railway Road, Jagraon','Asha Verma','Karan Verma','Sonia Verma']
+ ].map(([name,address,...owners])=>({name,address,phone:'',id:newRev(),revision:newRev(),owners:owners.map(name=>({name,phone:''}))}))
+ data=['Aman Singh','Veer Sharma','Anaya Kaur','Simran Gill','Dev Raj','Neha Kaur','Karan Kumar','Mehak Saini','Aarav Singh','Ravi Gill','Sahil Sethi','Disha Kapoor'].map((name,i)=>{
+ let s=shops[[0,1,2,0,1,2,0,1,2,0,1,3][i]]
+ return {...sampleWorker(),id:'JJA-DEMO'+String(i+1).padStart(2,'0'),[names[0]]:name,[names[1]]:'00000000'+String(i+1).padStart(2,'0'),[names[8]]:s?.name||'',[names[10]]:s?.address||'',store_id:s?.id||null,'Works for':s?'Jeweller':'Independent',Role:['Karigar','Employee','Head karigar','Employee'][i%4],Status:['Completed','Pending','Not recorded'][i%3],changed_at:new Date(Date.now()-i*86400000).toISOString(),revision:newRev()}
+ })
+ record('Demo opened','Sample data');unlock()
+}
+$('tryDemo').onclick=showDemo
+$('exitDemo').onclick=()=>location.reload()
+$('lock').onclick=async()=>{document.body.hidden=true;try{if(!demo)await api.logout()}finally{location.reload()}}
+let joining=false
+function setJoining(on){
+ joining=on
+ $('pw').autocomplete=on?'new-password':'current-password'
+ $('pw').minLength=on?12:1
+ $('forgot').hidden=on
+ say('status','')
+ for(let [el,t] of [[$('greeting'),on?'Activate account':'Welcome back'],[$('intro'),on?'Use your approved email and a new password of at least 12 characters.':'Sign in to your association account.'],[$('prompt'),on?'Already registered?':'First time here?'],[$('join'),on?'Sign in':'Activate account'],[$('go').firstElementChild,on?'Activate account':'Sign in']]){
+ el.dataset.t=t;el.textContent=tr(t)
+ }
+}
+$('showPass').onclick=()=>{
+ let hide=$('pw').type==='text';$('pw').type=hide?'password':'text';$('showPass').setAttribute('aria-label',hide?'Show password':'Hide password')
+}
+$('join').onclick=()=>setJoining(!joining)
+$('start').onsubmit=async e=>{
+ e.preventDefault();if(busy)return
+ busy=true;$('gate').inert=true;say('status','Please wait…')
+ try{
+ let email=$('email').value.trim(),password=$('pw').value
+ if(joining){
+ await api.signup(email,password);setJoining(false)
+ say('status','Check your inbox for a verification link. After verifying, return here to sign in.')
+ }else{
+ member=(await api.login(email,password))==='member'
+ await sync();unlock()
+ }
+ }catch(err){say('status',err.message)}
+ finally{$('pw').value='';$('pw').type='password';$('showPass').setAttribute('aria-label','Show password');$('gate').inert=false;busy=false}
+}
+for(let l of `Dashboard|ਡੈਸ਼ਬੋਰਡ|डैशबोर्ड
+Overview|ਮੁੱਖ ਪੰਨਾ|मुख्य पृष्ठ
+Owners|ਮਾਲਕ|मालिक
+Workers|ਕਰਮਚਾਰੀ|कर्मचारी
+workers|ਕਰਮਚਾਰੀ|कर्मचारी
+worker|ਕਰਮਚਾਰੀ|कर्मचारी
+jewellers|ਸੁਨਿਆਰੇ|जौहरी
+jeweller|ਸੁਨਿਆਰਾ|जौहरी
+police verified|ਪੁਲਿਸ ਤਸਦੀਕ ਹੋਈ|पुलिस सत्यापित
+Police status|ਪੁਲਿਸ ਤਸਦੀਕ|पुलिस जाँच
+Name, shop, phone or ID|ਨਾਮ, ਦੁਕਾਨ, ਫੋਨ ਜਾਂ ਆਈਡੀ|नाम, दुकान, फोन या आईडी
+Tools|ਸਾਧਨ|साधन
+Admin|ਪ੍ਰਬੰਧਕ|प्रबंधक
+Member|ਮੈਂਬਰ|सदस्य
+Add worker|ਕਰਮਚਾਰੀ ਜੋੜੋ|कर्मचारी जोड़ें
+Add jeweller|ਸੁਨਿਆਰਾ ਜੋੜੋ|जौहरी जोड़ें
+Assign workers|ਕਰਮਚਾਰੀ ਲਗਾਓ|कर्मचारी जोड़ें
+Confirm assignment|ਪੁਸ਼ਟੀ ਕਰੋ|पुष्टि करें
+Edit shop|ਦੁਕਾਨ ਸੋਧੋ|दुकान बदलें
+Save jeweller|ਦੁਕਾਨ ਸੰਭਾਲੋ|दुकान सहेजें
+Save worker|ਕਰਮਚਾਰੀ ਸੰਭਾਲੋ|कर्मचारी सहेजें
+Add owner|ਮਾਲਕ ਜੋੜੋ|मालिक जोड़ें
+Add owners|ਮਾਲਕ ਜੋੜੋ|मालिक जोड़ें
+Owner phone|ਮਾਲਕ ਦਾ ਫੋਨ|मालिक का फोन
+Owner name|ਮਾਲਕ ਦਾ ਨਾਮ|मालिक का नाम
+Manage owners|ਮਾਲਕਾਂ ਦੇ ਵੇਰਵੇ|मालिकों का विवरण
+Shop name *|ਦੁਕਾਨ ਦਾ ਨਾਮ *|दुकान का नाम *
+Delete shop|ਦੁਕਾਨ ਮਿਟਾਓ|दुकान हटाएँ
+Business phone|ਦੁਕਾਨ ਦਾ ਫੋਨ|दुकान का फोन
+Address or locality|ਪਤਾ ਜਾਂ ਇਲਾਕਾ|पता या क्षेत्र
+Select jeweller|ਸੁਨਿਆਰਾ ਚੁਣੋ|जौहरी चुनें
+All workers|ਸਾਰੇ ਕਰਮਚਾਰੀ|सभी कर्मचारी
+Active workers|ਸਰਗਰਮ ਕਰਮਚਾਰੀ|सक्रिय कर्मचारी
+Recent workers|ਹਾਲ ਦੇ ਕਰਮਚਾਰੀ|हाल के कर्मचारी
+View all|ਸਾਰੇ ਦੇਖੋ|सभी देखें
+Unassigned|ਬਿਨਾਂ ਦੁਕਾਨ|बिना दुकान
+Former|ਸਾਬਕਾ|पूर्व
+Verified|ਤਸਦੀਕ ਹੋਈ|सत्यापित
+Not recorded|ਦਰਜ ਨਹੀਂ|दर्ज नहीं
+Pending|ਬਾਕੀ|लंबित
+Completed|ਮੁਕੰਮਲ|पूर्ण
+All police statuses|ਪੁਲਿਸ ਤਸਦੀਕ|पुलिस सत्यापन
+Both|ਦੋਵੇਂ|दोनों
+Employee|ਕਰਮਚਾਰੀ|कर्मचारी
+Karigar|ਕਾਰੀਗਰ|कारीगर
+Jeweller|ਸੁਨਿਆਰਾ|जौहरी
+Other|ਹੋਰ|अन्य
+Married|ਵਿਆਹਿਆ|विवाहित
+Single|ਅਣਵਿਆਹਿਆ|अविवाहित
+Print IDs|ਪਛਾਣ ਪੱਤਰ ਛਾਪੋ|पहचान पत्र छापें
+Print list|ਸੂਚੀ ਛਾਪੋ|सूची छापें
+Print / Save PDF|ਛਾਪੋ / PDF|छापें / PDF
+Worker ID cards|ਪਛਾਣ ਪੱਤਰ|पहचान पत्र
+Private register|ਨਿੱਜੀ ਰਜਿਸਟਰ|निजी रजिस्टर
+Welcome back|ਜੀ ਆਇਆਂ ਨੂੰ|स्वागत है
+Sign in to your association account.|ਐਸੋਸੀਏਸ਼ਨ ਦੇ ਖਾਤੇ ਵਿੱਚ ਸਾਈਨ ਇਨ ਕਰੋ।|एसोसिएशन के खाते में साइन इन करें।
+Email address|ਈਮੇਲ ਪਤਾ|ईमेल पता
+Password|ਪਾਸਵਰਡ|पासवर्ड
+Forgot password?|ਪਾਸਵਰਡ ਭੁੱਲ ਗਏ?|पासवर्ड भूल गए?
+Sign in|ਸਾਈਨ ਇਨ|साइन इन
+First time here?|ਪਹਿਲੀ ਵਾਰ?|पहली बार?
+Activate account|ਖਾਤਾ ਚਾਲੂ ਕਰੋ|खाता सक्रिय करें
+Try demo|ਡੈਮੋ ਦੇਖੋ|डेमो देखें
+Sample ID card|ਪਛਾਣ ਪੱਤਰ ਦਾ ਨਮੂਨਾ|नमूना पहचान पत्र
+Exit demo|ਡੈਮੋ ਬੰਦ ਕਰੋ|डेमो बंद करें
+Shop directory and worker register|ਦੁਕਾਨਾਂ ਅਤੇ ਕਰਮਚਾਰੀਆਂ ਦਾ ਰਜਿਸਟਰ|दुकान और कर्मचारी रजिस्टर
+Jagraon, Punjab|ਜਗਰਾਓਂ, ਪੰਜਾਬ|जगराओं, पंजाब
+Jagraon Jewellers Association|ਜਗਰਾਓਂ ਜਵੈਲਰਜ਼ ਐਸੋਸੀਏਸ਼ਨ|जगराओं ज्वेलर्स एसोसिएशन
+Association|ਐਸੋਸੀਏਸ਼ਨ|एसोसिएशन
+Search shops, owners, phone or address|ਦੁਕਾਨ, ਮਾਲਕ, ਫੋਨ ਜਾਂ ਪਤਾ ਖੋਜੋ|दुकान, मालिक, फोन या पता खोजें
+Search name, phone, shop, head karigar or ID|ਨਾਮ, ਫੋਨ, ਦੁਕਾਨ, ਮੁੱਖ ਕਾਰੀਗਰ ਜਾਂ ਆਈਡੀ|नाम, फोन, दुकान, मुख्य कारीगर या आईडी
+Encrypted backup|ਸੁਰੱਖਿਅਤ ਬੈਕਅੱਪ|सुरक्षित बैकअप
+Member access|ਮੈਂਬਰ ਪਹੁੰਚ|सदस्य पहुँच
+Two-step verification|ਦੋ ਪੜਾਅ ਦੀ ਤਸਦੀਕ|दो चरणों में पुष्टि
+Worker agreed to the recorded details and documents.|ਕਰਮਚਾਰੀ ਨੇ ਵੇਰਵਿਆਂ ਅਤੇ ਦਸਤਾਵੇਜ਼ਾਂ ਲਈ ਸਹਿਮਤੀ ਦਿੱਤੀ ਹੈ।|कर्मचारी ने विवरण और दस्तावेज़ों के लिए सहमति दी है।`.split('\n')){
+ let a=l.split('|');dict[a[0]]=a
+}
+function translate(){
+ document.documentElement.lang=['en','pa','hi'][$('lang').selectedIndex]
+ for(let el of document.querySelectorAll('[data-t],#fields summary,#fields select:not(#f8) option')){
+ if(!el.dataset.t)el.dataset.t=el.textContent
+ el.textContent=tr(el.dataset.t)
+ }
+ if($('gate').hidden)draw()
+}
+$('lang').onchange=()=>{try{localStorage.setItem('jja-language',$('lang').value)}catch{};translate()}
+try{const choice=localStorage.getItem('jja-language');if([...$('lang').options].some(o=>o.value===choice))$('lang').value=choice}catch{}
+translate();artwork()
+</script></body></html>

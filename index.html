@@ -342,6 +342,21 @@ details,.photoBox,.tick{padding:14px 12px}.grid{gap:15px}
 .jobList li:first-child:before{background:var(--brand)}.jobList b{color:var(--ink);font-size:1.12rem;display:block}
 .jobDate{font-size:.86rem;color:var(--brand);font-weight:600;margin-bottom:4px}
 .previousJob{border-top:1px solid var(--edge);padding:14px 0}.previousJob .grid{margin-top:7px}
+#policeBox{border:1px solid var(--edge);border-radius:14px;padding:17px 18px;margin-bottom:12px;background:white}
+.policeLine{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#policePrompt{font-size:1.04rem;margin:0;line-height:1.4}
+.policeOptions{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.policeOptions label{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:82px;border:1px solid var(--edge);border-radius:11px;cursor:pointer;padding:6px 12px}
+.policeOptions label:has(:checked){background:var(--tint);border-color:var(--brand);color:var(--brand)}
+#policeBox input[type=radio]{margin:0;width:17px;height:17px;min-height:0;padding:0;accent-color:var(--brand);box-shadow:none}
+.policeOptions label:has(:focus-visible){outline:2px solid var(--brand);outline-offset:2px}
+#policeBox:has(:user-invalid){border-color:#b9533c}
+#policeHint{margin:8px 0 0;line-height:1.45;font-size:.87rem;color:var(--muted)}
+#policeInfo{border-top:1px solid var(--edge);padding-top:16px;margin-top:15px}
+#policeFiles{margin:14px 0 4px}
+#policeFiles button{margin:7px 6px 0 0}
+@media(max-width:520px){#policeBox{padding:14px 12px}.policeOptions{width:100%}}
+@media screen{.dark #policeBox{background:#162b28}}
 .block{display:block}.notes{white-space:pre-wrap;overflow-wrap:anywhere}.backupNote{margin:19px 0 7px;font-weight:600}
 .reviewRow{display:flex;align-items:center;gap:12px;flex-wrap:wrap;justify-content:space-between;padding:16px 0;overflow-wrap:anywhere}
 .reviewRow+.reviewRow{border-top:1px solid var(--edge)}
@@ -512,8 +527,22 @@ details,.photoBox,.tick{padding:14px 12px}.grid{gap:15px}
 <input hidden type=file id=shot accept="image/*" capture=environment><input hidden type=file id=gallery accept="image/jpeg,image/png"></div>
 <div hidden id=viewer><video muted autoplay playsinline id=cam></video><button type=button class=primary id=snap data-t>Capture</button> <button type=button id=stopCam data-t>Close camera</button></div>
 <div id=fields></div>
+<section id=policeBox aria-labelledby=policePrompt>
+ <div class=policeLine>
+  <h3 id=policePrompt data-t>Police verification required?</h3>
+  <div class=policeOptions role=radiogroup aria-labelledby=policePrompt aria-required=true>
+   <label><input type=radio name=policeChoice id=policeYes value=Yes required><span data-t>Yes</span></label>
+   <label><input type=radio name=policeChoice id=policeNo value=No required><span data-t>No</span></label>
+  </div>
+ </div>
+ <p class=help id=policeHint aria-live=polite></p>
+ <div id=policeInfo hidden>
+  <div id=policeFiles></div>
+  <small data-t>PDF, JPG or PNG up to 2 MB.</small>
+ </div>
+</section>
 <details id=pastBox><summary data-t>Employment timeline</summary><p class=help data-t>Transfers are recorded automatically. Add earlier jobs below.</p><div id=recorded></div><div id=jobs></div><button type=button class=link id=addPast><i data-i=plus></i><span data-t>Add previous job</span></button></details>
-<details><summary data-t>Identity & police documents</summary><p class=help data-t>Check that the first eight Aadhaar digits are masked before attaching. PDF, JPG or PNG up to 2 MB each.</p><div id=docs></div></details>
+<details><summary data-t>Identity documents</summary><p class=help data-t>Check that the first eight Aadhaar digits are masked before attaching. PDF, JPG or PNG up to 2 MB each.</p><div id=docs></div></details>
 <label class=tick><input type=checkbox required id=consent><span data-t>Worker agreed to the recorded details and documents.</span></label>
 <div role=status class=error id=editError></div></div>
 <div class=bar><button type=button id=remove class=danger data-t>Delete worker</button><button type=submit id=apply class=primary data-t>Save worker</button></div>
@@ -577,7 +606,8 @@ async function printRows(rows,mode){
  if(mode!=='report'&&/^data:image\/(jpeg|png);base64,/.test(r.files?.Photo||'')){let im=new Image();im.src=r.files.Photo;im.style.float='right';a.append(im)}
  line(a,'small','Jagraon Jewellers Association')
  line(a,'h2',r[names[0]]);line(a,'b',r.id+' · '+r.Role)
- for(let n of (mode==='profile'?names:[names[8],names[9],'Works for','Left']))if(r[n]&&typeof r[n]==='string'&&n!==names[0]&&n!=='Role')line(a,'div',tr(n)+' — '+r[n])
+ if(mode==='profile'&&r[policeKey])line(a,'div',tr('Police verification required?')+' '+tr(r[policeKey]))
+ for(let n of (mode==='profile'?profileLabels(r):[names[8],names[9],'Works for','Left']))if(r[n]&&typeof r[n]==='string'&&n!==names[0]&&n!=='Role')line(a,'div',tr(n)+' — '+r[n])
  }
  await Promise.all([...p.querySelectorAll('img')].map(i=>i.decode().catch(()=>{})));window.print()
 }
@@ -785,9 +815,9 @@ function button(parent,title,fn){let b=document.createElement('button');b.type='
 function profile(i,store,mode={}){
  index=i;let row=data[i]||{};attachments={...row.files};$('edit').reset();$('remove').hidden=i<0
  names.forEach((n,j)=>{let f=$('f'+j);if(j!==8&&j!==9&&n in row)f[f.type==='checkbox'?'checked':'value']=row[n]})
- $('consent').checked=i>=0;$('docs').replaceChildren()
+ $('consent').checked=i>=0;$('docs').replaceChildren();$('policeFiles').replaceChildren()
  for(let name of ['Masked Aadhaar','Police verification']){
- let l=document.createElement('label');l.textContent=tr(name);let input=document.createElement('input');input.type='file';input.accept=name==='Photo'?'image/jpeg,image/png':'application/pdf,image/jpeg,image/png';input.id=name;l.append(input);$('docs').append(l)
+ let l=document.createElement('label');l.textContent=tr(name==='Police verification'?'Police verification document':name);let input=document.createElement('input');input.type='file';input.accept=name==='Photo'?'image/jpeg,image/png':'application/pdf,image/jpeg,image/png';input.id=name;l.append(input);$(name==='Police verification'?'policeFiles':'docs').append(l)
  if(attachments[name]){let box=document.createElement('div');l.after(box);button(box,'Download existing',()=>download(attachments[name],name+'.'+attachments[name].split(/[\/;]/)[1]));button(box,'Remove attachment',()=>{delete attachments[name];box.remove()})}
  }
  setupProfile(i,store,mode);renderPic();$('modal').showModal();$('modal').querySelector('.content').scrollTop=0
@@ -797,13 +827,13 @@ $('edit').onsubmit=async e=>{
  names.forEach((n,j)=>{let f=$('f'+j);row[n]=f.type==='checkbox'?f.checked:f.value.trim()})
  if(!row[names[0]]||!row[names[1]])return alert('Enter name and phone')
  if((row[names[16]]||row[names[17]])&&!row[names[20]]||row[names[19]]&&!row[names[21]])return alert('Confirm the relevant family permission or clear those details.')
- if(!workFields(row)||!collectHistory(row)||!reviewWorker(row))return;for(const parent of ['Father','Mother']){
+ if(!savePolice(row,data[index])||!workFields(row)||!collectHistory(row)||!reviewWorker(row))return;for(const parent of ['Father','Mother']){
   if([' name',' phone',' occupation',' address'].some(s=>row[parent+s])&&!row[parent+' agreed to share details'])return alert('Confirm permission or clear the details for '+parent.toLowerCase()+'.')
  }
  $('modal').inert=true
  try{
  for(let name of ['Masked Aadhaar','Police verification']){
- let file=$(name).files[0];if(!file)continue
+ if(name==='Police verification'&&!policeRequired(row))continue;let file=$(name).files[0];if(!file)continue
  if((name==="Photo"&&file.type==="application/pdf")||file.size>2000000||!['application/pdf','image/jpeg','image/png'].includes(file.type))return alert('Use PDF, JPG or PNG under 2 MB')
  row.files[name]=await new Promise((resolve,reject)=>{let r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=reject;r.readAsDataURL(file)})
  }
@@ -998,7 +1028,7 @@ function draw(){
  html+=`<div class=filters><div class=hasicon>${icon('search')}<input id=q type=search autocomplete=off placeholder="${trans(view==='shops'?'Search shops, owners, phone or address':member?'Name, shop or ID':matchMedia('(max-width:480px)').matches?'Name, shop, phone or ID':'Search name, phone, shop, head karigar or ID')}" aria-label="Search" value="${esc(q)}"></div>`
  if(view!=='shops'){
  html+=select('filter',team?['Active','All workers','Former']:member?['Active','Karigars','Head karigar','Independent']:['Active','All workers','Karigars','Head karigar','Independent','Unassigned','Former'],filter,'Employment')
- if(!member)html+=select('police',['','Not recorded','Pending','Completed'],police,'Police verification')+`</div><div class=filters>${act('ids','Print IDs','card')+act('report','Print list','printer')+act('csv','Excel CSV','download')}`
+ if(!member)html+=select('police',['','Not recorded','Pending','Completed','Not required'],police,'Police verification')+`</div><div class=filters>${act('ids','Print IDs','card')+act('report','Print list','printer')+act('csv','Excel CSV','download')}`
  }
  put('body',html+'</div><div id=resultCount role=status></div><div id=results></div>')
  $('q').oninput=e=>{q=e.target.value;page=0;results()}
@@ -1041,27 +1071,70 @@ function storeHeader(s){
 }
 function roster(rows){
  return '<div class="panel list">'+rows.map((r,i)=>{
- let former=r.Left,stat=former?'Former':r.Status||'Not recorded'
+ let former=r.Left,stat=former?'Former':policeStatus(r)
  let name=(isHead(r)?personIcon(r,i):avatar(r[names[0]],i))+`<span><b>${esc(r[names[0]])}</b><small>${esc(r.id)}</small></span>`
  return `<div class=roster><div class=identityRow>${member?'<div class=name>'+name+'</div>':'<button class="name link" data-action="edit" data-id="'+esc(r.id)+'">'+name+'</button>'+act('timeline','Timeline','history','timelineLink',r.id)}</div>
  <div class=place>${trans(r.Role||'Worker')}<small>${esc(locate(r))}</small>${!member&&r[names[1]]?'<span class=contact>'+phone(r[names[1]])+'</span>':''}</div>
- ${member?'':`<div class=check><span title="Police verification" class="tag ${stat==='Completed'?'':stat==='Pending'?'amber':'dim'}">${trans(stat==='Completed'?'Verified':stat)}</span></div><div class=row>${!former?act('id','ID card','card','',r.id):''}${act('profile','Print profile','printer','icon',r.id)}${act('edit','View / edit','edit','icon',r.id)}</div>`}</div>${view==='team'?`<div class=teamTools><span>${esc(r.id)}</span>${act('leaveTeam','Remove from team','close','link',r.id)}</div>`:''}`
+ ${member?'':`<div class=check><span title="${trans('Police verification')}" class="tag ${stat==='Completed'?'':stat==='Pending'?'amber':'dim'}">${trans(stat==='Completed'?'Verified':stat)}</span></div><div class=row>${!former?act('id','ID card','card','',r.id):''}${act('profile','Print profile','printer','icon',r.id)}${act('edit','View / edit','edit','icon',r.id)}</div>`}</div>${view==='team'?`<div class=teamTools><span>${esc(r.id)}</span>${act('leaveTeam','Remove from team','close','link',r.id)}</div>`:''}`
  }).join('')+'</div>'
 }
 const empty=(s,key,label)=>`<div class="panel empty"><span class=tileIcon>${icon('search')}</span><p>${trans(s)}</p>${key?act(key,label,'plus','',routeId):''}</div>`
 function results(){
  let isShops=view==='shops'
  let list=isShops?shops.filter(s=>match(q,s.name,s.phone,s.address,...s.owners.flatMap(p=>[p.name,p.phone]))):
- data.filter(r=>(view!=='shop'||r.store_id===routeId)&&(view!=='team'||r.head_id===routeId)&&matches(r,q)&&(!police||(r.Status||'Not recorded')===police)&&
+ data.filter(r=>(view!=='shop'||r.store_id===routeId)&&(view!=='team'||r.head_id===routeId)&&matches(r,q)&&(!police||policeStatus(r)===police)&&
  (filter==='All workers'||(filter==='Former'?!active(r):active(r)&&(
  filter==='Active'||filter==='Karigars'&&/karigar/i.test(r.Role)||filter==='Head karigar'&&r.Role===filter||filter==='Independent'&&r['Works for']===filter||filter==='Unassigned'&&!r.store_id&&!r[names[9]]&&r['Works for']!=='Independent')))).sort(byName)
  visibleRows=isShops?[]:list
  let pages=Math.ceil(list.length/listPerPage)
  page=Math.max(0,Math.min(page,pages-1))
- say('resultCount',list.length+' '+tr(isShops?(list.length===1?'jeweller':'jewellers'):list.length===1?'worker':'workers')+(!member&&!isShops&&list.length?' · '+list.filter(r=>r.Status==='Completed').length+' '+tr('police verified'):''))
+ say('resultCount',list.length+' '+tr(isShops?(list.length===1?'jeweller':'jewellers'):list.length===1?'worker':'workers')+(!member&&!isShops&&list.length?' · '+list.filter(r=>policeStatus(r)==='Completed').length+' '+tr('police verified'):''))
  let part=list.slice(page*listPerPage,(page+1)*listPerPage)
  put('results',(!part.length?empty(q||police||filter!=='Active'?'No matches found':isShops?'No jewellers yet':view==='team'?'No team members yet':'No workers yet',member?'':isShops?'newShop':view==='team'?'newKarigar':'add',isShops?'Add jeweller':view==='team'?'Add karigar':'Add worker'):isShops?tiles(part):roster(part))+
  (pages>1?`<div class="row pager">${page?act('prev','Previous','left'):''}${page+1} / ${pages}${page+1<pages?act('next','Next','right'):''}</div>`:''))
+}
+const policeKey='Police verification required'
+const policeRequired=r=>r[policeKey]!=='No'
+const policeStatus=r=>policeRequired(r)?r.Status||'Not recorded':'Not required'
+const policeFields=groups[3].slice(1).map(item=>item.split(':')[0])
+const profileLabels=r=>names.filter(n=>policeRequired(r)||!policeFields.includes(n))
+
+// Keep the question visible even when all optional sections are closed.
+const policePanel=$('f22').closest('details')
+$('policeInfo').prepend(policePanel.querySelector('.grid'))
+policePanel.remove()
+$('f6').closest('details').after($('policeBox'))
+
+function displayPolice(){
+ const yes=$('policeYes').checked,no=$('policeNo').checked
+ $('policeInfo').hidden=!yes
+ for(const field of $('policeInfo').querySelectorAll('input,select,button'))field.disabled=!yes
+ $('policeHint').hidden=yes
+ say('policeHint',yes?'':tr(no?'Police reminders are off. Previously saved details and files are kept.':'Choose Yes or No for this worker.'))
+}
+function setupPolice(r){
+ if(!$('f22').value)$('f22').value='Not recorded'
+ $('policeYes').checked=r[policeKey]==='Yes'
+ $('policeNo').checked=r[policeKey]==='No'
+ displayPolice()
+}
+function savePolice(r,previous){
+ const answer=$('edit').elements.namedItem('policeChoice').value
+ if(!['Yes','No'].includes(answer)){
+  $('policeYes').focus()
+  return false
+ }
+ r[policeKey]=answer
+ if(answer==='No'){
+  // Opting out must not erase existing evidence or submit a hidden new upload.
+  for(const field of policeFields)r[field]=previous?.[field]??''
+  if(previous?.files?.['Police verification'])r.files['Police verification']=previous.files['Police verification']
+ }
+ return true
+}
+for(let radio of [$('policeYes'),$('policeNo')]){
+ radio.onchange=displayPolice
+ radio.oninvalid=()=>$('policeBox').scrollIntoView({block:'center'})
 }
 const headRole='Head karigar'
 const getWorker=id=>data.find(r=>r.id===id)
@@ -1355,7 +1428,7 @@ function setupProfile(i,store,mode){
  shopOptions(current?.id)
  lastAddress=current?.address||''
  if(i<0){$('f10').value=lastAddress;$('f12').value=today()}
- headChoices(r,mode.leader);addHistoryFields(r)
+ headChoices(r,mode.leader);addHistoryFields(r);setupPolice(r)
  if(current&&['Independent','Head karigar'].includes($('f7').value))$('f7').value=$('f9').value?'Both':'Jeweller'
  workMode()
  Array.from($('edit').querySelectorAll('details')).forEach((d,k)=>d.open=k<2)
@@ -1383,9 +1456,10 @@ async function openFull(id,mode){
  data[i]=row;profile(i)
  if(mode==='past'||mode==='fix'){
   for(let box of $('fields').querySelectorAll('details'))box.open=false
-  let target=mode==='past'?$('pastBox'):$('f22').closest('details')
-  target.open=true
-  if(mode==='fix')$('docs').closest('details').open=true
+  let docs=$('docs').closest('details')
+  let target=mode==='past'?$('pastBox'):policeRequired(row)?$('policeBox'):docs
+  if(mode==='past')$('pastBox').open=true
+  else docs.open=true
   target.scrollIntoView({block:'start'})
  }
  }
@@ -1437,6 +1511,7 @@ function missingEntries(payload){
   let id=r.id||newId();seen.add(id)
   let row={...Object.fromEntries(names.map(n=>[n,r[n]??''])),id,head_id:r.head_id||null,files:r.files||{},
     past_jobs:Array.isArray(r.past_jobs)?r.past_jobs:[],_history:r.work_log||[],_archive:r.card_log||[]}
+  if(['Yes','No'].includes(r[policeKey]))row[policeKey]=r[policeKey]
   if(findShop(r.store_id))row.store_id=r.store_id
   pending.push({row,backupRef:r.revision})
  }
@@ -1769,7 +1844,7 @@ function earlier(p={}){
 function collectHistory(r){
  r.past_jobs=Array.from($('jobs').children,el=>Object.fromEntries(Array.from(el.querySelectorAll('input'),input=>[input.dataset.part,input.value.trim()])))
  if(r.past_jobs.some(p=>!p.shop||!p.start||!p.end||p.end<p.start||p.end>today())){formError('editError',tr('Check the employer and dates for each previous job.'));return false}
- if(r['Review due']&&r['Verification date']&&r['Review due']<r['Verification date']){formError('editError',tr('The review date must be on or after the verification date.'));return false}
+ if(policeRequired(r)&&r['Review due']&&r['Verification date']&&r['Review due']<r['Verification date']){formError('editError',tr('The review date must be on or after the verification date.'));return false}
  return true
 }
 $('addPast').onclick=()=>earlier().querySelector('input').focus()
@@ -1777,12 +1852,18 @@ const currentCard=r=>r.card_log?.at(-1)
 const statusText={active:'Valid',lost:'Lost',void:'Cancelled',replaced:'Replaced',expired:'Expired',none:'Not issued'}
 const statusOf=c=>!c?'none':c.status==='active'&&c.expires&&c.expires<today()?'expired':c.status
 const checkFiles=r=>[...new Set([...(r.loaded?Object.keys(r.files||{}):(r.jja_documents||[]).map(x=>x.kind)),...(demo&&r.sample?['Photo',...(r.exampleDocs||[])]:[])])]
-const missingDocs=r=>['Photo','Masked Aadhaar','Police verification'].filter(k=>!checkFiles(r).includes(k))
+function missingDocs(r){
+ const files=checkFiles(r),required=['Photo','Masked Aadhaar']
+ if(policeRequired(r))required.push('Police verification')
+ return required.filter(k=>!files.includes(k))
+}
 function needs(r){
  if(!active(r))return {}
  let end=shiftDay(30),issues={},c=currentCard(r),state=statusOf(c)
- if(r.Status!=='Completed')issues.police=tr('Police verification')+' · '+tr(r.Status||'Not recorded')
- if(r['Review due']&&r['Review due']<=end)issues.police=tr('Police review')+' · '+tr(r['Review due']<today()?'Overdue':'Due')+' '+formatDay(r['Review due'])
+ if(policeRequired(r)){
+  if(r.Status!=='Completed')issues.police=tr('Police verification')+' · '+tr(policeStatus(r))
+  if(r['Review due']&&r['Review due']<=end)issues.police=tr('Police review')+' · '+tr(r['Review due']<today()?'Overdue':'Due')+' '+formatDay(r['Review due'])
+ }
  let files=missingDocs(r)
  if(files.length)issues.docs=tr('Missing')+' · '+files.map(tr).join(', ')
  if(state==='lost')issues.lost=tr('Card reported lost')
@@ -2104,6 +2185,15 @@ Shop or employer|ਦੁਕਾਨ ਜਾਂ ਮਾਲਕ|दुकान या �
 Present|ਹੁਣ ਤੱਕ|अब तक
 Review due|ਅਗਲੀ ਜਾਂਚ ਦੀ ਮਿਤੀ|अगली जाँच की तारीख
 Reminders|ਯਾਦ ਦਿਹਾਨੀਆਂ|अनुस्मारक
+Police verification required?|ਕੀ ਪੁਲਿਸ ਤਸਦੀਕ ਲਾਜ਼ਮੀ ਹੈ?|क्या पुलिस सत्यापन ज़रूरी है?
+Yes|ਹਾਂ|हाँ
+No|ਨਹੀਂ|नहीं
+Not required|ਲੋੜ ਨਹੀਂ|ज़रूरी नहीं
+Choose Yes or No for this worker.|ਇਸ ਕਰਮਚਾਰੀ ਲਈ ਹਾਂ ਜਾਂ ਨਹੀਂ ਚੁਣੋ।|इस कर्मचारी के लिए हाँ या नहीं चुनें।
+Police reminders are off. Previously saved details and files are kept.|ਪੁਲਿਸ ਤਸਦੀਕ ਦੇ ਰਿਮਾਈਂਡਰ ਬੰਦ ਹਨ। ਪਹਿਲਾਂ ਸਾਂਭੇ ਵੇਰਵੇ ਅਤੇ ਫਾਈਲਾਂ ਸੁਰੱਖਿਅਤ ਰਹਿਣਗੀਆਂ।|पुलिस सत्यापन के रिमाइंडर बंद हैं। पहले से दर्ज जानकारी और फ़ाइलें बनी रहेंगी।
+Police verification document|ਪੁਲਿਸ ਤਸਦੀਕ ਦਾ ਦਸਤਾਵੇਜ਼|पुलिस सत्यापन का दस्तावेज़
+Identity documents|ਪਛਾਣ ਦੇ ਦਸਤਾਵੇਜ਼|पहचान के दस्तावेज़
+PDF, JPG or PNG up to 2 MB.|2 MB ਤੱਕ PDF, JPG ਜਾਂ PNG।|2 MB तक PDF, JPG या PNG।
 Police checks|ਪੁਲਿਸ ਜਾਂਚ|पुलिस जाँच
 Missing documents|ਅਧੂਰੇ ਦਸਤਾਵੇਜ਼|अधूरे दस्तावेज़
 Police review|ਪੁਲਿਸ ਜਾਂਚ|पुलिस जाँच

@@ -264,6 +264,29 @@ details,.photoBox,.tick{padding:14px 12px}.grid{gap:15px}
  .roster .row span{display:none}
  .roster button:not(.name){width:40px;padding:8px}
 }
+.crewTop,.crewPlace,.captain{display:flex;gap:12px;align-items:center;min-width:0;overflow-wrap:anywhere}
+.crew>.crewTop{padding:19px 19px 13px}
+.crewTop .avatar{width:48px;height:48px;background:var(--tint);font-size:1rem}
+.crewTop strong{display:block;font:normal 1.36rem/1.2 var(--serif);margin-bottom:4px}
+.crewPlace{font-size:.9rem;color:var(--muted);font-weight:500;gap:8px;line-height:1.4}
+.crew>.crewPlace{margin:0 19px auto}
+.newShop.newTeam{min-height:156px;font-size:1rem}
+.newTeam small{display:block;color:var(--muted);font-weight:400;margin-top:4px}
+.newTeam:only-child{grid-column:1/-1;flex-direction:row;min-height:100px;text-align:left}
+.captain{flex-wrap:wrap;justify-content:space-between;gap:16px}
+.captain .crewPlace{margin-top:6px}.captain a{color:var(--brand);margin-right:8px}
+.formerHint{margin-bottom:15px}
+#headHint{display:block;font-size:.8rem;font-weight:400;margin-top:5px}
+.teamTools{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 0;border-top:1px dashed var(--edge);font-size:.84rem;color:var(--muted)}
+.teamTools button{color:#874332;min-height:38px;font-size:.86rem}
+.teamTools+.roster{border-top:1px solid var(--edge)}
+@media(max-width:600px){
+ .newShop.newTeam{min-height:80px}
+ .captain .row{width:100%;gap:8px}.captain .row button{padding:8px;gap:5px;font-size:.88rem}
+ .captain .row a{margin-right:auto;font-size:.92rem}
+ #nav{gap:1px;padding-inline:3px}#nav button{font-size:.72rem;overflow-wrap:anywhere}
+}
+@media(max-width:350px){#nav button{font-size:.64rem}.teamTools{justify-content:flex-end}.teamTools>span{display:none}}
 .cardWrap{position:relative;width:85.6mm;height:54mm}
 .badge{width:85.6mm;height:54mm;padding:0 3.3mm 1.9mm;box-sizing:border-box;display:grid;grid-template-rows:9.5mm 25.5mm 16.6mm;overflow:hidden;border:.25mm solid #19483c;border-radius:3mm;background:white;color:#113f35;font:9pt/1.15 'Segoe UI',Arial,sans-serif;text-align:left;box-shadow:0 5px 15px #143e3418;transform-origin:left top;print-color-adjust:exact;-webkit-print-color-adjust:exact;break-inside:avoid}
 .badge .badgeHead{display:flex;gap:1.8mm;align-items:center;justify-content:center;border-bottom:.35mm solid #b6914d;text-align:center;white-space:nowrap;font:600 10.6pt/1.1 Georgia,serif;letter-spacing:-.06mm}
@@ -339,8 +362,8 @@ details,.photoBox,.tick{padding:14px 12px}.grid{gap:15px}
 <div class=bar><button type=button class=danger id=deleteShop data-t>Delete shop</button><button class=primary id=saveShop data-t>Save jeweller</button></div>
 </form></dialog>
 <dialog id=assign><form id=assignForm>
-<div class=dialogHead><h2 data-t>Assign workers</h2><button type=button class=icon data-i=close data-close=assign aria-label=Close></button></div>
-<div class=content><h3 id=dest></h3><p class=help data-t>Selected workers will move to this shop from today. The previous workplace stays in their history.</p><input type=search id=assignQ placeholder="Search name, phone or ID" aria-label="Find workers"><div id=choices></div><div class=error id=assignError></div></div>
+<div class=dialogHead><h2 id=assignTitle>Assign workers</h2><button type=button class=icon data-i=close data-close=assign aria-label=Close></button></div>
+<div class=content><h3 id=dest></h3><p class=help id=assignInfo>Selected workers will move to this shop from today. The previous workplace stays in their history.</p><input type=search id=assignQ placeholder="Search name, phone or ID" aria-label="Find workers"><div id=choices></div><div class=error id=assignError></div></div>
 <div class=bar><span id=chosen></span><button class=primary id=move data-t>Confirm assignment</button></div>
 </form></dialog>
 <dialog id=modal><form id=edit>
@@ -474,7 +497,7 @@ function registerClient(url,publishableKey){
   const result=await fetch(url+path,{method:body===undefined?'GET':'POST',credentials:'omit',redirect:'error',cache:'no-store',headers:{apikey:publishableKey,'Content-Type':'application/json',...(token?{Authorization:'Bearer '+token}:{})},body:JSON.stringify(body)})
   if(!result.ok){
    let error=await result.json().catch(()=>({})), msg=error.message||''
-   if(['Shop still has linked workers.','Shop changed. Refresh first.','Record changed. Refresh first.','Invalid owner details','Invalid shop details'].includes(msg))throw Error(msg)
+   if(['Shop still has linked workers.','Shop changed. Refresh first.','Record changed. Refresh first.','Invalid owner details','Invalid shop details','Reassign or unlink the team first.','This assignment would create a loop.','Select an active head karigar.','A worker cannot lead their own team assignment.'].includes(msg))throw Error(msg)
    if(result.status===409)throw Error(path.endsWith('shop_save')?'A shop with this name already exists.':'Duplicate worker name and phone or ID. Refresh and open the existing profile.')
    if(path.includes('grant_type=password'))throw Error('Check your email and password, and make sure you have verified your email.')
    throw Error(result.status===401?'Please sign in again.':result.status===429?'Please wait before retrying.':'Request failed. Check access or refresh before retrying.')
@@ -494,7 +517,7 @@ function registerClient(url,publishableKey){
   const rows=[]
   for(let offset=0;;offset+=250){
    let batch=await request('/rest/v1/'+(role==='admin'?'jja_workers':'rpc/jja_directory')+'?order=id.asc&limit=250&offset='+offset)
-   for(const {profile,id,revision,store_id,changed_at} of batch)rows.push({...profile,id,revision,store_id,changed_at,files:{}})
+   for(const {profile,id,revision,store_id,head_id,changed_at} of batch)rows.push({...profile,id,revision,store_id,head_id,changed_at,files:{}})
    if(batch.length<250)return rows
   }
  }
@@ -505,9 +528,9 @@ function registerClient(url,publishableKey){
   if(!current||current.revision!==row.revision)throw Error('Record changed. Refresh first.')
   return {...row,files:Object.fromEntries(files.map(f=>[f.kind,f.content])),loaded:true}
  }
- async function save({id,revision,files,loaded,store_id,changed_at,sample,...details},removing=false){
+ async function save({id,revision,files,loaded,store_id,head_id,changed_at,sample,...details},removing=false){
   if(role!=='admin'||(revision&&!loaded&&!removing))throw Error('Open the full record before editing.')
-  if(store_id)details._store=store_id;return rpc('write',{worker:id,expected:revision||null,details,attachments:files,removing})
+  if(store_id)details._store=store_id;if(head_id)details._head=head_id;else if(!details['Head karigar'])details._head='';return rpc('write',{worker:id,expected:revision||null,details,attachments:files,removing})
  }
  async function logout(){const token=session?.access_token;session=null;role=null;if(token)await request('/auth/v1/logout?scope=local',{},token)}
  async function signup(email,password){
@@ -579,15 +602,15 @@ function reviewWorker(r){
  return !hits.length||confirm('Possible match: '+hits.map(x=>x.id+' '+x[names[0]]+' ('+matchWorker(x,r)+')').join(', ')+'\nContinue only if these are different people.')
 }
 function button(parent,title,fn){let b=document.createElement('button');b.type='button';b.textContent=title;b.onclick=fn;parent.append(b)}
-function profile(i,store){
+function profile(i,store,mode={}){
  index=i;let row=data[i]||{};attachments={...row.files};$('edit').reset();$('remove').hidden=i<0
- names.forEach((n,j)=>{let f=$('f'+j);if(j!==8&&n in row)f[f.type==='checkbox'?'checked':'value']=row[n]})
+ names.forEach((n,j)=>{let f=$('f'+j);if(j!==8&&j!==9&&n in row)f[f.type==='checkbox'?'checked':'value']=row[n]})
  $('consent').checked=i>=0;$('docs').replaceChildren()
  for(let name of ['Masked Aadhaar','Police verification']){
  let l=document.createElement('label');l.textContent=tr(name);let input=document.createElement('input');input.type='file';input.accept=name==='Photo'?'image/jpeg,image/png':'application/pdf,image/jpeg,image/png';input.id=name;l.append(input);$('docs').append(l)
  if(attachments[name]){let box=document.createElement('div');l.after(box);button(box,'Download existing',()=>download(attachments[name],name+'.'+attachments[name].split(/[\/;]/)[1]));button(box,'Remove attachment',()=>{delete attachments[name];box.remove()})}
  }
- setupProfile(i,store);renderPic();$('modal').showModal();$('modal').querySelector('.content').scrollTop=0
+ setupProfile(i,store,mode);renderPic();$('modal').showModal();$('modal').querySelector('.content').scrollTop=0
 }
 $('edit').onsubmit=async e=>{
  e.preventDefault();if(processing||!$('viewer').hidden)return alert('Finish the photo or close the camera first.');let row={files:attachments,id:data[index]?.id||newId()}
@@ -606,7 +629,7 @@ $('edit').onsubmit=async e=>{
  }
  let original=data[index];row.revision=original?.revision;row.loaded=original?.loaded
  row.revision=demo?newRev():await api.save(row);row.loaded=true
- record(index<0?'Added':'Edited',row.id);data[index<0?data.length:index]=row;changed()
+ record(index<0?'Added':'Edited',row.id);data[index<0?data.length:index]=row;await workerSaved(row,original)
  }catch(err){formError('editError','Not saved. '+err.message)}finally{$('modal').inert=false}
 
 }
@@ -722,7 +745,7 @@ function artwork(){
  <g opacity=".9">${scene}</g><g stroke="currentColor" fill="none" opacity=".43">${repeat(15,i=>`<path d="M${(i*151)%880} ${183+(i*23)%55}l${(i*151)%880-430} 43"/>`)}<path d="M180 180H700M90 195H790M0 225H880"/></g>
  </svg>`
 }
-let data=[],shops=[],visibleRows=[],demo=false,member=false,index,attachments,busy=false,view='home',shopId='',q='',filter='Active',police='',page=0,toastTimer,eventsList=[]
+let data=[],shops=[],visibleRows=[],demo=false,member=false,index,attachments,busy=false,view='home',routeId='',q='',filter='Active',police='',page=0,toastTimer,eventsList=[]
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 const put=(id,html)=>$(id).innerHTML=html
 const say=(id,s)=>$(id).textContent=s
@@ -762,7 +785,7 @@ async function sync(){
  data=rows;shops=stores
  }
  shops.sort(collate)
- if(view==='shop'&&!findShop(shopId))view='shops'
+ if(view==='shop'&&!findShop(routeId))view='shops'
  $('notice').hidden=true
  if($('gate').hidden)draw()
 }
@@ -770,28 +793,31 @@ async function reloadAfter(){
  try{await sync()}catch{draw();$('notice').hidden=false;say('notice','Saved. Refresh the register to load the latest details.')}
 }
 function go(to,id='',val='Active'){
- view=to;shopId=id;q='';page=0;filter=val;police='';draw();window.scrollTo(0,0)
+ view=to;routeId=id;q='';page=0;filter=val;police='';draw();window.scrollTo(0,0)
 }
-const headings={home:'Overview',shops:'Jewellers',workers:'Workers',tools:'Tools'}
-const navs={home:'grid',shops:'shop',workers:'team',tools:'tools'}
+const headings={home:'Overview',shops:'Jewellers',teams:'Teams',workers:'Workers',tools:'Tools'}
+const navs={home:'grid',shops:'shop',teams:'gem',workers:'team',tools:'tools'}
 function draw(){
+ const team=view==='team'?getWorker(routeId):null
+ if(view==='team'&&!isHead(team)){go('teams');return}
  headcounts=new Map()
  for(let r of data)if(r.store_id&&active(r))headcounts.set(r.store_id,countAt(r.store_id)+1)
- const store=findShop(shopId),home=view==='home',workers=view==='workers',detail=view==='shop',tools=view==='tools'
+ const store=findShop(routeId),home=view==='home',workers=view==='workers',detail=view==='shop',tools=view==='tools'
  const refresh=act('refresh','Refresh','refresh','icon')
  const add=act('add','Add worker','plus',home?'':'primary',store?.id)
  const addShop=act('newShop','Add jeweller','plus','primary')
- put('nav',Object.keys(navs).filter(k=>!member||k==='workers').map(k=>act(k,headings[k],navs[k]).replace('<button ',(detail?'shops':view)===k?'<button aria-current="page" ':'<button ')).join(''))
+ put('nav',Object.keys(navs).filter(k=>!member||k==='workers').map(k=>act(k,headings[k],navs[k]).replace('<button ',(detail?'shops':team?'teams':view)===k?'<button aria-current="page" ':'<button ')).join(''))
  say('identity',tr(demo?'Demo':member?'Member':'Admin'))
- say('title',detail?store.name:tr(home?'Dashboard':workers?'Worker register':headings[view]))
- put('eyebrow',detail?act('shops','Jewellers','left','link'):home?esc(new Date().toLocaleDateString(['en-IN','pa-IN','hi-IN'][$('lang').selectedIndex],{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Kolkata'})):trans(member?'Member directory':'Jagraon Jewellers Association'))
- put('actions',refresh+(member||tools?'':detail?act('editShop','Edit shop','edit','',shopId)+act('assign','Assign workers','team','',shopId)+add:home?add+addShop:workers?add:addShop))
+ say('title',team?team[names[0]]:detail?store.name:tr(home?'Dashboard':workers?'Worker register':headings[view]))
+ put('eyebrow',team?act('teams','Karigar teams','left','link'):detail?act('shops','Jewellers','left','link'):home?esc(new Date().toLocaleDateString(['en-IN','pa-IN','hi-IN'][$('lang').selectedIndex],{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Kolkata'})):trans(member?'Member directory':'Jagraon Jewellers Association'))
+ if(view==='teams')return teamDirectory(refresh)
+ put('actions',refresh+(team?act('assignTeam','Assign karigars','team','',team.id)+act('newKarigar','Add karigar','plus','primary',team.id):member||tools?'':detail?act('editShop','Edit shop','edit','',routeId)+act('assign','Assign workers','team','',routeId)+add:home?add+addShop:workers?add:addShop))
  if(home)return overview()
  if(tools)return toolPage()
- let html=detail?storeHeader(store):''
+ let html=team?headSummary(team):detail?storeHeader(store):''
  html+=`<div class=filters><div class=hasicon>${icon('search')}<input id=q type=search autocomplete=off placeholder="${trans(view==='shops'?'Search shops, owners, phone or address':member?'Name, shop or ID':matchMedia('(max-width:480px)').matches?'Name, shop, phone or ID':'Search name, phone, shop, head karigar or ID')}" aria-label="Search" value="${esc(q)}"></div>`
  if(view!=='shops'){
- html+=select('filter',member?['Active','Karigars','Head karigar','Independent']:['Active','All workers','Karigars','Head karigar','Independent','Unassigned','Former'],filter,'Employment')
+ html+=select('filter',team?['Active','All workers','Former']:member?['Active','Karigars','Head karigar','Independent']:['Active','All workers','Karigars','Head karigar','Independent','Unassigned','Former'],filter,'Employment')
  if(!member)html+=select('police',['','Not recorded','Pending','Completed'],police,'Police verification')+`</div><div class=filters>${act('ids','Print IDs','card')+act('report','Print list','printer')+act('csv','Excel CSV','download')}`
  }
  put('body',html+'</div><div id=resultCount role=status></div><div id=results></div>')
@@ -812,7 +838,7 @@ function overview(){
  let metrics=metric(shops.length,'Jewellers','shop','shops',0)+metric(shops.reduce((n,s)=>n+s.owners.length,0),'Owners','owners','owners',1)+metric(current.length,'Active workers','team','workers',2)+metric(current.filter(r=>/karigar/i.test(r.Role)).length,'Karigars','gem','karigars',3)
  let top=[...shops].sort((a,b)=>countAt(b.id)-countAt(a.id)||collate(a,b)).slice(0,matchMedia('(min-width:601px) and (max-width:1080px)').matches?4:3)
  let recent=current.slice().sort((a,b)=>(b.changed_at||'').localeCompare(a.changed_at||'')||byName(a,b)).slice(0,5)
- put('body','<div class=metrics>'+metrics+'</div>'+section('Jewellers',act('shops','View all','right','link'))+tiles(top,top.length<3)+section('Recent workers',act('workers','View all','right','link'))+(recent.length?roster(recent):empty('Add your first worker','add','Add worker')))
+ put('body','<div class=metrics>'+metrics+'</div>'+section('Jewellers',act('shops','View all','right','link'))+tiles(top,top.length<3)+teamStrip()+section('Recent workers',act('workers','View all','right','link'))+(recent.length?roster(recent):empty('Add your first worker','add','Add worker')))
 }
 function tiles(list,more=false){
  return `<div class=tiles>${list.map(s=>{
@@ -839,14 +865,14 @@ function roster(rows){
  let name=avatar(r[names[0]],i)+`<span><b>${esc(r[names[0]])}</b><small>${esc(r.id)}</small></span>`
  return `<div class=roster>${member?'<div class=name>'+name+'</div>':'<button class="name link" data-action="edit" data-id="'+esc(r.id)+'">'+name+'</button>'}
  <div class=place>${trans(r.Role||'Worker')}<small>${esc(locate(r))}</small>${!member&&r[names[1]]?'<span class=contact>'+phone(r[names[1]])+'</span>':''}</div>
- ${member?'':`<div class=check><span title="Police verification" class="tag ${stat==='Completed'?'':stat==='Pending'?'amber':'dim'}">${trans(stat==='Completed'?'Verified':stat)}</span></div><div class=row>${!former?act('id','ID card','card','',r.id):''}${act('profile','Print profile','printer','icon',r.id)}${act('edit','View / edit','edit','icon',r.id)}</div>`}</div>`
+ ${member?'':`<div class=check><span title="Police verification" class="tag ${stat==='Completed'?'':stat==='Pending'?'amber':'dim'}">${trans(stat==='Completed'?'Verified':stat)}</span></div><div class=row>${!former?act('id','ID card','card','',r.id):''}${act('profile','Print profile','printer','icon',r.id)}${act('edit','View / edit','edit','icon',r.id)}</div>`}</div>${view==='team'?`<div class=teamTools><span>${esc(r.id)}</span>${act('leaveTeam','Remove from team','close','link',r.id)}</div>`:''}`
  }).join('')+'</div>'
 }
-const empty=(s,key,label)=>`<div class="panel empty"><span class=tileIcon>${icon('search')}</span><p>${trans(s)}</p>${key?act(key,label,'plus','',shopId):''}</div>`
+const empty=(s,key,label)=>`<div class="panel empty"><span class=tileIcon>${icon('search')}</span><p>${trans(s)}</p>${key?act(key,label,'plus','',routeId):''}</div>`
 function results(){
  let isShops=view==='shops'
  let list=isShops?shops.filter(s=>match(q,s.name,s.phone,s.address,...s.owners.flatMap(p=>[p.name,p.phone]))):
- data.filter(r=>(view!=='shop'||r.store_id===shopId)&&matches(r,q)&&(!police||(r.Status||'Not recorded')===police)&&
+ data.filter(r=>(view!=='shop'||r.store_id===routeId)&&(view!=='team'||r.head_id===routeId)&&matches(r,q)&&(!police||(r.Status||'Not recorded')===police)&&
  (filter==='All workers'||(filter==='Former'?!active(r):active(r)&&(
  filter==='Active'||filter==='Karigars'&&/karigar/i.test(r.Role)||filter==='Head karigar'&&r.Role===filter||filter==='Independent'&&r['Works for']===filter||filter==='Unassigned'&&!r.store_id&&!r[names[9]]&&r['Works for']!=='Independent')))).sort(byName)
  visibleRows=isShops?[]:list
@@ -854,8 +880,150 @@ function results(){
  page=Math.max(0,Math.min(page,pages-1))
  say('resultCount',list.length+' '+tr(isShops?(list.length===1?'jeweller':'jewellers'):list.length===1?'worker':'workers')+(!member&&!isShops&&list.length?' · '+list.filter(r=>r.Status==='Completed').length+' '+tr('police verified'):''))
  let part=list.slice(page*listPerPage,(page+1)*listPerPage)
- put('results',(!part.length?empty(q||police||filter!=='Active'?'No matches found':isShops?'No jewellers yet':'No workers yet',member?'':isShops?'newShop':'add',isShops?'Add jeweller':'Add worker'):isShops?tiles(part):roster(part))+
+ put('results',(!part.length?empty(q||police||filter!=='Active'?'No matches found':isShops?'No jewellers yet':view==='team'?'No team members yet':'No workers yet',member?'':isShops?'newShop':view==='team'?'newKarigar':'add',isShops?'Add jeweller':view==='team'?'Add karigar':'Add worker'):isShops?tiles(part):roster(part))+
  (pages>1?`<div class="row pager">${page?act('prev','Previous','left'):''}${page+1} / ${pages}${page+1<pages?act('next','Next','right'):''}</div>`:''))
+}
+const headRole='Head karigar'
+const getWorker=id=>data.find(r=>r.id===id)
+const isHead=r=>r?.Role===headRole&&active(r)
+const membersOf=id=>data.filter(r=>r.head_id===id)
+function allHeads(){
+ return data.filter(isHead).sort((a,b)=>Number(!!a.store_id)-Number(!!b.store_id)||byName(a,b))
+}
+function wouldLoop(person,leader){
+ const visited=new Set([person])
+ while(leader){
+  if(visited.has(leader))return true
+  visited.add(leader);leader=getWorker(leader)?.head_id
+ }
+ return false
+}
+function teamCards(list,showAdd){
+ const totals=new Map()
+ for(let worker of data)if(worker.head_id&&active(worker))totals.set(worker.head_id,(totals.get(worker.head_id)||0)+1)
+ return `<div class="tiles crews">${list.map((r,i)=>{
+ let count=totals.get(r.id)||0
+ return `<button class="shop crew" data-action="team" data-id="${esc(r.id)}">
+ <span class=crewTop>${avatar(r[names[0]],i)}<span><strong>${esc(r[names[0]])}</strong><small>${esc(r.id)}</small></span></span>
+ <span class=crewPlace>${icon(r.store_id?'shop':'gem')}${esc(locate(r))}</span>
+ <span class=lower><span class=count>${icon('team')}${count} ${trans(count===1?'team member':'team members')}</span>${icon('right')}</span></button>`
+ }).join('')}${showAdd?`<button class="newShop newTeam" data-action="newHead"><span class=tileIcon>${icon('plus')}</span><span>${trans('Add head karigar')}<small>${trans('No shop required')}</small></span></button>`:''}</div>`
+}
+function teamStrip(){
+ const heads=allHeads().slice(0,3)
+ return section('Karigar teams',act('teams','View all','right','link'))+teamCards(heads,heads.length<3)
+}
+function teamDirectory(refresh){
+ say('title',tr('Karigar teams'))
+ put('actions',refresh+act('newHead','Add head karigar','plus','primary'))
+ put('body',`<div class=filters><div class=hasicon>${icon('search')}<input id=q type=search autocomplete=off placeholder="${trans('Search head or team member')}" aria-label="Search" value="${esc(q)}"></div></div><div id=resultCount role=status></div><div id=results></div>`)
+ $('q').oninput=e=>{q=e.target.value;directoryResults()}
+ directoryResults()
+}
+function directoryResults(){
+ const found=new Set(data.filter(r=>r.head_id&&matches(r,q)).map(r=>r.head_id))
+ const heads=allHeads().filter(r=>matches(r,q)||found.has(r.id))
+ say('resultCount',heads.length+' '+tr(heads.length===1?'head karigar':'head karigars'))
+ put('results',q&&!heads.length?empty('No matches found'):teamCards(heads,!q&&heads.length<3))
+}
+function headSummary(leader){
+ const rows=membersOf(leader.id),n=rows.filter(active).length
+ return `<div class="panel captain">
+ <div class="crewTop">${avatar(leader[names[0]])}<div><b>${trans(headRole)} · ${esc(leader.id)}</b>
+ <div class=crewPlace>${icon(leader.store_id?'shop':'gem')}${esc(locate(leader))}</div></div></div>
+ <div class=row>${phone(leader[names[1]])}${act('id','ID card','card','',leader.id)}${act('edit','Edit head','edit','',leader.id)}</div></div>`+
+ section('Team members',`<span class=tag>${n} ${trans('Active')}</span>`)+
+ (rows.length>n?`<p class="help formerHint">${trans('Choose All workers to see former team members.')}</p>`:'')
+}
+const startHead=()=>profile(-1,null,{createHead:true})
+function startKarigar(id){
+ let leader=getWorker(id)
+ if(isHead(leader))profile(-1,null,{leader})
+}
+const teamAssignmentInfo='Workers keep their shop if they have one. Choosing a new head replaces their previous head.'
+let teamTarget=null
+function teamAssignments(id){
+ let leader=getWorker(id)
+ if(isHead(leader))assignments(null,leader)
+}
+function teamLinkUpdate(r,leader,unlink){
+ const prior=r[names[9]],name=leader[names[0]]
+ let msg=unlink?'Left team of '+name:'Joined team of '+name+(prior?' (formerly '+prior+')':'')
+ r[names[14]]=[r[names[14]],today()+' · '+msg].filter(Boolean).join('\n')
+ r.head_id=unlink?null:leader.id
+ r[names[9]]=unlink?'':name
+ r['Works for']=unlink?(r.store_id?'Jeweller':'Independent'):(r.store_id?'Both':headRole)
+ r.changed_at=new Date().toISOString()
+ record(unlink?'Left team':'Assigned to head karigar',r.id)
+}
+async function updateTeam(leader,rows,unlink=false){
+ if(!leader||!rows.length||busy||member)return
+ const title=unlink?'Remove from team?':'Assign karigars?'
+ let message=unlink?rows[0][names[0]]+' · '+leader[names[0]]+'. '+tr('The worker record and any shop link will be kept.'):rows.map(r=>r[names[0]]+' ('+r.id+')').join(', ')+' → '+leader[names[0]]+' ('+leader.id+'). '+tr(teamAssignmentInfo)
+ if(!await question(title,message,unlink?'Remove from team':'Confirm assignment'))return
+ await task(async()=>{
+  $('assign').inert=true
+  try{
+   if(!demo)await api.rpc('assign_team',{leader:leader.id,changes:rows.map(({id,revision})=>({id,revision})),unlink})
+   for(let r of rows)teamLinkUpdate(r,leader,unlink)
+   if(!unlink)$('assign').close()
+   go('team',leader.id);await reloadAfter()
+   toast(tr(unlink?'Removed from team':'Team updated'))
+  }catch(err){if(unlink)throw err;formError('assignError',err.message)}
+  finally{$('assign').inert=false}
+ })
+}
+function headChoices(r,leader){
+ const id=leader?.id||r.head_id||''
+ const choices=allHeads().filter(h=>!wouldLoop(r.id,h.id))
+ let legacy=!id&&r[names[9]]
+ put('f9','<option value="">'+trans('Select head karigar')+'</option>'+
+ (legacy?'<option value="legacy">'+esc(legacy)+' · '+trans('Unlinked')+'</option>':'')+
+ choices.map(h=>`<option value="${esc(h.id)}">${esc(h[names[0]])} · ${esc(h.id)}</option>`).join(''))
+ $('f9').value=legacy?'legacy':id
+ say('headHint',tr(choices.length?'Choose a registered head by name and ID.':'Add a head karigar in Teams first.'))
+}
+function workerTeam(r,prev){
+ const selected=r[names[9]],hasHead=[headRole,'Both'].includes(r['Works for'])
+ if(prev&&isHead(prev)&&!isHead(r)&&membersOf(prev.id).length){
+  formError('editError',tr('Reassign or unlink the team first.'));return false
+ }
+ let next=hasHead?getWorker(selected):null
+ let legacy=hasHead&&selected==='legacy'&&prev?.[names[9]]&&!prev?.head_id
+ if(hasHead&&!legacy&&(!isHead(next)||wouldLoop(r.id,selected))){
+  formError('editError',tr('Select an active head karigar.'));return false
+ }
+ r.head_id=next?.id||null;r[names[9]]=next?.[names[0]]||(legacy?prev[names[9]]:'')
+ if(prev?.head_id&&prev.head_id!==r.head_id&&prev.store_id===r.store_id){
+  r[names[14]]=[r[names[14]],today()+' · Left team of '+prev[names[9]]].filter(Boolean).join('\n')
+ }
+ return true
+}
+async function workerSaved(r,prev){
+ let renamed=prev&&r[names[0]]!==prev[names[0]]&&membersOf(r.id).length
+ if(renamed)for(let child of membersOf(r.id))child[names[9]]=r[names[0]]
+ $('modal').close()
+ if(isHead(r)&&!prev)go('team',r.id)
+ else if(!prev&&view==='team'&&r.head_id===routeId)go('team',routeId)
+ else draw()
+ if(renamed)await reloadAfter()
+ toast(tr('Register updated'))
+}
+function orderForRestore(pending,existing){
+ let byId=new Map(pending.map(r=>[r.id,r])),known=new Map(existing.map(r=>[r.id,r]))
+ let ordered=[],visiting=new Set()
+ function visit(r){
+  if(known.has(r.id))return
+  if(visiting.has(r.id))throw Error('The backup contains a team loop.')
+  visiting.add(r.id)
+  if(r.head_id){
+   const leader=known.get(r.head_id)||byId.get(r.head_id)
+   if(!isHead(leader))throw Error('Restore the missing head karigar before importing this team.')
+   visit(leader)
+  }
+  ordered.push(r);known.set(r.id,r);visiting.delete(r.id)
+ }
+ pending.forEach(visit);return ordered
 }
 let editingShop,fromWorker,assignStore,picked
 function ownerField(p={}){
@@ -925,13 +1093,17 @@ async function saveShop(removing=false){
 function formError(id,s){say(id,s);$(id).scrollIntoView({block:'nearest'})}
 $('shopForm').onsubmit=e=>{e.preventDefault();saveShop()}
 $('deleteShop').onclick=()=>saveShop(true)
-function assignments(s){
+const shopAssignmentInfo=$('assignInfo').textContent
+function assignments(s,leader=null){
+ teamTarget=leader
+ say('assignTitle',tr(leader?'Assign karigars':'Assign workers'))
+ say('assignInfo',tr(leader?teamAssignmentInfo:shopAssignmentInfo))
  assignStore=s;picked=new Set()
- say('dest',s.name);$('assignQ').value='';say('assignError','')
- choices();$('assign').showModal()
+ say('dest',leader?leader[names[0]]+' · '+leader.id:s.name);$('assignQ').value='';say('assignError','')
+ choices();$('assign').showModal();$('assign').querySelector('.content').scrollTop=0
 }
 function choices(){
- let eligible=data.filter(r=>active(r)&&r.store_id!==assignStore.id&&matches(r,$('assignQ').value)).sort(byName)
+ let eligible=data.filter(r=>active(r)&&(teamTarget?r.head_id!==teamTarget.id&&!wouldLoop(r.id,teamTarget.id):r.store_id!==assignStore.id)&&matches(r,$('assignQ').value)).sort(byName)
  put('choices',eligible.map(r=>`<label class=choice><input type=checkbox value="${esc(r.id)}" ${picked.has(r.id)?'checked':''}><span>${esc(r[names[0]])}<small>${esc(r.id)} · ${esc(locate(r))}</small></span></label>`).join('')||'<p>'+trans('No eligible workers found')+'</p>')
  selected()
 }
@@ -942,6 +1114,7 @@ $('assignForm').onsubmit=async e=>{
  e.preventDefault()
  if(!picked.size||busy||member)return
  let rows=data.filter(r=>picked.has(r.id)),s=assignStore
+ if(teamTarget)return updateTeam(teamTarget,rows)
  if(!await question('Assign workers?',rows.length+' → '+s.name+'. '+rows.map(r=>r[names[0]]).join(', '),'Confirm assignment'))return
  await task(async()=>{
  $('assign').inert=true
@@ -961,8 +1134,13 @@ shopSelect.id='f8'
 $('f8').replaceWith(shopSelect)
 shopSelect.parentElement.insertAdjacentHTML('afterend','<button type=button class=link id=inlineShop>'+icon('plus')+'<span data-t>Add jeweller</span></button>')
 $('inlineShop').onclick=()=>shopForm(null,true)
-$('f9').setAttribute('list','heads')
-$('fields').insertAdjacentHTML('afterend','<datalist id=heads></datalist>')
+const headSelect=document.createElement('select')
+headSelect.id='f9';$('f9').replaceWith(headSelect)
+headSelect.insertAdjacentHTML('afterend','<small id=headHint></small>')
+$('f6').onchange=()=>{
+ if($('f6').value===headRole&&!$('f8').value&&$('f7').value==='Jeweller')$('f7').value='Independent'
+ workMode()
+}
 function shopOptions(id){
  put('f8','<option value="">'+trans('Select jeweller')+'</option>'+shops.map(s=>'<option value="'+esc(s.id)+'">'+esc(s.name)+'</option>').join(''))
  $('f8').value=id||''
@@ -982,16 +1160,19 @@ $('f8').onchange=()=>{
  if($('f10').value===lastAddress||!$('f10').value)$('f10').value=address
  lastAddress=address
 }
-function setupProfile(i,store){
+function setupProfile(i,store,mode){
  let r=data[i]||{}
- say('workerTitle',tr(i<0?'Add worker':'Worker profile'));say('workerSub',r.id||store?.name||'')
+ if(mode.createHead){$('f6').value=headRole;$('f7').value='Independent'}
+ if(mode.leader){$('f6').value='Karigar';$('f7').value=headRole}
+ say('workerTitle',tr(mode.createHead?'Add head karigar':mode.leader?'Add karigar':i<0?'Add worker':'Worker profile'))
+ say('workerSub',r.id||store?.name||(mode.leader?mode.leader[names[0]]+' · '+mode.leader.id:mode.createHead?tr('No shop required'):''))
  say('editError','')
  let current=store||findShop(r.store_id)
  shopOptions(current?.id)
  lastAddress=current?.address||''
  if(i<0){$('f10').value=lastAddress;$('f12').value=today()}
+ headChoices(r,mode.leader)
  if(current&&['Independent','Head karigar'].includes($('f7').value))$('f7').value=$('f9').value?'Both':'Jeweller'
- put('heads',data.filter(x=>x.Role==='Head karigar'&&active(x)&&r.id!==x.id).map(x=>'<option value="'+esc(x[names[0]])+'"></option>').join(''))
  workMode()
  Array.from($('edit').querySelectorAll('details')).forEach((d,k)=>d.open=k<2)
  $('modal').querySelector('.content').scrollTop=0
@@ -1002,7 +1183,7 @@ function workFields(r){
  if(mode==='Both'&&!s){alert('Select a jeweller or choose Head karigar.');return false}
  if(mode==='Jeweller'&&!s&&prev?.store_id&&!confirm('Remove this worker from their current shop?'))return false
  r.store_id=s?.id||null;r[names[8]]=s?.name||''
- if(mode==='Independent'||mode==='Jeweller')r[names[9]]=''
+ if(!workerTeam(r,prev))return false
  if(r.Left&&r.Joined&&r.Left<r.Joined){alert('Leaving date must be on or after joining date.');return false}
  if(prev?.store_id&&prev.store_id!==r.store_id)r[names[14]]=[r[names[14]],locate(prev)+' · '+(prev.Joined||'—')+' → '+today()].filter(Boolean).join('\n')
  r.changed_at=new Date().toISOString()
@@ -1022,6 +1203,7 @@ function changed(){
 }
 $('cancel').onclick=()=>$('modal').close()
 $('remove').onclick=async()=>{
+ if(membersOf(data[index].id).length)return formError('editError',tr('Reassign or unlink the team first.'))
  if(busy||!await question('Delete worker?','This will delete '+data[index][names[0]]+' and their documents. To keep their history, enter a leaving date instead.','Delete worker'))return
  $('modal').inert=true
  try{if(!demo)await api.save(data[index],true);record('Removed',data[index].id);data.splice(index,1);changed()}catch(err){formError('editError',err.message)}finally{$('modal').inert=false}
@@ -1055,11 +1237,12 @@ $('importForm').onsubmit=e=>{
  if(r.id&&seen.has(r.id))continue
  if([...data,...pending].some(x=>matchWorker(x,r)==='duplicate'))continue
  let id=r.id||newId();seen.add(id)
- pending.push({...Object.fromEntries(names.map(n=>[n,r[n]??''])),id,files:r.files||{}})
+ pending.push({...Object.fromEntries(names.map(n=>[n,r[n]??''])),id,head_id:r.head_id||null,files:r.files||{}})
  }
  let existing=new Set(shops.map(s=>normalize(s.name)))
  let missing=(payload.shops||[]).filter(s=>s.name&&!existing.has(normalize(s.name)))
  if(!pending.length&&!missing.length)return alert('No new records.')
+ pending=orderForRestore(pending,data)
  if(!confirm('Import '+pending.length+' workers with documents and '+missing.length+' shops with owners into the shared database? Skipped '+(rows.length-pending.length)+' duplicates.'))return
  for(let {name,phone,address,owners} of missing)await api.rpc('shop_save',{sid:null,expected:null,info:{name,phone,address,owners},removing:false})
  for(let row of pending){row.revision=await api.save(row);count++;data.push(row);record('Imported',row.id)}
@@ -1219,6 +1402,11 @@ document.addEventListener('click',e=>{
  if(member)return
  if(Object.hasOwn(navs,k))return go(k)
  if(k==='owners')return ownersList()
+ if(k==='team')return go('team',id)
+ if(k==='newHead')return startHead()
+ if(k==='newKarigar')return startKarigar(id)
+ if(k==='assignTeam')return teamAssignments(id)
+ if(k==='leaveTeam')return updateTeam(getWorker(routeId),[getWorker(id)],true)
  if(k==='detail'){$('activityDlg').close();return go('shop',id)}
  if(k==='karigars')return go('workers','','Karigars')
  if(k==='newShop')return shopForm()
@@ -1257,6 +1445,12 @@ function showDemo(){
  let s=shops[[0,1,2,0,1,2,0,1,2,0,1,3][i]]
  return {...sampleWorker(),id:'JJA-DEMO'+String(i+1).padStart(2,'0'),[names[0]]:name,[names[1]]:'00000000'+String(i+1).padStart(2,'0'),[names[8]]:s?.name||'',[names[10]]:s?.address||'',store_id:s?.id||null,'Works for':s?'Jeweller':'Independent',Role:['Karigar','Employee','Head karigar','Employee'][i%4],Status:['Completed','Pending','Not recorded'][i%3],changed_at:new Date(Date.now()-i*86400000).toISOString(),revision:newRev()}
  })
+ const leader=data[6]
+ for(let i of [6,4,8]){
+  let r=data[i]
+  Object.assign(r,{store_id:null,[names[8]]:'',[names[10]]:'','Works for':'Independent'})
+ }
+ for(let i of [4,8,0])teamLinkUpdate(data[i],leader,false)
  record('Demo opened','Sample data');unlock()
 }
 $('tryDemo').onclick=showDemo
@@ -1292,7 +1486,35 @@ $('start').onsubmit=async e=>{
  }catch(err){say('status',err.message)}
  finally{$('pw').value='';$('pw').type='password';$('showPass').setAttribute('aria-label','Show password');$('gate').inert=false;busy=false}
 }
-for(let l of `Dashboard|ਡੈਸ਼ਬੋਰਡ|डैशबोर्ड
+for(let l of `Teams|ਟੀਮਾਂ|टीमें
+Karigar teams|ਕਾਰੀਗਰਾਂ ਦੀਆਂ ਟੀਮਾਂ|कारीगरों की टीमें
+Team members|ਟੀਮ ਦੇ ਮੈਂਬਰ|टीम के सदस्य
+team member|ਟੀਮ ਮੈਂਬਰ|सदस्य
+team members|ਟੀਮ ਮੈਂਬਰ|सदस्य
+head karigar|ਮੁੱਖ ਕਾਰੀਗਰ|मुख्य कारीगर
+head karigars|ਮੁੱਖ ਕਾਰੀਗਰ|मुख्य कारीगर
+Add head karigar|ਮੁੱਖ ਕਾਰੀਗਰ ਜੋੜੋ|मुख्य कारीगर जोड़ें
+No shop required|ਦੁਕਾਨ ਲਾਜ਼ਮੀ ਨਹੀਂ|दुकान ज़रूरी नहीं
+Add karigar|ਕਾਰੀਗਰ ਜੋੜੋ|कारीगर जोड़ें
+Assign karigars|ਕਾਰੀਗਰ ਲਗਾਓ|कारीगर चुनें
+Assign karigars?|ਕਾਰੀਗਰ ਲਗਾਉਣੇ ਹਨ?|कारीगर जोड़ें?
+Edit head|ਮੁੱਖ ਕਾਰੀਗਰ ਸੋਧੋ|मुखिया बदलें
+Search head or team member|ਮੁੱਖ ਕਾਰੀਗਰ ਜਾਂ ਮੈਂਬਰ ਖੋਜੋ|मुख्य कारीगर या सदस्य खोजें
+Remove from team|ਟੀਮ ਤੋਂ ਹਟਾਓ|टीम से हटाएँ
+Remove from team?|ਟੀਮ ਤੋਂ ਹਟਾਉਣਾ ਹੈ?|टीम से हटाएँ?
+Team updated|ਟੀਮ ਬਦਲ ਗਈ|टीम अपडेट हुई
+Removed from team|ਟੀਮ ਤੋਂ ਹਟਾਇਆ|टीम से हटाया
+Select head karigar|ਮੁੱਖ ਕਾਰੀਗਰ ਚੁਣੋ|मुख्य कारीगर चुनें
+Unlinked|ਲਿੰਕ ਨਹੀਂ|लिंक नहीं
+Select an active head karigar.|ਸਰਗਰਮ ਮੁੱਖ ਕਾਰੀਗਰ ਚੁਣੋ।|सक्रिय मुख्य कारीगर चुनें।
+Reassign or unlink the team first.|ਪਹਿਲਾਂ ਟੀਮ ਦੇ ਮੈਂਬਰ ਹਟਾਓ ਜਾਂ ਬਦਲੋ।|पहले सदस्यों को हटाएँ या दूसरी टीम चुनें।
+Choose a registered head by name and ID.|ਨਾਮ ਅਤੇ ਆਈਡੀ ਨਾਲ ਮੁੱਖ ਕਾਰੀਗਰ ਚੁਣੋ।|नाम और आईडी से मुख्य कारीगर चुनें।
+Add a head karigar in Teams first.|ਪਹਿਲਾਂ ਟੀਮਾਂ ਵਿੱਚ ਮੁੱਖ ਕਾਰੀਗਰ ਜੋੜੋ।|पहले टीमों में मुख्य कारीगर जोड़ें।
+Workers keep their shop if they have one. Choosing a new head replaces their previous head.|ਦੁਕਾਨ ਉਹੀ ਰਹੇਗੀ। ਨਵਾਂ ਮੁੱਖ ਕਾਰੀਗਰ ਪੁਰਾਣੇ ਦੀ ਥਾਂ ਲਵੇਗਾ।|दुकान वही रहेगी। नया मुख्य कारीगर पिछले की जगह लेगा।
+The worker record and any shop link will be kept.|ਕਰਮਚਾਰੀ ਦਾ ਰਿਕਾਰਡ ਅਤੇ ਦੁਕਾਨ ਦਾ ਲਿੰਕ ਕਾਇਮ ਰਹੇਗਾ।|कर्मचारी का रिकॉर्ड और दुकान का लिंक रहेगा।
+Choose All workers to see former team members.|ਪੁਰਾਣੇ ਮੈਂਬਰ ਵੇਖਣ ਲਈ ਸਾਰੇ ਕਰਮਚਾਰੀ ਚੁਣੋ।|पूर्व सदस्य देखने के लिए सभी कर्मचारी चुनें।
+No team members yet|ਅਜੇ ਕੋਈ ਮੈਂਬਰ ਨਹੀਂ|अभी कोई सदस्य नहीं
+Dashboard|ਡੈਸ਼ਬੋਰਡ|डैशबोर्ड
 Overview|ਮੁੱਖ ਪੰਨਾ|मुख्य पृष्ठ
 Owners|ਮਾਲਕ|मालिक
 Workers|ਕਰਮਚਾਰੀ|कर्मचारी
